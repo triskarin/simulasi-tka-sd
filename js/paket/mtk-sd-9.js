@@ -145,11 +145,11 @@ tambahPaket({
     },
     {
       tipe: "pg",
-      stimulus: GB.balok(3, 0.8, 2, "3 m", "2 m", "0,8 m", "Bak truk pasir berbentuk balok"),
-      teks: "Sebuah truk mengangkut pasir dari tempat penimbunan ke lokasi pembangunan. Ukuran bak truk seperti gambar dan setiap kali angkut bak diisi penuh. Pasir yang harus diangkut 24 m³.<br><br>Banyak pengangkutan yang diperlukan adalah ....",
+      stimulus: GB.balok(3, 1, 2, "3 m", "2 m", "1 m", "Bak truk pasir berbentuk balok"),
+      teks: "Sebuah truk mengangkut pasir dari tempat penimbunan ke lokasi pembangunan. Ukuran bak truk seperti gambar dan setiap kali angkut bak diisi penuh. Pasir yang harus diangkut 30 m³.<br><br>Banyak pengangkutan yang diperlukan adalah ....",
       opsi: ["5 kali", "4 kali", "6 kali", "8 kali"],
       kunci: 0,
-      bahas: "Volume bak $3 \\times 2 \\times 0{,}8 = 4{,}8$ m³. Banyak pengangkutan $24 : 4{,}8 = 5$ kali (karena $5 \\times 4{,}8 = 24$)."
+      bahas: "Volume bak $3 \\times 2 \\times 1 = 6$ m³. Banyak pengangkutan $30 : 6 = 5$ kali."
     },
     {
       tipe: "pg",
