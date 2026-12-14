@@ -52,8 +52,24 @@ function doPost(e) {
   }
 }
 
+// Menambah dan mengembalikan jumlah kunjungan situs.
+function kunjungan_(tambah) {
+  const props = PropertiesService.getScriptProperties();
+  if (!tambah) return Number(props.getProperty("kunjungan")) || 0;
+  const kunci = LockService.getScriptLock();
+  kunci.waitLock(10000);
+  try {
+    const n = (Number(props.getProperty("kunjungan")) || 0) + 1;
+    props.setProperty("kunjungan", String(n));
+    return n;
+  } finally {
+    kunci.releaseLock();
+  }
+}
+
 function doGet(e) {
   const p = e.parameter || {};
+  if (p.aksi === "kunjungan") return json_({ ok: true, total: kunjungan_(p.tambah === "1") });
   const nama = norm_(p.nama), sekolah = norm_(p.sekolah);
   if (!nama || !sekolah) return json_({ ok: false, pesan: "nama/sekolah kosong" });
   const baris = sheet_().getDataRange().getValues().slice(1)

@@ -70,5 +70,14 @@ const REKAM = (() => {
     return { data: a.sort((x, y) => y.selesai - x.selesai), sumber };
   }
 
-  return { cek, simpan, riwayat, pakaiServer: () => !!api(), norm };
+  /* Jumlah kunjungan situs (dari Google Sheets). Dihitung sekali per sesi browser. */
+  async function kunjungan() {
+    if (!api()) return null;
+    let baru = false;
+    try { baru = !sessionStorage.getItem("stka-kunjung"); sessionStorage.setItem("stka-kunjung", "1"); } catch (e) {}
+    try { const j = await ambil({ aksi: "kunjungan", tambah: baru ? "1" : "0" }); return Number(j.total) || 0; }
+    catch (e) { return null; }
+  }
+
+  return { cek, simpan, riwayat, kunjungan, pakaiServer: () => !!api(), norm };
 })();

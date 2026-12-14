@@ -21,3 +21,5 @@ Catatan:
 - Kalau nanti `Code.gs` diubah, pilih **Deploy → Manage deployments → Edit → Version: New version** supaya URL-nya tetap sama.
 - Siapa pun yang tahu nama dan asal sekolah seorang murid bisa melihat riwayat nilainya di halaman Riwayat Nilai.
   Nilai lengkap semua murid hanya ada di spreadsheet Ibu.
+- Jumlah kunjungan situs juga dihitung oleh skrip yang sama dan tampil di bawah copyright pada halaman depan.
+  Satu murid dihitung sekali setiap kali membuka situs (bukan setiap pindah halaman).

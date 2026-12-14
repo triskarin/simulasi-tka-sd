@@ -24,6 +24,7 @@ const pesanKunci = (buka) => `Kamu sudah mengerjakan paket ini. Paket yang sama 
 const newToken = () => Array.from({ length: 6 }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random() * 32)]).join("");
 
 let S = { view: "home", fs: 1 };
+let KUNJ = null; // jumlah kunjungan, diisi setelah Google Sheets menjawab
 let timer = null;
 let dsOpen = false;
 
@@ -74,6 +75,7 @@ function vHome() {
       <button class="btn-learn" type="button" id="to-riwayat"><i class="fa-solid fa-clock-rotate-left"></i>Riwayat Nilai</button>
     </form>
     <div class="foot-pill">© ${new Date().getFullYear()} Simulasi TKA SD | Triska Rindiana</div>
+    <div class="visit" id="visit" ${KUNJ == null ? "hidden" : ""}><i class="fa-solid fa-eye"></i> Sudah dikunjungi <b>${(KUNJ || 0).toLocaleString("id-ID")}</b> kali</div>
   </main>${NOTE}</div>`;
 
   const dd = document.getElementById("dd"), btn = document.getElementById("dd-btn"), menu = document.getElementById("dd-menu");
@@ -523,4 +525,10 @@ function render() {
 
 load();
 render();
+REKAM.kunjungan().then((n) => {
+  if (n == null) return;
+  KUNJ = n;
+  const el = document.getElementById("visit");
+  if (el) { el.querySelector("b").textContent = n.toLocaleString("id-ID"); el.hidden = false; }
+});
 }
