@@ -1,186 +1,281 @@
-/* Matematika - SD Sederajat (Paket 7) — 30 soal: 20 PG, 5 PG kompleks, 5 benar/salah */
+/* Matematika - SD Sederajat (Paket 7) — 30 soal: 20 PG, 5 PG kompleks, 5 benar/salah
+   Gaya soal cerita kontekstual (beberapa langkah), stimulus bersama untuk beberapa soal. */
 {
-const hobi = piktogram("Hobi Siswa Kelas 6", [["Membaca", 4], ["Olahraga", 6.5], ["Menyanyi", 3], ["Menggambar", 2.5]],
-  "Keterangan: ● = 2 siswa, ◐ = 1 siswa");
-const tinggi = `<h4>Tinggi Badan 8 Siswa (cm)</h4>
-<table><tr><th>Nama</th><th>Ana</th><th>Bayu</th><th>Citra</th><th>Dodi</th><th>Eka</th><th>Fajar</th><th>Gita</th><th>Hana</th></tr>
-<tr><th>Tinggi</th><td>135</td><td>142</td><td>138</td><td>140</td><td>135</td><td>145</td><td>137</td><td>140</td></tr></table>`;
+const kebunBinatang = `<h4>Wisata ke Kebun Binatang</h4>
+<p>Berikut harga tiket masuk Kebun Binatang Satwa Ceria.</p>
+<table><tr><th>Pengunjung</th><th>Harga tiket</th></tr>
+<tr><td>Dewasa</td><td>Rp40.000</td></tr>
+<tr><td>Anak-anak</td><td>Rp25.000</td></tr></table>
+<p><b>Ketentuan:</b> rombongan paling sedikit 20 orang mendapat diskon 20% dari harga tiket. Parkir bus Rp30.000 (tidak didiskon).</p>`;
+
+const sepeda = `<h4>Bersepeda Minggu Pagi</h4>
+<p>Raka dan Ayah bersepeda dengan rute Rumah → Taman Kota → Danau → Rumah. Jarak Rumah ke Taman Kota 4,5 km, Taman Kota ke Danau 3 km, dan Danau kembali ke Rumah 6 km.</p>
+<p>Mereka berangkat pukul 06.15 dan selalu bersepeda dengan kecepatan rata-rata 15 km/jam. Di danau mereka beristirahat selama 30 menit.</p>`;
+
+const susu = `<h4>Produksi Susu Sapi</h4>
+<p>Peternakan Sapi Makmur mencatat banyak susu sapi yang dihasilkan selama empat hari dalam piktogram berikut.</p>
+${piktogram("Produksi Susu Sapi", [["Senin", 4], ["Selasa", 3.5], ["Rabu", 5], ["Kamis", 4.5]], "Keterangan: ● = 50 liter, ◐ = 25 liter")}`;
+
+const pinjam = `<h4>Peminjaman Buku Perpustakaan</h4>
+<p>Petugas perpustakaan SD Bina Ilmu mencatat banyak buku yang dipinjam siswa selama bulan Agustus menurut jenisnya.</p>
+${grafikBatang("Buku yang Dipinjam Bulan Agustus", [["Dongeng", 50], ["Sains", 30], ["Komik", 60], ["Sejarah", 20], ["Biografi", 40]], "Banyak buku")}`;
+
+const tugu = [[1, 1, 1], [1, 3, 1]];
 
 tambahPaket({
-  id: "mtk-sd-7", mapel: "Matematika", jenjang: "SD Sederajat", paket: 7, durasi: 75,
+  id: "mtk-sd-7",
+  mapel: "Matematika",
+  jenjang: "SD Sederajat",
+  paket: 7,
+  durasi: 75,
   soal: [
-    { tipe: "pg", teks: "Hasil dari $125 + 75 \\times 4 - 200 : 8 = \\dots$",
-      opsi: ["$400$", "$775$", "$375$", "$425$"], kunci: 0,
-      bahas: "Kali dan bagi dikerjakan lebih dulu: $75 \\times 4 = 300$ dan $200 : 8 = 25$. Lalu $125 + 300 - 25 = 400$." },
+    /* ---------- Bilangan ---------- */
     {
       tipe: "pg",
-      teks: "Sebuah gedung pertunjukan memiliki 28 baris kursi. Setiap baris berisi 35 kursi. Sebanyak 846 kursi sudah terisi penonton. Banyak kursi yang masih kosong adalah ....",
-      opsi: ["134 kursi", "144 kursi", "234 kursi", "124 kursi"],
+      teks: "$\\frac{5}{8} \\times 4 + 2{,}75 - 120\\% = \\dots$",
+      opsi: ["$4\\frac{1}{20}$", "$3\\frac{11}{20}$", "$5\\frac{1}{20}$", "$4\\frac{1}{4}$"],
       kunci: 0,
-      bahas: "Banyak kursi $28 \\times 35 = 980$. Kursi kosong $980 - 846 = 134$ kursi."
+      bahas: "Perkalian dulu: $\\frac{5}{8} \\times 4 = \\frac{20}{8} = 2{,}5$. Ubah $120\\% = 1{,}2$. Jadi $2{,}5 + 2{,}75 - 1{,}2 = 4{,}05 = 4\\frac{5}{100} = 4\\frac{1}{20}$."
     },
-    { tipe: "pg", teks: "Bilangan $4.567$ dibulatkan ke ratusan terdekat menjadi ....",
-      opsi: ["$4.500$", "$4.560$", "$4.600$", "$5.000$"], kunci: 2,
-      bahas: "Angka puluhan 6 (lebih dari atau sama dengan 5), jadi ratusan dibulatkan ke atas: $4.600$." },
-    { tipe: "pgk", teks: "Pilihlah <b>semua</b> hasil yang sama dengan 30. (Jawaban lebih dari satu)",
-      opsi: ["$\\frac{2}{3}$ dari 45", "$\\frac{3}{4}$ dari 40", "$60\\%$ dari 50", "$\\frac{1}{4}$ dari 100", "$0{,}5$ dari 80"], kunci: [0, 1, 2],
-      bahas: "$\\frac{2}{3} \\times 45 = 30$, $\\frac{3}{4} \\times 40 = 30$, $60\\% \\times 50 = 30$. Sedangkan $\\frac{1}{4} \\times 100 = 25$ dan $0{,}5 \\times 80 = 40$." },
     {
       tipe: "pg",
-      teks: "$4\\frac{1}{2} : 6 = \\dots$",
-      opsi: ["$\\frac{3}{4}$", "$27$", "$\\frac{2}{3}$", "$1\\frac{1}{3}$"],
+      stimulus: kebunBinatang,
+      teks: "Rombongan SD Mekar terdiri atas 30 siswa dan 4 guru. Mereka datang dengan satu bus.<br><br>Seluruh biaya yang harus dibayar rombongan, termasuk parkir bus, adalah ....",
+      opsi: ["Rp758.000", "Rp728.000", "Rp940.000", "Rp788.000"],
       kunci: 0,
-      bahas: "$4\\frac{1}{2} = \\frac{9}{2}$. Jadi $\\frac{9}{2} : 6 = \\frac{9}{2} \\times \\frac{1}{6} = \\frac{9}{12} = \\frac{3}{4}$."
+      bahas: "Tiket siswa $30 \\times 25.000 = 750.000$, tiket guru $4 \\times 40.000 = 160.000$, jumlah $910.000$. Rombongan 34 orang mendapat diskon $20\\% \\times 910.000 = 182.000$, sehingga menjadi $728.000$. Ditambah parkir: $728.000 + 30.000 =$ Rp758.000."
     },
-    { tipe: "pg", teks: "Siti memiliki pita $4\\frac{1}{2}$ m. Ia memakai $1\\frac{3}{4}$ m untuk hiasan dan $1{,}5$ m untuk kado. Sisa pita Siti adalah ....",
-      opsi: ["$1$ m", "$1\\frac{1}{4}$ m", "$1\\frac{1}{2}$ m", "$2\\frac{1}{4}$ m"], kunci: 1,
-      bahas: "$4{,}5 - 1{,}75 - 1{,}5 = 1{,}25$ m $= 1\\frac{1}{4}$ m." },
-    { tipe: "pgk", teks: "Pilihlah <b>semua</b> bilangan prima. (Jawaban lebih dari satu)",
-      opsi: ["$2$", "$9$", "$13$", "$21$", "$29$"], kunci: [0, 2, 4],
-      bahas: "Bilangan prima hanya punya dua faktor: 1 dan dirinya sendiri. 2, 13, dan 29 prima. $9 = 3 \\times 3$ dan $21 = 3 \\times 7$ bukan prima." },
-    { tipe: "pg", teks: "Di sebuah kelas, 40% dari 30 siswa adalah laki-laki. Banyak siswa perempuan adalah ....",
-      opsi: ["12 siswa", "16 siswa", "18 siswa", "20 siswa"], kunci: 2,
-      bahas: "Laki-laki $= 40\\% \\times 30 = 12$. Perempuan $= 30 - 12 = 18$ siswa." },
-    { tipe: "pg", teks: "FPB dari 42, 56, dan 70 adalah ....",
-      opsi: ["7", "14", "28", "420"], kunci: 1,
-      bahas: "$42 = 2 \\times 3 \\times 7$, $56 = 2^3 \\times 7$, $70 = 2 \\times 5 \\times 7$. FPB $= 2 \\times 7 = 14$." },
-    { tipe: "pg", teks: "Rani berenang setiap 4 hari sekali dan Tari setiap 6 hari sekali. Mereka berenang bersama pada hari Senin. Mereka akan berenang bersama lagi pada hari ....",
-      opsi: ["Jumat", "Sabtu", "Minggu", "Senin"], kunci: 1,
-      bahas: "KPK 4 dan 6 = 12 hari. $12 = 7 + 5$, jadi 5 hari setelah Senin adalah Sabtu." },
     {
       tipe: "bs",
-      teks: "Tentukan benar atau salah setiap pernyataan berikut.",
+      stimulus: kebunBinatang,
+      teks: "Keluarga Pak Yusuf yang terdiri atas 2 orang dewasa dan 3 anak berkunjung ke kebun binatang dengan mobil pribadi.<br><br>Tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan berikut!",
       pernyataan: [
-        { teks: "$0{,}7 > \\frac{2}{3}$", kunci: true },
-        { teks: "$\\frac{3}{4} = 75\\%$", kunci: true },
-        { teks: "$\\frac{5}{8} < \\frac{3}{5}$", kunci: false },
-        { teks: "$1\\frac{1}{4} = 1{,}25$", kunci: true }
+        { teks: "Keluarga Pak Yusuf membayar tiket sebesar Rp155.000.", kunci: true },
+        { teks: "Keluarga Pak Yusuf tidak mendapat diskon.", kunci: true },
+        { teks: "Jika dua keluarga seperti keluarga Pak Yusuf bergabung menjadi satu rombongan, mereka mendapat diskon.", kunci: false }
       ],
-      bahas: "$\\frac{2}{3} \\approx 0{,}67$, jadi $0{,}7 > \\frac{2}{3}$. $\\frac{3}{4} = \\frac{75}{100} = 75\\%$. $\\frac{5}{8} = 0{,}625$ lebih besar daripada $\\frac{3}{5} = 0{,}6$. $1\\frac{1}{4} = 1{,}25$."
+      bahas: "Tiket $2 \\times 40.000 + 3 \\times 25.000 = 80.000 + 75.000 =$ Rp155.000. Keluarga itu hanya 5 orang, jadi tidak mendapat diskon. Dua keluarga $= 10$ orang, masih kurang dari 20 orang."
     },
     {
       tipe: "pg",
-      stimulus: GB.persegiPanjang("24 m", "15 m"),
-      teks: "Sebuah taman berbentuk persegi panjang seperti gambar. Di sekeliling taman akan ditanami pohon dengan jarak antarpohon 3 m. Banyak pohon yang diperlukan adalah ....",
-      opsi: ["26 pohon", "25 pohon", "39 pohon", "120 pohon"],
+      stimulus: GB.pecahanKotak(3, 3, 6, "Kotak kue (sekat diarsir = sudah berisi kue)"),
+      teks: "Ibu mengisi kotak kue yang memiliki 9 sekat sama besar. Sekat yang sudah berisi kue ditunjukkan oleh bagian yang diarsir. Kemudian Ibu menambahkan 2 kue lagi, masing-masing ke sekat yang kosong.<br><br>Bagian kotak yang sekarang sudah berisi kue adalah ....",
+      opsi: ["$\\frac{8}{9}$", "$\\frac{2}{3}$", "$\\frac{7}{9}$", "$\\frac{1}{9}$"],
       kunci: 0,
-      bahas: "Keliling taman $= 2 \\times (24 + 15) = 78$ m. Karena pohon ditanam melingkar, banyak pohon $= 78 : 3 = 26$ pohon."
-    },
-    {
-      tipe: "pg",
-      teks: "Tebal sebuah buku 18 mm. Tinggi tumpukan 25 buku yang sama adalah ....",
-      opsi: ["45 cm", "4,5 cm", "450 cm", "43 cm"],
-      kunci: 0,
-      bahas: "Tinggi tumpukan $25 \\times 18 = 450$ mm. Karena 10 mm = 1 cm, $450$ mm $= 45$ cm."
-    },
-    {
-      tipe: "pg",
-      teks: "Sebuah teko berisi 2 liter teh. Teh dituang sama banyak ke dalam 8 gelas. Isi setiap gelas adalah ....",
-      opsi: ["250 mL", "25 mL", "400 mL", "160 mL"],
-      kunci: 0,
-      bahas: "2 liter $= 2.000$ mL. Isi setiap gelas $2.000 : 8 = 250$ mL."
+      bahas: "Mula-mula terisi 6 sekat. Setelah ditambah 2 kue, terisi $6 + 2 = 8$ sekat dari 9 sekat, yaitu $\\frac{8}{9}$."
     },
     {
       tipe: "pgk",
-      teks: "Pilihlah <b>semua</b> bilangan yang merupakan kelipatan persekutuan dari 4 dan 6. (Jawaban lebih dari satu)",
-      opsi: ["12", "18", "24", "30", "36"],
-      kunci: [0, 2, 4],
-      bahas: "Kelipatan persekutuan 4 dan 6 adalah kelipatan dari KPK-nya, yaitu 12: 12, 24, 36, .... Angka 18 dan 30 bukan kelipatan 4."
+      teks: "Pak Tono memiliki 24 mangga, 36 jeruk, dan 60 salak. Semua buah akan dimasukkan ke dalam keranjang sebanyak-banyaknya dengan isi setiap keranjang sama.<br><br>Pilihlah pernyataan yang benar! Jawaban benar lebih dari satu.",
+      opsi: ["Banyak keranjang yang diperlukan adalah 12 keranjang.", "Setiap keranjang berisi 4 jeruk.", "Setiap keranjang berisi 5 salak.", "Setiap keranjang berisi 10 buah."],
+      kunci: [0, 2, 3],
+      bahas: "FPB dari 24, 36, dan 60 adalah 12, jadi ada 12 keranjang. Setiap keranjang berisi $24 : 12 = 2$ mangga, $36 : 12 = 3$ jeruk, dan $60 : 12 = 5$ salak, seluruhnya $2 + 3 + 5 = 10$ buah."
     },
     {
       tipe: "pg",
-      teks: "Jarak kota A ke kota B 150 km. Sebuah bus melaju dengan kecepatan rata-rata 50 km/jam dan berangkat dari kota A pukul 07.45. Bus tiba di kota B pukul ....",
-      opsi: ["10.45", "10.15", "11.15", "09.45"],
+      teks: "Nenek memasang dua alarm di ponselnya. Alarm minum obat berbunyi setiap 6 jam, sedangkan alarm minum vitamin berbunyi setiap 8 jam. Kedua alarm berbunyi bersamaan pada hari Senin pukul 07.00.<br><br>Kedua alarm berbunyi bersamaan lagi pada ....",
+      opsi: ["Selasa pukul 07.00", "Senin pukul 19.00", "Senin pukul 13.00", "Rabu pukul 07.00"],
       kunci: 0,
-      bahas: "Waktu tempuh $= 150 : 50 = 3$ jam. Tiba pukul $07.45 + 3$ jam $= 10.45$."
+      bahas: "KPK dari 6 dan 8 adalah 24 jam. 24 jam setelah Senin pukul 07.00 adalah Selasa pukul 07.00."
     },
-    { tipe: "bs", teks: "Doni bersepeda dengan kecepatan 12 km/jam. Jarak rumah ke sekolah 3 km dan Doni berangkat pukul 06.30. Tentukan benar atau salah setiap pernyataan berikut.",
+    {
+      tipe: "pg",
+      teks: "Setiap hari keluarga Pak Ali memasak $\\frac{3}{4}$ kg beras. Mereka mempunyai persediaan beras 10 kg.<br><br>Sisa persediaan beras setelah 1 pekan adalah ....",
+      opsi: ["$4\\frac{3}{4}$ kg", "$5\\frac{1}{4}$ kg", "$3\\frac{1}{4}$ kg", "$9\\frac{1}{4}$ kg"],
+      kunci: 0,
+      bahas: "1 pekan $= 7$ hari. Beras yang dimasak $7 \\times \\frac{3}{4} = \\frac{21}{4} = 5\\frac{1}{4}$ kg. Sisa $10 - 5\\frac{1}{4} = 4\\frac{3}{4}$ kg."
+    },
+    {
+      tipe: "pg",
+      teks: "Ayah membawa $\\frac{9}{10}$ kg daging kurban. Daging itu dibagi sama berat ke dalam 3 kantong untuk tiga tetangga.<br><br>Berat daging di setiap kantong adalah ....",
+      opsi: ["300 g", "270 g", "330 g", "600 g"],
+      kunci: 0,
+      bahas: "$\\frac{9}{10} : 3 = \\frac{3}{10}$ kg. Karena 1 kg $= 1.000$ g, maka $\\frac{3}{10} \\times 1.000 = 300$ g."
+    },
+    {
+      tipe: "bs",
+      teks: "Di kelas 5A ada 32 siswa. Sebanyak $\\frac{3}{8}$ dari mereka gemar bola voli, 25% gemar basket, dan sisanya gemar bulu tangkis. Setiap siswa hanya memilih satu olahraga.<br><br>Tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan berikut!",
       pernyataan: [
-        { teks: "Waktu tempuh Doni 15 menit.", kunci: true },
-        { teks: "Doni tiba di sekolah pukul 06.45.", kunci: true },
-        { teks: "Jika kecepatannya 6 km/jam, Doni tiba pukul 07.00.", kunci: true },
-        { teks: "Dalam 1 jam Doni dapat menempuh 3 km.", kunci: false }
+        { teks: "Siswa yang gemar bola voli ada 12 orang.", kunci: true },
+        { teks: "Siswa yang gemar bulu tangkis ada 12 orang.", kunci: true },
+        { teks: "Siswa yang gemar basket lebih banyak daripada siswa yang gemar bulu tangkis.", kunci: false }
       ],
-      bahas: "Waktu $= 3 : 12 = \\frac{1}{4}$ jam $= 15$ menit, tiba 06.45. Dengan 6 km/jam: $3 : 6 = \\frac{1}{2}$ jam, tiba 07.00. Dalam 1 jam Doni menempuh 12 km." },
-    { tipe: "bs", teks: "Tentukan benar atau salah setiap pernyataan tentang waktu dan berat berikut.",
+      bahas: "Voli $\\frac{3}{8} \\times 32 = 12$ siswa. Basket $25\\% \\times 32 = 8$ siswa. Bulu tangkis $32 - 12 - 8 = 12$ siswa, lebih banyak daripada basket."
+    },
+    {
+      tipe: "pg",
+      teks: "Panitia konser amal menyediakan 1.500 kursi. Kursi disusun di aula sebanyak 24 baris dengan 58 kursi pada setiap baris. Kursi yang tidak muat diletakkan di teras.<br><br>Banyak kursi yang diletakkan di teras adalah ....",
+      opsi: ["108 kursi", "92 kursi", "118 kursi", "1.392 kursi"],
+      kunci: 0,
+      bahas: "Kursi di aula $24 \\times 58 = 1.392$ kursi. Kursi di teras $1.500 - 1.392 = 108$ kursi."
+    },
+
+    /* ---------- Pengukuran dan geometri ---------- */
+    {
+      tipe: "pg",
+      stimulus: sepeda,
+      teks: "Raka dan Ayah tiba kembali di rumah pukul ....",
+      opsi: ["07.39", "07.09", "07.45", "08.09"],
+      kunci: 0,
+      bahas: "Panjang rute $4{,}5 + 3 + 6 = 13{,}5$ km. Waktu bersepeda $13{,}5 : 15 = 0{,}9$ jam $= 54$ menit. Ditambah istirahat 30 menit menjadi 84 menit $= 1$ jam 24 menit. $06.15 + 1$ jam 24 menit $= 07.39$."
+    },
+    {
+      tipe: "bs",
+      stimulus: sepeda,
+      teks: "Berdasarkan cerita tersebut, tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan berikut!",
       pernyataan: [
-        { teks: "3 jam 20 menit $= 200$ menit", kunci: true },
-        { teks: "2 abad $= 20$ tahun", kunci: false },
-        { teks: "1 ton $= 10$ kuintal", kunci: true },
-        { teks: "500 gram $= \\frac{1}{2}$ kg", kunci: true }
+        { teks: "Panjang seluruh rute adalah 135 hm.", kunci: true },
+        { teks: "Raka dan Ayah tiba di danau pukul 06.45.", kunci: true },
+        { teks: "Perjalanan dari Rumah ke Taman Kota ditempuh dalam 20 menit.", kunci: false }
       ],
-      bahas: "$3 \\times 60 + 20 = 200$ menit. 1 abad = 100 tahun, jadi 2 abad = 200 tahun. 1 ton = 10 kuintal. 500 g = 0,5 kg." },
-    { tipe: "pg", stimulus: GB.persegi("15 cm", "Persegi"), teks: "Luas persegi pada gambar adalah ....",
-      opsi: ["60 cm²", "120 cm²", "225 cm²", "300 cm²"], kunci: 2,
-      bahas: "Luas $= 15 \\times 15 = 225$ cm²." },
-    { tipe: "pg", stimulus: GB.layangLayang("24 cm", "15 cm", "Layang-layang"), teks: "Andi membuat layang-layang dengan panjang diagonal seperti gambar. Luas kertas yang diperlukan adalah ....",
-      opsi: ["39 cm²", "180 cm²", "240 cm²", "360 cm²"], kunci: 1,
-      bahas: "Luas layang-layang $= \\frac{1}{2} \\times 24 \\times 15 = 180$ cm²." },
-    {
-      tipe: "pg",
-      stimulus: GB.trapesium("10 cm", "18 cm", "8 cm"),
-      teks: "Perhatikan gambar trapesium. Luas trapesium tersebut adalah ....",
-      opsi: ["112 cm²", "224 cm²", "144 cm²", "80 cm²"],
-      kunci: 0,
-      bahas: "Luas trapesium $= \\frac{(10 + 18)}{2} \\times 8 = 14 \\times 8 = 112$ cm²."
-    },
-    { tipe: "pg", stimulus: GB.rumah("12 cm", "8 cm", "5 cm"), teks: "Gambar di samping terdiri dari persegi panjang dan segitiga. Luas seluruh bangun adalah ....",
-      opsi: ["96 cm²", "126 cm²", "156 cm²", "186 cm²"], kunci: 1,
-      bahas: "Persegi panjang $= 12 \\times 8 = 96$ cm². Segitiga $= \\frac{1}{2} \\times 12 \\times 5 = 30$ cm². Total $= 126$ cm²." },
-    { tipe: "pgk", teks: "Pilihlah <b>semua</b> bangun datar yang memiliki tepat 2 sumbu simetri. (Jawaban lebih dari satu)",
-      opsi: ["Persegi panjang", "Belah ketupat", "Persegi", "Segitiga sama sisi", "Layang-layang"], kunci: [0, 1],
-      bahas: "Persegi panjang dan belah ketupat masing-masing punya 2 sumbu simetri. Persegi punya 4, segitiga sama sisi 3, dan layang-layang 1." },
-    {
-      tipe: "pg",
-      stimulus: GB.kubus("6 cm", "Kubus besar dengan rusuk 6 cm"),
-      teks: "Sebuah kubus besar dengan panjang rusuk 6 cm seperti gambar akan diisi penuh dengan kubus-kubus kecil yang panjang rusuknya 2 cm. Banyak kubus kecil yang diperlukan adalah ....",
-      opsi: ["27 kubus", "9 kubus", "36 kubus", "216 kubus"],
-      kunci: 0,
-      bahas: "Volume kubus besar $6 \\times 6 \\times 6 = 216$ cm³. Volume kubus kecil $2 \\times 2 \\times 2 = 8$ cm³. Banyak kubus kecil $216 : 8 = 27$ kubus."
+      bahas: "13,5 km $= 135$ hm. Rumah sampai danau $4{,}5 + 3 = 7{,}5$ km, ditempuh $7{,}5 : 15 = 0{,}5$ jam $= 30$ menit, tiba pukul 06.45. Rumah ke Taman Kota $4{,}5 : 15 = 0{,}3$ jam $= 18$ menit."
     },
     {
       tipe: "pg",
-      stimulus: GB.balok(12, 5, 6, "12 cm", "6 cm", "5 cm"),
-      teks: "Volume balok pada gambar adalah ....",
-      opsi: ["360 cm³", "180 cm³", "72 cm³", "23 cm³"],
+      stimulus: GB.belahKetupat("Ubin belah ketupat dengan diagonal 30 cm dan 20 cm"),
+      teks: "Dinding kamar mandi seluas 3 m² akan ditutup ubin hias berbentuk belah ketupat seperti gambar. Panjang diagonal ubin 30 cm dan 20 cm. Anggap ubin dapat dipasang rapat tanpa sisa.<br><br>Banyak ubin yang diperlukan adalah ....",
+      opsi: ["100 ubin", "50 ubin", "200 ubin", "150 ubin"],
       kunci: 0,
-      bahas: "Volume balok $=$ panjang $\\times$ lebar $\\times$ tinggi $= 12 \\times 6 \\times 5 = 360$ cm³."
+      bahas: "Luas satu ubin $\\frac{30 \\times 20}{2} = 300$ cm². 3 m² $= 30.000$ cm². Banyak ubin $30.000 : 300 = 100$ ubin."
     },
-    { tipe: "bs", stimulus: GB.dadu(3, 2, 6, "Sisi atas 3, sisi depan 2, sisi kanan 6"), teks: "Gambar di samping adalah dadu standar (jumlah mata dadu pada sisi yang berhadapan selalu 7). Tentukan benar atau salah setiap pernyataan berikut.",
-      pernyataan: [
-        { teks: "Mata dadu sisi bawah adalah 4.", kunci: true },
-        { teks: "Mata dadu sisi kiri adalah 1.", kunci: true },
-        { teks: "Mata dadu sisi belakang adalah 6.", kunci: false },
-        { teks: "Jumlah mata dadu yang tidak terlihat adalah 10.", kunci: true }
-      ],
-      bahas: "Bawah $= 7 - 3 = 4$, kiri $= 7 - 6 = 1$, belakang $= 7 - 2 = 5$. Yang tidak terlihat: $4 + 1 + 5 = 10$." },
-    { tipe: "pg", stimulus: hobi, teks: "Berdasarkan piktogram, banyak siswa yang hobi olahraga adalah ....",
-      opsi: ["6 siswa", "12 siswa", "13 siswa", "14 siswa"], kunci: 2,
-      bahas: "6 simbol penuh $= 12$ siswa dan setengah simbol $= 1$ siswa. Jumlahnya 13 siswa." },
     {
       tipe: "pg",
-      stimulus: tinggi,
-      teks: "Berdasarkan tabel, banyak siswa yang tingginya lebih dari 138 cm adalah ....",
-      opsi: ["3 siswa", "4 siswa", "5 siswa", "6 siswa"],
-      kunci: 1,
-      bahas: "Siswa dengan tinggi lebih dari 138 cm: Bayu (142), Dodi (140), Fajar (145), dan Hana (140). Jadi ada 4 siswa."
+      stimulus: GB.persegiPanjang("12 m", "7 m", "Halaman rumah Pak Bowo"),
+      teks: "Pak Bowo akan menanam pohon di sepanjang tepi halaman rumahnya yang berbentuk persegi panjang seperti gambar. Jarak antarpohon 2 m, dan setiap pojok halaman ditanami pohon.<br><br>Banyak pohon yang diperlukan adalah ....",
+      opsi: ["19 pohon", "20 pohon", "38 pohon", "18 pohon"],
+      kunci: 0,
+      bahas: "Keliling halaman $2 \\times (12 + 7) = 38$ m. Karena pohon ditanam mengelilingi halaman, banyak pohon $38 : 2 = 19$ pohon."
+    },
+    {
+      tipe: "pg",
+      stimulus: GB.balok(40, 20, 30, "40 cm", "30 cm", "20 cm", "Kardus berbentuk balok"),
+      teks: "Sebuah pabrik mengemas kotak susu ke dalam kardus seperti gambar. Setiap kotak susu berbentuk balok dengan ukuran panjang 10 cm, lebar 6 cm, dan tinggi 5 cm. Kotak susu disusun tegak dengan panjangnya searah panjang kardus.<br><br>Banyak kotak susu yang dapat dimasukkan ke dalam satu kardus adalah ....",
+      opsi: ["80 kotak", "60 kotak", "120 kotak", "40 kotak"],
+      kunci: 0,
+      bahas: "Searah panjang muat $40 : 10 = 4$ kotak, searah lebar $30 : 6 = 5$ kotak, dan searah tinggi $20 : 5 = 4$ kotak. Banyak kotak $4 \\times 5 \\times 4 = 80$ kotak."
     },
     {
       tipe: "pgk",
-      stimulus: tinggi,
-      teks: "Berdasarkan tabel, pilihlah <b>semua</b> pernyataan yang benar. (Jawaban lebih dari satu)",
-      opsi: ["Siswa tertinggi adalah Fajar.", "Selisih tinggi siswa tertinggi dan terendah 10 cm.", "Ada 2 siswa yang tingginya 140 cm.", "Citra lebih tinggi daripada Bayu.", "Ada 3 siswa yang tingginya 135 cm."],
-      kunci: [0, 1, 2],
-      bahas: "Fajar paling tinggi (145 cm), terendah 135 cm, selisihnya 10 cm. Tinggi 140 cm dimiliki Dodi dan Hana. Citra (138 cm) lebih pendek daripada Bayu (142 cm). Tinggi 135 cm hanya Ana dan Eka."
+      stimulus: GB.susunKubus(tugu, "Miniatur tugu (angka pada denah = banyak tumpukan)", true),
+      teks: "Dina membuat miniatur tugu dari kubus-kubus kayu seperti gambar. Panjang rusuk setiap kubus kayu 10 cm.<br><br>Pilihlah pernyataan yang benar tentang miniatur tugu tersebut! Jawaban benar lebih dari satu.",
+      opsi: ["Tinggi miniatur tugu adalah 30 cm.", "Tampak depan miniatur tugu berbentuk persegi panjang.", "Miniatur tugu tersusun dari 8 kubus kayu.", "Volume miniatur tugu adalah 8.000 cm³."],
+      kunci: [0, 2, 3],
+      bahas: "Tumpukan tertinggi 3 kubus, jadi tingginya $3 \\times 10 = 30$ cm. Banyak kubus $1 + 1 + 1 + 1 + 3 + 1 = 8$. Volume satu kubus $10 \\times 10 \\times 10 = 1.000$ cm³, jadi volume tugu $8 \\times 1.000 = 8.000$ cm³. Tampak depan berbentuk seperti huruf T terbalik (tengahnya lebih tinggi), bukan persegi panjang."
     },
-    { tipe: "bs", stimulus: hobi, teks: "Berdasarkan piktogram hobi siswa, tentukan benar atau salah setiap pernyataan berikut.",
+    {
+      tipe: "pg",
+      stimulus: GB.susunKubus(tugu, "Miniatur tugu buatan Dina"),
+      teks: "Perhatikan kembali miniatur tugu buatan Dina! Ayah melihat miniatur itu dari depan.<br><br>Gambar yang dilihat Ayah (tampak depan) adalah ....",
+      opsi: [GB.tampak(tugu, "depan"), GB.kolom([1, 2, 1]), GB.kolom([3, 3, 3]), GB.tampak(tugu, "samping")],
+      kunci: 0,
+      bahas: "Dari depan terlihat tumpukan tertinggi setiap kolom: kolom kiri 1, tengah 3 (di baris belakang), dan kanan 1."
+    },
+    {
+      tipe: "pg",
+      stimulus: GB.sudut(120, "120°", "Layar laptop yang dibuka"),
+      teks: "Kakak membuka layar laptop sehingga layar dan papan ketik membentuk sudut seperti gambar. Kakak ingin membuka laptop itu sampai rata dengan meja (membentuk sudut lurus).<br><br>Layar laptop harus dibuka lagi sebesar ....",
+      opsi: ["$60^\\circ$", "$30^\\circ$", "$90^\\circ$", "$240^\\circ$"],
+      kunci: 0,
+      bahas: "Sudut lurus besarnya $180^\\circ$. Layar harus dibuka lagi $180^\\circ - 120^\\circ = 60^\\circ$."
+    },
+    {
+      tipe: "pg",
+      teks: "Ibu membuat roti. Adonan didiamkan selama 1 jam 45 menit, lalu dipanggang selama 35 menit, kemudian didinginkan selama 20 menit. Ibu mulai mendiamkan adonan pukul 13.50.<br><br>Roti siap disajikan pukul ....",
+      opsi: ["16.30", "16.10", "16.20", "15.30"],
+      kunci: 0,
+      bahas: "Lama seluruh kegiatan $1$ jam 45 menit $+ 35$ menit $+ 20$ menit $= 2$ jam 40 menit. $13.50 + 2$ jam 40 menit $= 16.30$."
+    },
+    {
+      tipe: "pgk",
+      teks: "Saat pemeriksaan kesehatan, tinggi badan empat siswa dicatat sebagai berikut: Andi 1,42 m, Budi 139 cm, Citra 14,5 dm, dan Doni 1 m 40 cm.<br><br>Pilihlah pernyataan yang benar! Jawaban benar lebih dari satu.",
+      opsi: ["Andi lebih tinggi daripada Citra.", "Citra adalah siswa paling tinggi.", "Budi adalah siswa paling pendek.", "Selisih tinggi Andi dan Doni adalah 2 cm."],
+      kunci: [1, 2, 3],
+      bahas: "Ubah ke cm: Andi 142 cm, Budi 139 cm, Citra 145 cm, Doni 140 cm. Citra paling tinggi dan Budi paling pendek. Andi lebih pendek daripada Citra. Selisih Andi dan Doni $142 - 140 = 2$ cm."
+    },
+    {
+      tipe: "pg",
+      teks: "Dokter memberi Adik sebotol obat sirup berisi 60 mL. Aturan minumnya 3 kali sehari, setiap kali 2 sendok takar. Satu sendok takar berisi 5 mL.<br><br>Obat sirup itu akan habis dalam waktu ....",
+      opsi: ["2 hari", "3 hari", "4 hari", "6 hari"],
+      kunci: 0,
+      bahas: "Obat yang diminum sehari $3 \\times 2 \\times 5 = 30$ mL. Obat habis dalam $60 : 30 = 2$ hari."
+    },
+    {
+      tipe: "pg",
+      teks: "Kakak dan Adik menimbang badan di puskesmas. Berat badan Kakak 32 kg, sedangkan berat badan Adik 18 kg 5 hg.<br><br>Selisih berat badan Kakak dan Adik adalah ....",
+      opsi: ["13,5 kg", "14,5 kg", "13,05 kg", "15 kg"],
+      kunci: 0,
+      bahas: "5 hg $= 500$ g $= 0{,}5$ kg, jadi berat Adik 18,5 kg. Selisih $32 - 18{,}5 = 13{,}5$ kg."
+    },
+    {
+      tipe: "pg",
+      teks: "Tabungan Kak Nisa sebesar Rp2.890.000. Ia membeli sepeda seharga Rp1.475.000.<br><br>Dengan membulatkan setiap nilai ke ratusan ribu terdekat, taksiran sisa tabungan Kak Nisa adalah ....",
+      opsi: ["Rp1.400.000", "Rp1.500.000", "Rp1.300.000", "Rp1.415.000"],
+      kunci: 0,
+      bahas: "Rp2.890.000 ≈ Rp2.900.000 dan Rp1.475.000 ≈ Rp1.500.000. Taksiran sisa $2.900.000 - 1.500.000 =$ Rp1.400.000."
+    },
+    {
+      tipe: "bs",
+      teks: "Seorang pelari menempuh lomba lari sejauh 10 km dalam waktu 50 menit dengan kecepatan tetap.<br><br>Tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan berikut!",
       pernyataan: [
-        { teks: "Banyak siswa yang hobi membaca adalah 8 siswa.", kunci: true },
-        { teks: "Siswa yang hobi menggambar paling sedikit.", kunci: true },
-        { teks: "Jumlah seluruh siswa adalah 32 siswa.", kunci: true },
-        { teks: "Siswa yang hobi menyanyi 2 kali siswa yang hobi menggambar.", kunci: false }
+        { teks: "Kecepatan pelari itu adalah 12 km/jam.", kunci: true },
+        { teks: "Dengan kecepatan yang sama, jarak 3 km ditempuh dalam 15 menit.", kunci: true },
+        { teks: "Dengan kecepatan yang sama, dalam 1 jam 30 menit pelari itu menempuh 20 km.", kunci: false }
       ],
-      bahas: "Membaca 8, olahraga 13, menyanyi 6, menggambar 5. Jumlah $8 + 13 + 6 + 5 = 32$. Dua kali menggambar adalah 10, bukan 6." }
+      bahas: "50 menit $= \\frac{5}{6}$ jam. Kecepatan $10 : \\frac{5}{6} = 12$ km/jam (atau 10 km dalam 50 menit berarti 1 km tiap 5 menit, 12 km tiap 60 menit). Jarak 3 km ditempuh $3 \\times 5 = 15$ menit. Dalam 1,5 jam ditempuh $1{,}5 \\times 12 = 18$ km."
+    },
+    {
+      tipe: "pg",
+      stimulus: GB.bebas([[40, 30], [260, 30], [260, 90], [197, 90], [197, 190], [103, 190], [103, 90], [40, 90]], [[150, 22, "14 m"], [48, 64, "4 m", "start"], [150, 212, "6 m"], [205, 145, "8 m", "start"]], "Denah lantai aula"),
+      teks: "Lantai aula sekolah berbentuk seperti gambar. Lantai itu akan dipasangi keramik persegi berukuran 50 cm × 50 cm.<br><br>Banyak keramik yang diperlukan adalah ....",
+      opsi: ["416 keramik", "104 keramik", "208 keramik", "448 keramik"],
+      kunci: 0,
+      bahas: "Luas bagian atas $14 \\times 4 = 56$ m², bagian bawah $6 \\times 8 = 48$ m². Luas lantai $56 + 48 = 104$ m². Satu keramik $0{,}5 \\times 0{,}5 = 0{,}25$ m², jadi 1 m² memerlukan 4 keramik. Banyak keramik $104 \\times 4 = 416$ keramik."
+    },
+
+    /* ---------- Data ---------- */
+    {
+      tipe: "pg",
+      stimulus: susu,
+      teks: "Susu sapi dijual dengan harga Rp8.000 per liter.<br><br>Pendapatan peternakan dari penjualan susu hari Rabu adalah ....",
+      opsi: ["Rp2.000.000", "Rp1.800.000", "Rp400.000", "Rp2.250.000"],
+      kunci: 0,
+      bahas: "Produksi hari Rabu $5 \\times 50 = 250$ liter. Pendapatan $250 \\times 8.000 =$ Rp2.000.000."
+    },
+    {
+      tipe: "pgk",
+      stimulus: susu,
+      teks: "Berdasarkan piktogram tersebut, pilihlah jawaban yang benar! Jawaban benar lebih dari satu.",
+      opsi: ["Jumlah produksi susu selama empat hari adalah 850 liter.", "Produksi susu hari Rabu dua kali produksi hari Selasa.", "Selisih produksi hari Kamis dan Senin adalah 25 liter.", "Produksi susu paling sedikit terjadi pada hari Selasa."],
+      kunci: [0, 2, 3],
+      bahas: "Senin 200 L, Selasa 175 L, Rabu 250 L, Kamis 225 L. Jumlah 850 L. Dua kali Selasa $= 350$ L, bukan 250 L. Kamis − Senin $= 25$ L. Paling sedikit hari Selasa."
+    },
+    {
+      tipe: "pg",
+      stimulus: pinjam,
+      teks: "Persentase buku komik yang dipinjam dari seluruh buku yang dipinjam adalah ....",
+      opsi: ["30%", "60%", "25%", "20%"],
+      kunci: 0,
+      bahas: "Jumlah buku $50 + 30 + 60 + 20 + 40 = 200$. Komik $\\frac{60}{200} = \\frac{30}{100} = 30\\%$."
+    },
+    {
+      tipe: "bs",
+      stimulus: pinjam,
+      teks: "Berdasarkan diagram tersebut, tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan berikut!",
+      pernyataan: [
+        { teks: "Jumlah buku dongeng dan sains yang dipinjam adalah 80 buku.", kunci: true },
+        { teks: "Jenis buku yang paling banyak dipinjam (modus) adalah komik.", kunci: true },
+        { teks: "Banyak buku sejarah yang dipinjam adalah $\\frac{1}{5}$ dari seluruh buku yang dipinjam.", kunci: false }
+      ],
+      bahas: "Dongeng + sains $= 50 + 30 = 80$. Komik paling banyak (60). Sejarah $\\frac{20}{200} = \\frac{1}{10}$, bukan $\\frac{1}{5}$."
+    },
+    {
+      tipe: "pgk",
+      stimulus: pinjam,
+      teks: "Pilihlah pernyataan yang benar berdasarkan diagram tersebut! Jawaban benar lebih dari satu.",
+      opsi: ["Buku sains adalah buku yang paling sedikit dipinjam.", "Agar sama dengan buku sains, peminjaman buku sejarah harus bertambah 10 buku.", "Buku dongeng lebih banyak dipinjam daripada buku biografi.", "Jumlah buku komik dan sejarah yang dipinjam adalah 40% dari seluruh buku."],
+      kunci: [1, 2, 3],
+      bahas: "Yang paling sedikit adalah sejarah (20), bukan sains. Sains − sejarah $= 30 - 20 = 10$. Dongeng (50) lebih banyak daripada biografi (40). Komik + sejarah $= 80$, dan $\\frac{80}{200} = 40\\%$."
+    }
   ]
 });
 }
