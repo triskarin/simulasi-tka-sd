@@ -264,10 +264,15 @@ tambahPaket({
     {
       tipe: "pg",
       stimulus: puisi,
-      teks: "Larik <i>tanah kering kini tersenyum</i> menggunakan gaya bahasa yang membuat benda mati seolah-olah hidup seperti manusia. Gaya bahasa ini disebut ....",
-      opsi: ["Personifikasi", "Hiperbola", "Perumpamaan", "Pengulangan"],
+      teks: "Makna larik <i>tanah kering kini tersenyum</i> dalam puisi tersebut adalah ....",
+      opsi: [
+        "tanah yang kering menjadi segar kembali karena hujan",
+        "tanah kering berubah bentuk seperti wajah manusia",
+        "petani tersenyum sambil melihat tanahnya",
+        "tanah menjadi semakin kering setelah hujan"
+      ],
       kunci: 0,
-      bahas: "Tanah digambarkan dapat tersenyum seperti manusia. Gaya bahasa seperti ini disebut personifikasi."
+      bahas: "Tanah tidak benar-benar tersenyum. Ungkapan itu berarti tanah yang kering menjadi segar dan subur kembali setelah turun hujan."
     },
     {
       tipe: "pg",
@@ -385,13 +390,19 @@ tambahPaket({
       bahas: "Uang itu tabungan Kak Nadia untuk membeli seragam SMP. Kak Nadia adalah kakak kelas 6, bukan teman sekelas Sari."
     },
 
-    /* --- Soal kebahasaan dan kosakata --- */
+    /* --- Soal pemahaman tambahan dan kosakata --- */
     {
       tipe: "pg",
-      teks: "Kata hubung yang tepat untuk melengkapi kalimat <i>Adik rajin belajar setiap malam ... ia mendapat nilai yang bagus.</i> adalah ....",
-      opsi: ["tetapi", "sehingga", "atau", "walaupun"],
-      kunci: 1,
-      bahas: "Kalimat menunjukkan sebab-akibat: rajin belajar menyebabkan nilai bagus. Kata hubung yang tepat adalah 'sehingga'."
+      stimulus: listrik,
+      teks: "Bacalah kembali teks <i>Ayo Hemat Energi Listrik!</i> Judul teks tersebut sesuai dengan isinya karena ....",
+      opsi: [
+        "teks berisi ajakan, cara, dan keuntungan menghemat listrik",
+        "teks hanya menjelaskan cara kerja pembangkit listrik",
+        "teks menceritakan pengalaman sebuah keluarga membayar tagihan listrik",
+        "teks menjelaskan sejarah ditemukannya listrik"
+      ],
+      kunci: 0,
+      bahas: "Judul berupa ajakan untuk menghemat listrik. Isinya memang menjelaskan alasan berhemat, cara menghemat, dan keuntungannya, lalu ditutup dengan ajakan. Jadi judul dan isi saling sesuai."
     },
     { tipe: "pg", teks: "Kalimat yang menggunakan kosakata <b>khusus</b> sehingga maknanya lebih rinci adalah ....",
       opsi: ["Ibu membeli sayur di pasar.", "Ibu membeli bayam dan kangkung di pasar.", "Ibu membeli makanan di pasar.", "Ibu membeli barang di pasar."], kunci: 1,

@@ -387,18 +387,19 @@ tambahPaket({
       bahas: "Rani akhirnya membelikan tas baru untuk adiknya, bukan sepatu untuk dirinya."
     },
 
-    /* --- Soal kebahasaan dan kosakata --- */
+    /* --- Soal pemahaman tambahan dan kosakata --- */
     {
       tipe: "pg",
-      teks: "Penulisan kalimat yang menggunakan huruf kapital dengan <b>benar</b> adalah ....",
+      stimulus: sungai,
+      teks: "Bacalah kembali teks <i>Sungai Bersih, Kampung Sehat</i>. Bagan yang paling tepat untuk meringkas isi bacaan tersebut adalah ....",
       opsi: [
-        "kami berlibur ke danau toba pada bulan juli.",
-        "Kami berlibur ke Danau Toba pada bulan Juli.",
-        "Kami Berlibur ke danau Toba pada Bulan juli.",
-        "Kami berlibur ke danau toba pada Bulan Juli."
+        "Warga membuang sampah ke sungai → sungai kotor dan banjir → warga bergotong royong → sungai jernih kembali",
+        "Warga bergotong royong → warga membuang sampah ke sungai → sungai jernih kembali → banjir",
+        "Sungai jernih → anak-anak menangkap ikan → warga membuat bank sampah → sungai berbau",
+        "Hujan deras turun → warga menanam pohon → sampah menyumbat sungai → sungai cokelat"
       ],
-      kunci: 1,
-      bahas: "Huruf kapital dipakai di awal kalimat, nama geografi (Danau Toba), dan nama bulan (Juli). Kata 'bulan' tidak diawali kapital."
+      kunci: 0,
+      bahas: "Urutan isi bacaan: sungai menjadi kotor karena sampah dan menyebabkan banjir (masalah), warga bergotong royong (usaha), lalu sungai jernih kembali (hasil). Bagan lain urutannya tidak sesuai."
     },
     { tipe: "pg", teks: "Kata berikut yang termasuk kosakata <b>umum</b> adalah ....",
       opsi: ["Mawar", "Melati", "Bunga", "Anggrek"], kunci: 2,

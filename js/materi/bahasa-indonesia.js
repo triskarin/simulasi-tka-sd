@@ -133,13 +133,11 @@ tambahMateri({
 tambahMateri({
   id: "bind-puisi",
   mapel: "Bahasa Indonesia",
-  judul: "Memahami Puisi",
-  ringkas: "Bait dan larik, tema, makna kiasan, majas (personifikasi, perumpamaan, hiperbola), suasana, dan amanat puisi.",
+  judul: "Puisi dan Makna Ungkapan",
+  ringkas: "Bait dan larik, tema, suasana, amanat, serta cara menjelaskan makna ungkapan dalam puisi dan cerita.",
   isi: `
-<h4>1. Bagian puisi</h4>
+<h4>1. Bagian dan unsur puisi</h4>
 <p><b>Larik</b> = satu baris puisi. <b>Bait</b> = kumpulan larik (seperti paragraf dalam cerita).</p>
-
-<h4>2. Unsur yang sering ditanyakan</h4>
 <table>
 <tr><th>Unsur</th><th>Pertanyaan penuntun</th></tr>
 <tr><td>Tema</td><td>Puisi ini secara keseluruhan membicarakan apa? (ibu, guru, sahabat, alam, tanah air)</td></tr>
@@ -147,90 +145,127 @@ tambahMateri({
 <tr><td>Amanat</td><td>Pesan apa yang ingin disampaikan penyair kepada pembaca?</td></tr>
 </table>
 
-<h4>3. Makna kiasan dan majas</h4>
+<h4>2. Menjelaskan makna ungkapan</h4>
+<p>Ungkapan adalah kata atau kelompok kata yang maknanya <b>bukan makna sebenarnya</b>. Ungkapan ada di puisi maupun cerita. Yang ditanyakan dalam TKA adalah <b>maknanya</b>, bukan nama gayanya.</p>
 <table>
-<tr><th>Majas</th><th>Ciri</th><th>Contoh</th></tr>
-<tr><td>Personifikasi</td><td>Benda mati seolah-olah hidup seperti manusia</td><td><i>Daun-daun menari gembira</i></td></tr>
-<tr><td>Perumpamaan (simile)</td><td>Memakai kata <i>bagai, seperti, laksana, bak</i></td><td><i>Pulau-pulau bagai untaian zamrud</i></td></tr>
-<tr><td>Metafora</td><td>Membandingkan langsung tanpa kata pembanding</td><td><i>Guruku, engkaulah pelita</i></td></tr>
-<tr><td>Hiperbola</td><td>Melebih-lebihkan</td><td><i>Cintamu seluas lautan</i></td></tr>
+<tr><th>Ungkapan</th><th>Makna</th></tr>
+<tr><td><i>tanah kering kini tersenyum</i></td><td>tanah yang kering menjadi segar kembali</td></tr>
+<tr><td><i>Guruku, engkaulah pelita</i></td><td>guru membimbing seperti pelita yang menerangi</td></tr>
+<tr><td><i>ombak berkejaran tanpa lelah</i></td><td>ombak datang terus-menerus tanpa henti</td></tr>
+<tr><td><i>matanya berkaca-kaca</i></td><td>hampir menangis karena terharu atau sedih</td></tr>
+<tr><td><i>jantungnya berdebar kencang</i></td><td>sangat cemas, gugup, atau takut</td></tr>
+<tr><td><i>membanting tulang</i></td><td>bekerja sangat keras</td></tr>
+<tr><td><i>ringan tangan</i></td><td>suka menolong</td></tr>
 </table>
-<div class="tips">Untuk mencari makna kiasan, pikirkan <b>sifat</b> benda pembandingnya. Pelita/lentera sifatnya menerangi → artinya membimbing. Zamrud sifatnya hijau dan berharga → pulau yang indah.</div>`,
+<div class="tips"><b>Langkah:</b> (1) baca kalimat sebelum dan sesudahnya, (2) pikirkan <b>sifat</b> benda yang disebut (pelita → menerangi, zamrud → hijau dan berharga), (3) pilih makna yang cocok dengan isi teks, bukan makna kata per kata.</div>`,
   contoh: [
     {
       soal: "<i>Sahabat, kau bagai bintang / tak selalu tampak di siang hari / namun aku tahu kau selalu ada</i><br>Apa makna larik tersebut?",
-      bahas: "Bintang tetap ada walau tak terlihat di siang hari.<br>Maknanya: <b>sahabat tidak selalu terlihat, tetapi selalu ada untuk kita</b>. Majasnya perumpamaan (memakai kata <i>bagai</i>)."
+      bahas: "Bintang tetap ada walau tak terlihat di siang hari.<br>Maknanya: <b>sahabat tidak selalu terlihat, tetapi selalu ada untuk kita</b>."
+    },
+    {
+      soal: "<i>Mendengar namanya dipanggil sebagai juara, mata Raka berkaca-kaca.</i> Apa makna ungkapan yang dicetak miring?",
+      bahas: "Raka tidak sedang bercermin. <b>Mata berkaca-kaca</b> berarti matanya basah karena hampir menangis. Di sini karena terharu dan bahagia."
     }
   ],
   latihan: [
-    { teks: "<i>Angin berbisik di telingaku.</i> Larik ini menggunakan majas ....", opsi: ["Hiperbola", "Personifikasi", "Perumpamaan", "Pengulangan"], kunci: 1, bahas: "Angin digambarkan bisa berbisik seperti manusia." },
-    { teks: "<i>Wajahnya bulat seperti bulan purnama.</i> Majas pada kalimat ini ....", opsi: ["Perumpamaan", "Personifikasi", "Hiperbola", "Metafora"], kunci: 0, bahas: "Ada kata pembanding 'seperti'." },
+    { teks: "<i>Angin berbisik di telingaku.</i> Makna larik ini adalah ....", opsi: ["angin bertiup pelan dan lembut", "ada orang yang berbisik", "angin bertiup sangat kencang", "telinga terasa sakit"], kunci: 0, bahas: "Berbisik itu suara pelan. Angin berbisik berarti angin bertiup pelan dan lembut." },
+    { teks: "<i>Ayah membanting tulang demi keluarganya.</i> Makna ungkapan tersebut adalah ....", opsi: ["Ayah terluka", "Ayah bekerja keras", "Ayah marah", "Ayah berolahraga"], kunci: 1, bahas: "Membanting tulang berarti bekerja sangat keras." },
     { teks: "Satu baris dalam puisi disebut ....", opsi: ["Bait", "Larik", "Paragraf", "Rima"], kunci: 1, bahas: "Larik = baris puisi." },
     { teks: "<i>Ibu, engkaulah matahariku.</i> Makna kata matahari pada larik itu adalah ....", opsi: ["Sumber panas", "Sumber semangat dan kehidupan", "Benda di langit", "Waktu siang"], kunci: 1, bahas: "Matahari memberi cahaya dan kehidupan; ibu diibaratkan sumber semangat." },
-    { teks: "<i>Tangisnya membanjiri seluruh kota.</i> Kalimat ini menggunakan majas ....", opsi: ["Personifikasi", "Hiperbola", "Perumpamaan", "Metafora"], kunci: 1, bahas: "Berlebihan: tangisan tidak mungkin membanjiri kota." }
+    { teks: "<i>Dina dikenal ringan tangan di kelasnya.</i> Artinya Dina ....", opsi: ["suka memukul", "suka menolong", "tangannya kecil", "malas bekerja"], kunci: 1, bahas: "Ringan tangan berarti suka menolong orang lain." }
   ]
 });
 
 tambahMateri({
-  id: "bind-kebahasaan",
+  id: "bind-ikhtisar",
   mapel: "Bahasa Indonesia",
-  judul: "Kebahasaan: Ejaan dan Kata",
-  ringkas: "Huruf kapital, tanda baca, kata baku, sinonim–antonim, kata hubung, imbuhan, kata ulang, dan jenis kalimat.",
+  judul: "Ikhtisar dan Bagan Isi Teks",
+  ringkas: "Menyusun kembali informasi dari teks menjadi ikhtisar (ringkasan) atau bagan alur, sebab-akibat, dan perbandingan.",
   isi: `
-<h4>1. Huruf kapital dipakai untuk</h4>
-<ul>
-<li>Awal kalimat: <i>Kami berangkat pagi.</i></li>
-<li>Nama orang, tempat, geografi: <i>Rani, Danau Toba, Jawa Tengah</i>.</li>
-<li>Nama hari, bulan, hari raya: <i>Senin, Juli, Idulfitri</i> (kata <i>hari</i> dan <i>bulan</i> sendiri tetap huruf kecil).</li>
-<li>Judul buku dan nama lembaga: <i>Habis Gelap Terbitlah Terang</i>.</li>
-</ul>
+<h4>1. Apa itu ikhtisar dan bagan?</h4>
+<p><b>Ikhtisar</b> adalah ringkasan yang memuat pokok-pokok isi teks dengan kalimat yang lebih singkat. <b>Bagan</b> adalah ikhtisar dalam bentuk gambar sederhana: kotak, panah, atau tabel.</p>
 
-<h4>2. Tanda baca</h4>
+<h4>2. Jenis bagan yang sering dipakai</h4>
 <table>
-<tr><th>Tanda</th><th>Dipakai untuk</th></tr>
-<tr><td>Titik (.)</td><td>Akhir kalimat berita</td></tr>
-<tr><td>Koma (,)</td><td>Memisahkan rincian: <i>sayur, buah, dan ikan</i>; setelah kata <i>oleh karena itu, jadi</i> di awal kalimat</td></tr>
-<tr><td>Tanya (?)</td><td>Akhir kalimat tanya</td></tr>
-<tr><td>Seru (!)</td><td>Kalimat perintah, ajakan, atau seruan</td></tr>
+<tr><th>Jenis</th><th>Cocok untuk teks</th><th>Contoh</th></tr>
+<tr><td>Bagan alur (urutan)</td><td>Langkah membuat sesuatu, proses alam, urutan peristiwa cerita</td><td>Penguapan → pengembunan → hujan → air mengalir → penguapan lagi</td></tr>
+<tr><td>Bagan sebab-akibat</td><td>Teks yang menjelaskan masalah dan akibatnya</td><td>Membuang sampah ke sungai → sungai tersumbat → banjir</td></tr>
+<tr><td>Tabel perbandingan</td><td>Teks yang membandingkan dua hal</td><td>Batik tulis (canting, lama, mahal) dan batik cap (cap tembaga, cepat, murah)</td></tr>
+<tr><td>Peta pikiran</td><td>Teks yang membahas satu topik dengan beberapa bagian</td><td>Komodo → tempat hidup, ciri tubuh, makanan, cara berburu</td></tr>
 </table>
 
-<h4>3. Kata baku yang sering keliru</h4>
-<table>
-<tr><th>Baku</th><td>apotek, nasihat, risiko, karier, praktik, kualitas, jadwal, sistem, aktivitas, ijazah</td></tr>
-<tr><th>Tidak baku</th><td>apotik, nasehat, resiko, karir, praktek, kwalitas, jadual, sistim, aktifitas, ijasah</td></tr>
-</table>
-
-<h4>4. Makna kata</h4>
-<p><b>Sinonim</b> = persamaan kata (<i>gigih – pantang menyerah</i>). <b>Antonim</b> = lawan kata (<i>ramai – sepi</i>).</p>
-
-<h4>5. Kata hubung (konjungsi)</h4>
-<table>
-<tr><th>Hubungan</th><th>Kata hubung</th></tr>
-<tr><td>Sebab–akibat</td><td>karena, sehingga, oleh karena itu</td></tr>
-<tr><td>Pertentangan</td><td>tetapi, namun, walaupun, meskipun</td></tr>
-<tr><td>Penambahan</td><td>dan, serta, juga</td></tr>
-<tr><td>Pilihan</td><td>atau</td></tr>
-<tr><td>Waktu</td><td>ketika, setelah, sebelum, lalu, kemudian</td></tr>
-</table>
-
-<h4>6. Imbuhan dan kata ulang</h4>
-<p>Subjek <b>melakukan</b> pekerjaan → kata kerja aktif <i>me-</i>: <i>Ibu <b>menyajikan</b> kue.</i> Subjek <b>dikenai</b> pekerjaan → <i>di-</i>: <i>Kue <b>disajikan</b> Ibu.</i></p>
-<p>Kata ulang bisa bermakna banyak (<i>buku-buku</i>) atau dilakukan berulang-ulang (<i>berlari-lari</i>).</p>
-
-<h4>7. Jenis kalimat</h4>
-<p>Kalimat ajakan memakai <i>ayo, mari, marilah</i>. Kalimat tanya memakai <i>apa, siapa, di mana, kapan, mengapa, bagaimana, berapa</i>.</p>`,
+<h4>3. Langkah menyusun ikhtisar</h4>
+<ol>
+<li>Temukan ide pokok setiap paragraf.</li>
+<li>Pilih kata kunci: siapa, apa, di mana, kapan, mengapa, bagaimana.</li>
+<li>Susun sesuai urutan dalam teks (jangan menukar urutan).</li>
+<li>Periksa: apakah semua isi bagan ada di teks? Bagan yang menambah atau menukar informasi adalah jawaban yang salah.</li>
+</ol>`,
   contoh: [
     {
-      soal: "Perbaiki penulisan kalimat: <i>kami berlibur ke danau toba pada bulan juli.</i>",
-      bahas: "Awal kalimat, nama geografi, dan nama bulan memakai kapital; kata <i>bulan</i> tetap kecil.<br><b>Kami berlibur ke Danau Toba pada bulan Juli.</b>"
+      soal: "Teks: <i>Biji kacang hijau direndam 2 jam, lalu diletakkan di atas kapas basah. Setelah 2 hari, biji berkecambah.</i> Buatlah bagan alurnya.",
+      bahas: "Merendam biji 2 jam → meletakkan di kapas basah → menunggu 2 hari → biji berkecambah."
+    },
+    {
+      soal: "Teks: <i>Pohon di hutan ditebang. Akibatnya tanah tidak ada yang menahan sehingga terjadi longsor.</i> Bagan apa yang cocok?",
+      bahas: "Bagan sebab-akibat: pohon ditebang → tanah tidak tertahan akar → longsor."
     }
   ],
   latihan: [
-    { teks: "Kata baku di bawah ini adalah ....", opsi: ["Resiko", "Nasehat", "Apotek", "Praktek"], kunci: 2, bahas: "Bentuk baku: risiko, nasihat, apotek, praktik." },
-    { teks: "<i>Hujan turun deras ... kami tetap berangkat sekolah.</i> Kata hubung yang tepat ....", opsi: ["sehingga", "tetapi", "karena", "atau"], kunci: 1, bahas: "Hubungan pertentangan → tetapi." },
-    { teks: "Antonim kata <b>rajin</b> adalah ....", opsi: ["Tekun", "Giat", "Malas", "Pandai"], kunci: 2, bahas: "Lawan kata rajin adalah malas." },
-    { teks: "Penulisan yang benar adalah ....", opsi: ["hari senin", "Hari senin", "hari Senin", "HARI senin"], kunci: 2, bahas: "Nama hari memakai kapital, kata 'hari' tidak (kecuali di awal kalimat)." },
-    { teks: "Kalimat ajakan yang tepat adalah ....", opsi: ["Kemarin kami ke taman.", "Mari kita jaga kebersihan kelas!", "Siapa yang menyapu kelas?", "Kelas kami bersih."], kunci: 1, bahas: "Kalimat ajakan memakai 'mari' dan diakhiri tanda seru." }
+    { teks: "Teks yang berisi langkah-langkah membuat es buah paling tepat diringkas dengan ....", opsi: ["bagan alur", "tabel perbandingan", "daftar tokoh", "puisi"], kunci: 0, bahas: "Langkah-langkah berurutan paling cocok dibuat bagan alur." },
+    { teks: "Teks yang membandingkan rumah adat Honai dan Rumah Gadang paling tepat diringkas dengan ....", opsi: ["bagan alur", "tabel perbandingan", "bagan sebab-akibat", "kalimat tanya"], kunci: 1, bahas: "Dua hal yang dibandingkan cocok disajikan dalam tabel perbandingan." },
+    { teks: "Teks: <i>Raka berlatih dengan sepatu robek. Teman-teman menabung dan membelikannya sepatu. Raka menjadi juara kedua.</i> Bagan alur yang tepat adalah ....", opsi: ["Raka juara → berlatih → diberi sepatu", "Berlatih dengan sepatu robek → diberi sepatu oleh teman → juara kedua", "Diberi sepatu → sepatu robek → juara kedua", "Teman menabung → Raka kalah → sepatu robek"], kunci: 1, bahas: "Ikuti urutan dalam teks: berlatih, diberi sepatu, lalu juara." },
+    { teks: "Bagan berikut yang merupakan bagan sebab-akibat adalah ....", opsi: ["Senin → Selasa → Rabu", "Hujan deras → sungai meluap → banjir", "Batik tulis | batik cap", "Bahan: melon, apel, leci"], kunci: 1, bahas: "Hujan deras menyebabkan sungai meluap, lalu terjadi banjir." },
+    { teks: "Ciri bagan ikhtisar yang benar adalah ....", opsi: ["menambah informasi baru di luar teks", "memuat pokok-pokok isi teks secara singkat", "menukar urutan peristiwa", "menyalin seluruh teks"], kunci: 1, bahas: "Ikhtisar memuat pokok-pokok isi teks dengan singkat dan sesuai urutan." }
+  ]
+});
+
+tambahMateri({
+  id: "bind-evaluasi",
+  mapel: "Bahasa Indonesia",
+  judul: "Evaluasi dan Apresiasi Teks",
+  ringkas: "Menilai relevansi isi teks dengan kehidupan sehari-hari, kesesuaian antarinformasi, perubahan tokoh, dan respons emosional terhadap cerita.",
+  isi: `
+<h4>1. Relevansi dengan kehidupan sehari-hari</h4>
+<p>Hubungkan peristiwa atau pesan dalam teks dengan pengalamanmu. Tanyakan: <i>Pernahkah aku mengalami hal serupa? Apa contoh nyata pesan ini di rumah atau sekolah?</i></p>
+<div class="tips">Contoh: cerita Nadia berkebun di atap dengan barang bekas → contoh nyata: menanam cabai di ember bekas di teras rumah.</div>
+
+<h4>2. Kesesuaian antarunsur dan antarinformasi</h4>
+<ul>
+<li><b>Judul dan isi</b>: apakah judul menggambarkan seluruh isi teks?</li>
+<li><b>Alasan dan bukti</b>: apakah informasi yang satu mendukung informasi yang lain? (alasan sakit ↔ surat keterangan dokter)</li>
+<li><b>Watak dan perbuatan tokoh</b>: tokoh yang disebut jujur seharusnya berbuat jujur dalam cerita.</li>
+<li><b>Gambar/tabel dan teks</b>: angka di tabel harus sama dengan yang ditulis di teks.</li>
+</ul>
+
+<h4>3. Perubahan objek, tokoh, dan latar</h4>
+<p>Bandingkan keadaan di <b>awal</b> dan di <b>akhir</b> teks.</p>
+<table>
+<tr><th>Yang berubah</th><th>Awal</th><th>Akhir</th></tr>
+<tr><td>Tokoh (Lulu)</td><td>takut air</td><td>berani masuk sungai</td></tr>
+<tr><td>Objek (Sungai Cibening)</td><td>kotor dan berbau</td><td>jernih kembali</td></tr>
+<tr><td>Latar suasana (Nenek)</td><td>kesepian</td><td>bahagia bisa melihat keluarga</td></tr>
+</table>
+
+<h4>4. Respons emosional terhadap cerita</h4>
+<p>Respons emosional adalah perasaan pembaca saat membaca bagian cerita: senang, lega, terharu, sedih, kesal, kagum. Pilih perasaan yang <b>paling sesuai dengan peristiwa</b> dalam cerita dan dapat dijelaskan alasannya.</p>`,
+  contoh: [
+    {
+      soal: "Dalam cerita, Dimas memindahkan contekan ke laci tanpa membukanya, lalu mengerjakan ulangan sendiri. Bagaimana perasaan pembaca yang paling sesuai?",
+      bahas: "Pembaca merasa <b>kagum atau bangga</b> karena Dimas memilih jujur walaupun soalnya sulit."
+    },
+    {
+      soal: "Judul teks <i>Ayo Hemat Energi Listrik!</i> berisi ajakan. Apakah judul sesuai dengan isi yang menjelaskan cara dan keuntungan menghemat listrik?",
+      bahas: "Sesuai. Isi teks menjelaskan alasan, cara, dan keuntungan berhemat, lalu ditutup ajakan, sama seperti maksud judulnya."
+    }
+  ],
+  latihan: [
+    { teks: "Cerita tentang anak yang mengembalikan dompet temuan paling relevan dengan pengalaman ....", opsi: ["menyerahkan pensil temuan kepada guru", "membeli dompet baru", "menabung di celengan", "bermain di taman"], kunci: 0, bahas: "Pesannya kejujuran mengembalikan barang temuan, sama seperti menyerahkan pensil temuan." },
+    { teks: "Di awal cerita Pipit suka mengejek, di akhir cerita Pipit meminta maaf. Perubahan yang terjadi adalah perubahan ....", opsi: ["latar tempat", "sikap tokoh", "judul cerita", "waktu cerita"], kunci: 1, bahas: "Yang berubah adalah sikap tokoh Pipit." },
+    { teks: "Surat izin menyebut anak sakit demam. Informasi yang sesuai dan mendukungnya adalah ....", opsi: ["alamat sekolah", "surat keterangan dokter", "nama kepala sekolah", "jadwal pelajaran"], kunci: 1, bahas: "Surat keterangan dokter menguatkan alasan sakit." },
+    { teks: "Perasaan pembaca yang paling sesuai ketika tokoh berhasil menyelamatkan temannya adalah ....", opsi: ["lega dan kagum", "bosan", "kesal", "takut"], kunci: 0, bahas: "Keberhasilan menolong teman membuat pembaca lega dan kagum." },
+    { teks: "Sebuah cerita berjudul <i>Liburan di Pantai</i>, tetapi seluruh isinya tentang belajar di perpustakaan. Pernyataan yang tepat adalah ....", opsi: ["judul sesuai dengan isi", "judul tidak sesuai dengan isi", "cerita tidak punya tokoh", "cerita tidak punya latar"], kunci: 1, bahas: "Judul menyebut pantai, tetapi isinya tentang perpustakaan, jadi tidak sesuai." }
   ]
 });
 

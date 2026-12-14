@@ -52,17 +52,18 @@ tambahPaket({
     },
     {
       tipe: "pg",
-      teks: "Untuk membuat 12 kue, Ibu memerlukan 2 gelas tepung. Jika Ibu ingin membuat 30 kue, tepung yang diperlukan adalah ....",
-      opsi: ["4 gelas", "5 gelas", "6 gelas", "7 gelas"],
-      kunci: 1,
-      bahas: "Perbandingan senilai: $\\frac{30}{12} \\times 2 = \\frac{60}{12} = 5$ gelas tepung."
+      stimulus: GB.pecahan(8, 6, "Bagian yang diarsir"),
+      teks: "Pecahan yang senilai dengan bagian yang diarsir pada gambar adalah ....",
+      opsi: ["$\\frac{3}{4}$", "$\\frac{2}{3}$", "$\\frac{6}{10}$", "$\\frac{5}{8}$"],
+      kunci: 0,
+      bahas: "Ada 6 dari 8 bagian yang diarsir, yaitu $\\frac{6}{8}$. Pembilang dan penyebut dibagi 2: $\\frac{6}{8} = \\frac{3}{4}$."
     },
     {
       tipe: "pg",
-      teks: "$2\\frac{1}{4} : \\frac{3}{4} = \\dots$",
-      opsi: ["$\\frac{27}{16}$", "$2$", "$3$", "$3\\frac{1}{4}$"],
-      kunci: 2,
-      bahas: "$2\\frac{1}{4} = \\frac{9}{4}$. Pembagian diubah menjadi perkalian dengan kebalikan: $\\frac{9}{4} \\times \\frac{4}{3} = \\frac{36}{12} = 3$."
+      teks: "$2\\frac{1}{4} : 3 = \\dots$",
+      opsi: ["$\\frac{3}{4}$", "$6\\frac{3}{4}$", "$\\frac{1}{4}$", "$1\\frac{1}{3}$"],
+      kunci: 0,
+      bahas: "$2\\frac{1}{4} = \\frac{9}{4}$. Membagi dengan 3 sama dengan mengalikan $\\frac{1}{3}$: $\\frac{9}{4} \\times \\frac{1}{3} = \\frac{9}{12} = \\frac{3}{4}$."
     },
     {
       tipe: "pgk",
@@ -87,10 +88,10 @@ tambahPaket({
     },
     {
       tipe: "pg",
-      teks: "Perbandingan banyak kelereng Andi dan Budi adalah $3 : 5$. Jumlah kelereng mereka 64 butir. Banyak kelereng Budi adalah ....",
-      opsi: ["24 butir", "32 butir", "40 butir", "48 butir"],
-      kunci: 2,
-      bahas: "Jumlah bagian $3 + 5 = 8$. Kelereng Budi $= \\frac{5}{8} \\times 64 = 40$ butir."
+      teks: "$2$ liter $+ 15$ dL $+ 350$ mL $= \\dots$ mL",
+      opsi: ["3.850", "2.365", "5.350", "3.650"],
+      kunci: 0,
+      bahas: "$2$ liter $= 2.000$ mL dan $15$ dL $= 1.500$ mL (1 dL = 100 mL). Jadi $2.000 + 1.500 + 350 = 3.850$ mL."
     },
     {
       tipe: "pg",
@@ -175,11 +176,11 @@ tambahPaket({
     },
     {
       tipe: "pg",
-      stimulus: GB.lingkaran("7 m"),
-      teks: "Sebuah taman berbentuk lingkaran memiliki jari-jari 7 m. Luas taman tersebut adalah .... $\\left(\\pi = \\frac{22}{7}\\right)$",
-      opsi: ["44 m²", "88 m²", "154 m²", "616 m²"],
-      kunci: 2,
-      bahas: "Luas lingkaran $= \\pi \\times r \\times r = \\frac{22}{7} \\times 7 \\times 7 = 154$ m²."
+      stimulus: GB.segiBanyak(6, "7 m", "Taman berbentuk segi enam beraturan"),
+      teks: "Sebuah taman berbentuk segi enam beraturan dengan panjang sisi 7 m seperti gambar. Pak Dodi berlari mengelilingi taman itu sebanyak 3 kali. Jarak yang ditempuh Pak Dodi adalah ....",
+      opsi: ["42 m", "126 m", "84 m", "147 m"],
+      kunci: 1,
+      bahas: "Segi enam beraturan memiliki 6 sisi sama panjang. Keliling $= 6 \\times 7 = 42$ m. Tiga kali putaran: $3 \\times 42 = 126$ m."
     },
     {
       tipe: "pg",
@@ -224,15 +225,15 @@ tambahPaket({
     },
     {
       tipe: "bs",
-      stimulus: GB.prismaSegitiga("Prisma segitiga"),
-      teks: "Tentukan benar atau salah setiap pernyataan tentang bangun ruang <b>prisma segitiga</b> berikut.",
+      stimulus: GB.susunKubus([[1, 1, 0], [2, 2, 1]], "Susunan kubus satuan", true),
+      teks: "Gambar di samping adalah susunan kubus satuan beserta denahnya. Angka pada denah menunjukkan banyak kubus pada setiap tumpukan. Tentukan benar atau salah setiap pernyataan berikut.",
       pernyataan: [
-        { teks: "Prisma segitiga memiliki 5 sisi.", kunci: true },
-        { teks: "Prisma segitiga memiliki 9 rusuk.", kunci: true },
-        { teks: "Prisma segitiga memiliki 8 titik sudut.", kunci: false },
-        { teks: "Alas dan tutup prisma segitiga berbentuk segitiga.", kunci: true }
+        { teks: "Banyak kubus satuan pada susunan itu ada 7.", kunci: true },
+        { teks: "Tampak depan susunan itu terdiri atas 5 persegi.", kunci: true },
+        { teks: "Tampak atas susunan itu terdiri atas 6 persegi.", kunci: false },
+        { teks: "Jika panjang rusuk setiap kubus 2 cm, volume susunan itu 14 cm³.", kunci: false }
       ],
-      bahas: "Prisma segitiga: 5 sisi (2 segitiga + 3 persegi panjang), 9 rusuk, dan 6 titik sudut."
+      bahas: "Baris depan berisi 1 + 1 = 2 kubus dan baris belakang 2 + 2 + 1 = 5 kubus, jadi ada 7 kubus. Tampak depan: tinggi tiap kolom 2, 2, 1 sehingga ada 5 persegi. Tampak atas: ada 5 petak yang terisi (2 di depan, 3 di belakang), bukan 6. Volume satu kubus $2 \\times 2 \\times 2 = 8$ cm³, sehingga volume susunan $7 \\times 8 = 56$ cm³."
     },
     {
       tipe: "pg",

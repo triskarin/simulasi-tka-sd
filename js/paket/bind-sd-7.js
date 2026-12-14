@@ -160,9 +160,19 @@ tambahPaket({
       bahas: "Bait ketiga: jasamu takkan pernah kulupa, artinya penulis tidak akan melupakan sekolahnya." },
 
     /* --- Teks 6: Es Buah --- */
-    { tipe: "pg", stimulus: esbuah, teks: "Teks tersebut termasuk jenis teks ....",
-      opsi: ["Cerita", "Prosedur", "Pengumuman", "Biografi"], kunci: 1,
-      bahas: "Teks berisi bahan dan langkah-langkah membuat sesuatu, jadi termasuk teks prosedur." },
+    {
+      tipe: "pg",
+      stimulus: esbuah,
+      teks: "Ringkasan langkah membuat es buah yang sesuai dengan teks adalah ....",
+      opsi: [
+        "Cuci buah → potong buah → campur dengan leci, sirup, dan air → tambahkan es batu",
+        "Potong buah → cuci buah → tambahkan es batu → tuangkan sirup",
+        "Tuangkan sirup → cuci buah → potong buah → sajikan tanpa es",
+        "Tambahkan es batu → kupas buah → cuci buah → aduk rata"
+      ],
+      kunci: 0,
+      bahas: "Urutan dalam teks: mencuci buah, mengupas dan memotong buah, memasukkan buah dan leci, menuangkan sirup dan air lalu mengaduk, kemudian menambahkan es batu sesaat sebelum disajikan."
+    },
     { tipe: "pg", stimulus: esbuah, teks: "Langkah yang dilakukan setelah memotong buah berbentuk dadu adalah ....",
       opsi: ["Mencuci buah sampai bersih", "Memasukkan buah dan leci ke dalam mangkuk besar", "Menambahkan es batu", "Mengupas melon dan apel"], kunci: 1,
       bahas: "Langkah 3: masukkan potongan buah dan leci beserta airnya ke dalam mangkuk besar." },
@@ -187,10 +197,20 @@ tambahPaket({
       opsi: ["Sawi", "Ember", "Bibit", "Atap"], kunci: 0,
       bahas: "Sawi adalah salah satu jenis sayur yang ditanam Nadia." },
 
-    /* --- Kebahasaan dan kosakata --- */
-    { tipe: "pg", teks: "Kata baku terdapat pada kalimat ....",
-      opsi: ["Adik membeli obat di apotik.", "Kakak sedang membaca koran.", "Ayah memeriksa rapot adik.", "Ibu menyiapkan jadual piket."], kunci: 1,
-      bahas: "Bentuk baku: apotek, rapor, jadwal. Kata koran sudah baku." },
+    /* --- Pemahaman tambahan dan kosakata --- */
+    {
+      tipe: "pg",
+      stimulus: kebun,
+      teks: "Bacalah kembali cerita <i>Kebun Kecil di Atap Rumah</i>. Kegiatan sehari-hari yang paling sesuai dengan pesan cerita tersebut adalah ....",
+      opsi: [
+        "menanam cabai dalam ember bekas di teras rumah yang sempit",
+        "membuang botol plastik bekas karena tidak berguna",
+        "membeli semua sayur di pasar karena rumah tidak punya halaman",
+        "menunggu memiliki kebun yang luas sebelum mulai menanam"
+      ],
+      kunci: 0,
+      bahas: "Nadia tetap bisa berkebun walaupun halamannya sempit dengan memanfaatkan atap dan barang bekas. Menanam cabai di ember bekas di teras adalah contoh nyata pesan tersebut dalam kehidupan sehari-hari."
+    },
     { tipe: "pg", teks: "Kata umum yang tepat untuk kelompok kata <i>kemeja, celana, rok, jaket</i> adalah ....",
       opsi: ["Kain", "Pakaian", "Perhiasan", "Sepatu"], kunci: 1,
       bahas: "Kemeja, celana, rok, dan jaket adalah jenis-jenis pakaian. Jadi, kata umumnya pakaian." }

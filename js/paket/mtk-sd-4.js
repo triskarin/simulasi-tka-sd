@@ -44,10 +44,10 @@ tambahPaket({
     },
     {
       tipe: "pg",
-      teks: "$0{,}25 \\times 1{,}2 = \\dots$",
-      opsi: ["$0{,}03$", "$0{,}3$", "$3$", "$0{,}48$"],
-      kunci: 1,
-      bahas: "$25 \\times 12 = 300$. Ada 3 angka di belakang koma, jadi hasilnya $0{,}300 = 0{,}3$."
+      teks: "Bentuk persen dari $\\frac{9}{25}$ adalah ....",
+      opsi: ["9%", "25%", "36%", "34%"],
+      kunci: 2,
+      bahas: "Ubah penyebut menjadi 100: $\\frac{9}{25} = \\frac{9 \\times 4}{25 \\times 4} = \\frac{36}{100} = 36\\%$."
     },
     {
       tipe: "pg",
@@ -83,35 +83,35 @@ tambahPaket({
     },
     {
       tipe: "pg",
-      teks: "Perbandingan umur Ayah dan umur Dina adalah $7 : 2$. Selisih umur mereka 30 tahun. Umur Ayah adalah ....",
-      opsi: ["35 tahun", "40 tahun", "42 tahun", "48 tahun"],
-      kunci: 2,
-      bahas: "Selisih bagian $= 7 - 2 = 5$ bagian $= 30$ tahun, jadi 1 bagian $= 6$ tahun. Umur Ayah $= 7 \\times 6 = 42$ tahun."
+      teks: "Sebuah sekolah menerima 15 kardus buku. Setiap kardus berisi 24 buku. Semua buku dibagikan sama banyak kepada 8 kelas. Setiap kelas menerima ....",
+      opsi: ["45 buku", "40 buku", "48 buku", "360 buku"],
+      kunci: 0,
+      bahas: "Banyak buku $15 \\times 24 = 360$ buku. Dibagi 8 kelas: $360 : 8 = 45$ buku."
     },
     {
       tipe: "pg",
-      teks: "Sebuah mobil menghabiskan 5 liter bensin untuk menempuh jarak 60 km. Bensin yang diperlukan untuk menempuh jarak 156 km adalah ....",
-      opsi: ["11 liter", "12 liter", "13 liter", "14 liter"],
-      kunci: 2,
-      bahas: "1 liter untuk $60 : 5 = 12$ km. Untuk 156 km diperlukan $156 : 12 = 13$ liter."
+      teks: "Sebuah kereta api menempuh jarak 270 km dalam waktu 3 jam. Jika kecepatannya tetap, jarak yang ditempuh kereta dalam 5 jam adalah ....",
+      opsi: ["450 km", "360 km", "540 km", "405 km"],
+      kunci: 0,
+      bahas: "Kecepatan $= 270 : 3 = 90$ km/jam. Dalam 5 jam: $90 \\times 5 = 450$ km."
     },
     {
       tipe: "pg",
-      teks: "Perbandingan kelereng merah, biru, dan hijau milik Bayu adalah $2 : 3 : 5$. Jumlah kelereng seluruhnya 60 butir. Banyak kelereng biru adalah ....",
-      opsi: ["12 butir", "18 butir", "24 butir", "30 butir"],
-      kunci: 1,
-      bahas: "Jumlah bagian $2 + 3 + 5 = 10$. Kelereng biru $= \\frac{3}{10} \\times 60 = 18$ butir."
+      teks: "Pak Joko bekerja di luar kota selama 3 pekan 4 hari. Lama Pak Joko bekerja di luar kota adalah ....",
+      opsi: ["25 hari", "34 hari", "21 hari", "19 hari"],
+      kunci: 0,
+      bahas: "1 pekan = 7 hari, jadi 3 pekan $= 21$ hari. Ditambah 4 hari menjadi $21 + 4 = 25$ hari."
     },
     {
       tipe: "bs",
-      teks: "Sebuah peta memiliki skala $1 : 500.000$. Tentukan benar atau salah setiap pernyataan berikut.",
+      teks: "Tentukan benar atau salah setiap pernyataan tentang satuan volume berikut.",
       pernyataan: [
-        { teks: "Jarak 2 cm pada peta sama dengan 10 km sebenarnya.", kunci: true },
-        { teks: "Jarak 5 cm pada peta sama dengan 25 km sebenarnya.", kunci: true },
-        { teks: "Jarak sebenarnya 40 km digambar 4 cm pada peta.", kunci: false },
-        { teks: "Setiap 1 cm pada peta mewakili 5 km.", kunci: true }
+        { teks: "1 kL = 1.000 L", kunci: true },
+        { teks: "5 L = 50 dL", kunci: true },
+        { teks: "250 mL = 2,5 L", kunci: false },
+        { teks: "3 hL = 300 L", kunci: true }
       ],
-      bahas: "1 cm pada peta = 500.000 cm = 5 km. Jadi 2 cm = 10 km, 5 cm = 25 km, dan 40 km digambar $40 : 5 = 8$ cm."
+      bahas: "Setiap turun satu tangga satuan (kL, hL, daL, L, dL, cL, mL) dikali 10. 1 kL = 1.000 L, 5 L = 50 dL, 3 hL = 300 L. Sedangkan 250 mL = 0,25 L, bukan 2,5 L."
     },
     {
       tipe: "pg",
@@ -155,33 +155,27 @@ tambahPaket({
     },
     {
       tipe: "pg",
-      stimulus: GB.pintu("14 cm", "10 cm", "Persegi panjang dan setengah lingkaran"),
-      teks: "Bangun pada gambar terdiri atas persegi panjang dan setengah lingkaran. Luas bangun tersebut adalah .... $\\left(\\pi = \\frac{22}{7}\\right)$",
-      opsi: ["140 cm²", "217 cm²", "294 cm²", "154 cm²"],
-      kunci: 1,
-      bahas: "Persegi panjang $= 14 \\times 10 = 140$ cm². Setengah lingkaran berdiameter 14 cm (jari-jari 7 cm) $= \\frac{1}{2} \\times \\frac{22}{7} \\times 7 \\times 7 = 77$ cm². Total $= 217$ cm²."
+      stimulus: GB.bebas([[40, 30], [260, 30], [260, 190], [190, 190], [190, 120], [110, 120], [110, 190], [40, 190]], [[150, 22, "22 cm"], [48, 115, "16 cm", "start"], [150, 178, "8 cm"], [198, 160, "7 cm", "start"]], "Bangun datar gabungan"),
+      teks: "Perhatikan gambar. Bangun tersebut adalah persegi panjang yang bagian bawahnya dipotong berbentuk persegi panjang kecil. Luas bangun tersebut adalah ....",
+      opsi: ["296 cm²", "352 cm²", "240 cm²", "312 cm²"],
+      kunci: 0,
+      bahas: "Luas persegi panjang besar $22 \\times 16 = 352$ cm². Bagian yang dipotong $8 \\times 7 = 56$ cm². Luas bangun $352 - 56 = 296$ cm²."
     },
     {
       tipe: "pg",
-      stimulus: GB.lingkaran("21 cm", "r", "Lingkaran"),
-      teks: "Keliling lingkaran pada gambar adalah .... $\\left(\\pi = \\frac{22}{7}\\right)$",
-      opsi: ["66 cm", "132 cm", "264 cm", "1.386 cm"],
-      kunci: 1,
-      bahas: "Keliling $= 2 \\times \\pi \\times r = 2 \\times \\frac{22}{7} \\times 21 = 132$ cm."
+      stimulus: GB.segiBanyak(8, "9 cm", "Rambu berbentuk segi delapan beraturan"),
+      teks: "Sebuah papan rambu berbentuk segi delapan beraturan seperti gambar. Di sepanjang tepi papan akan dipasang list. Panjang list yang diperlukan adalah ....",
+      opsi: ["72 cm", "63 cm", "81 cm", "54 cm"],
+      kunci: 0,
+      bahas: "Segi delapan beraturan memiliki 8 sisi sama panjang. Keliling $= 8 \\times 9 = 72$ cm."
     },
     {
       tipe: "pgk",
-      stimulus: GB.kubus("s", "Volume kubus = 1.000 cm³"),
-      teks: "Sebuah kubus memiliki volume 1.000 cm³. Pilihlah <b>semua</b> pernyataan yang benar tentang kubus tersebut. (Jawaban lebih dari satu)",
-      opsi: [
-        "Panjang rusuknya 10 cm.",
-        "Luas satu sisinya 100 cm².",
-        "Luas permukaannya 600 cm².",
-        "Jumlah panjang seluruh rusuknya 100 cm.",
-        "Luas permukaannya sama dengan volumenya."
-      ],
+      stimulus: GB.susunKubus([[1, 1, 2], [2, 1, 3]], "Susunan kubus satuan", true),
+      teks: "Perhatikan susunan kubus satuan pada gambar. Angka pada denah menunjukkan banyak kubus pada setiap tumpukan. Pilihlah <b>semua</b> pernyataan yang benar. (Jawaban lebih dari satu)",
+      opsi: ["Banyak kubus pada susunan itu 10.", "Tampak depan: " + GB.kolom([2, 1, 3]), "Tampak samping kanan: " + GB.kolom([2, 3]), "Tampak depan: " + GB.kolom([1, 1, 2]), "Tampak atas terdiri atas 5 persegi."],
       kunci: [0, 1, 2],
-      bahas: "$10 \\times 10 \\times 10 = 1.000$, jadi rusuk 10 cm. Satu sisi $= 100$ cm², luas permukaan $= 6 \\times 100 = 600$ cm². Jumlah rusuk $= 12 \\times 10 = 120$ cm."
+      bahas: "Baris depan $1 + 1 + 2 = 4$ kubus, baris belakang $2 + 1 + 3 = 6$ kubus, jumlah 10. Tampak depan memakai tumpukan tertinggi tiap kolom: 2, 1, 3. Dari kanan, baris depan terlihat di kiri (tinggi 2) dan baris belakang di kanan (tinggi 3). Tampak atas terdiri atas $3 \\times 2 = 6$ persegi, bukan 5."
     },
     {
       tipe: "pg",
@@ -193,23 +187,23 @@ tambahPaket({
     },
     {
       tipe: "pg",
-      stimulus: GB.tabung("7 cm", "12 cm", "Kaleng susu"),
-      teks: "Sebuah kaleng susu berbentuk tabung seperti gambar. Volume kaleng tersebut adalah .... $\\left(\\pi = \\frac{22}{7}\\right)$",
-      opsi: ["1.848 cm³", "924 cm³", "616 cm³", "3.696 cm³"],
+      stimulus: GB.balok(120, 50, 80, "120 cm", "80 cm", "50 cm"),
+      teks: "Sebuah bak penampungan air berbentuk balok seperti gambar. Volume bak tersebut jika dinyatakan dalam liter adalah ....",
+      opsi: ["480 liter", "48 liter", "4.800 liter", "240 liter"],
       kunci: 0,
-      bahas: "Volume $= \\frac{22}{7} \\times 7 \\times 7 \\times 12 = 154 \\times 12 = 1.848$ cm³."
+      bahas: "Volume $= 120 \\times 80 \\times 50 = 480.000$ cm³. Karena 1 liter = 1.000 cm³, volumenya $480.000 : 1.000 = 480$ liter."
     },
     {
       tipe: "bs",
-      stimulus: GB.limasSegiempat("Limas segi empat"),
-      teks: "Perhatikan gambar limas segi empat. Tentukan benar atau salah setiap pernyataan berikut.",
+      stimulus: GB.balok(10, 4, 6, "10 cm", "6 cm", "4 cm"),
+      teks: "Perhatikan gambar balok. Tentukan benar atau salah setiap pernyataan berikut.",
       pernyataan: [
-        { teks: "Limas segi empat memiliki 5 sisi.", kunci: true },
-        { teks: "Limas segi empat memiliki 8 rusuk.", kunci: true },
-        { teks: "Limas segi empat memiliki 5 titik sudut.", kunci: true },
-        { teks: "Alas limas segi empat berbentuk segitiga.", kunci: false }
+        { teks: "Balok memiliki 8 titik sudut.", kunci: true },
+        { teks: "Volume balok tersebut 240 cm³.", kunci: true },
+        { teks: "Balok memiliki 6 rusuk.", kunci: false },
+        { teks: "Jika tingginya dijadikan dua kali lipat, volumenya menjadi 480 cm³.", kunci: true }
       ],
-      bahas: "Limas segi empat: 5 sisi (1 alas segi empat + 4 segitiga), 8 rusuk, dan 5 titik sudut. Alasnya segi empat."
+      bahas: "Balok memiliki 8 titik sudut, 12 rusuk, dan 6 sisi. Volume $= 10 \\times 6 \\times 4 = 240$ cm³. Jika tinggi menjadi 8 cm, volume $= 10 \\times 6 \\times 8 = 480$ cm³."
     },
     {
       tipe: "pg",
@@ -229,26 +223,26 @@ tambahPaket({
     },
     {
       tipe: "pg",
-      teks: "Nilai ulangan empat siswa adalah 80, 75, 90, dan 85. Setelah nilai Rina ditambahkan, rata-rata nilai kelima siswa menjadi 82. Nilai Rina adalah ....",
-      opsi: ["75", "80", "82", "85"],
+      teks: "Nilai ulangan delapan siswa adalah 80, 75, 90, 85, 80, 75, 80, dan 90. Modus data tersebut adalah ....",
+      opsi: ["75", "80", "85", "90"],
       kunci: 1,
-      bahas: "Jumlah nilai lima siswa $= 82 \\times 5 = 410$. Jumlah empat siswa $= 80 + 75 + 90 + 85 = 330$. Nilai Rina $= 410 - 330 = 80$."
+      bahas: "Modus adalah nilai yang paling sering muncul. Nilai 80 muncul 3 kali, lebih banyak daripada nilai lainnya."
     },
     {
       tipe: "pg",
       stimulus: jual,
-      teks: "Rata-rata banyak buku tulis yang terjual setiap hari adalah ....",
-      opsi: ["18 buku", "20 buku", "22 buku", "25 buku"],
+      teks: "Persentase penjualan hari Kamis dari seluruh penjualan selama lima hari adalah ....",
+      opsi: ["25%", "30%", "15%", "20%"],
       kunci: 1,
-      bahas: "Jumlah $= 15 + 25 + 20 + 30 + 10 = 100$ buku. Rata-rata $= 100 : 5 = 20$ buku."
+      bahas: "Seluruh penjualan $15 + 25 + 20 + 30 + 10 = 100$ buku. Hari Kamis 30 buku, yaitu $\\frac{30}{100} = 30\\%$."
     },
     {
       tipe: "pgk",
       stimulus: jual,
-      teks: "Pilihlah <b>semua</b> hari yang penjualannya <b>lebih dari</b> rata-rata. (Jawaban lebih dari satu)",
+      teks: "Pilihlah <b>semua</b> hari yang penjualannya lebih dari 18 buku. (Jawaban lebih dari satu)",
       opsi: ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"],
-      kunci: [1, 3],
-      bahas: "Rata-rata 20 buku. Yang lebih dari 20: Selasa (25) dan Kamis (30). Rabu tepat 20, jadi tidak lebih dari rata-rata."
+      kunci: [1, 2, 3],
+      bahas: "Dari diagram: Senin 15, Selasa 25, Rabu 20, Kamis 30, Jumat 10. Yang lebih dari 18 adalah Selasa, Rabu, dan Kamis."
     },
     {
       tipe: "bs",

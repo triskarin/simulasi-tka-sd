@@ -29,17 +29,17 @@ tambahPaket({
     },
     {
       tipe: "pg",
-      teks: "$1\\frac{1}{2} \\times 2\\frac{2}{3} = \\dots$",
-      opsi: ["$2\\frac{1}{3}$", "$3$", "$4$", "$4\\frac{1}{3}$"],
-      kunci: 2,
-      bahas: "$\\frac{3}{2} \\times \\frac{8}{3} = \\frac{24}{6} = 4$."
+      teks: "$5 \\times 2\\frac{2}{3} = \\dots$",
+      opsi: ["$13\\frac{1}{3}$", "$10\\frac{2}{3}$", "$10\\frac{1}{3}$", "$12\\frac{2}{3}$"],
+      kunci: 0,
+      bahas: "$2\\frac{2}{3} = \\frac{8}{3}$. Jadi $5 \\times \\frac{8}{3} = \\frac{40}{3} = 13\\frac{1}{3}$."
     },
     {
       tipe: "pg",
-      teks: "Pak Tani memiliki sawah seluas $\\frac{3}{4}$ hektare. Sebanyak $\\frac{2}{3}$ bagian sawah ditanami padi. Luas sawah yang ditanami padi adalah ....",
-      opsi: ["$\\frac{1}{4}$ hektare", "$\\frac{1}{3}$ hektare", "$\\frac{1}{2}$ hektare", "$\\frac{2}{3}$ hektare"],
-      kunci: 2,
-      bahas: "$\\frac{2}{3} \\times \\frac{3}{4} = \\frac{6}{12} = \\frac{1}{2}$ hektare."
+      teks: "Pak Tani memiliki sawah seluas $\\frac{3}{4}$ hektare. Seluas $\\frac{1}{3}$ hektare ditanami padi dan sisanya ditanami jagung. Luas sawah yang ditanami jagung adalah ....",
+      opsi: ["$\\frac{5}{12}$ hektare", "$\\frac{1}{2}$ hektare", "$\\frac{2}{7}$ hektare", "$\\frac{7}{12}$ hektare"],
+      kunci: 0,
+      bahas: "Samakan penyebut menjadi 12: $\\frac{3}{4} - \\frac{1}{3} = \\frac{9}{12} - \\frac{4}{12} = \\frac{5}{12}$ hektare."
     },
     {
       tipe: "pgk",
@@ -95,10 +95,10 @@ tambahPaket({
     },
     {
       tipe: "pg",
-      teks: "Perbandingan uang Dina dan Eka adalah $3 : 4$. Selisih uang mereka Rp15.000. Jumlah uang Dina dan Eka adalah ....",
-      opsi: ["Rp45.000", "Rp60.000", "Rp105.000", "Rp120.000"],
-      kunci: 2,
-      bahas: "Selisih 1 bagian = Rp15.000. Jumlah = 7 bagian $= 7 \\times 15.000 =$ Rp105.000."
+      teks: "Tinggi badan Dodi 1 m 42 cm. Tinggi badan adiknya 95 cm. Selisih tinggi badan Dodi dan adiknya adalah ....",
+      opsi: ["47 cm", "53 cm", "57 cm", "1,47 m"],
+      kunci: 0,
+      bahas: "1 m 42 cm $= 100 + 42 = 142$ cm. Selisihnya $142 - 95 = 47$ cm."
     },
     {
       tipe: "pg",
@@ -109,17 +109,17 @@ tambahPaket({
     },
     {
       tipe: "pgk",
-      teks: "Resep jus jeruk menggunakan perbandingan 3 gelas air dan 2 gelas air jeruk. Pilihlah <b>semua</b> campuran yang rasanya sama dengan resep tersebut. (Jawaban lebih dari satu)",
-      opsi: ["6 gelas air dan 4 gelas air jeruk", "9 gelas air dan 6 gelas air jeruk", "4 gelas air dan 3 gelas air jeruk", "12 gelas air dan 8 gelas air jeruk", "5 gelas air dan 4 gelas air jeruk"],
+      teks: "Pilihlah <b>semua</b> pernyataan yang benar tentang satuan waktu. (Jawaban lebih dari satu)",
+      opsi: ["2 jam = 120 menit", "3 menit = 180 detik", "2 pekan = 15 hari", "1 tahun = 12 bulan", "1 hari = 12 jam"],
       kunci: [0, 1, 3],
-      bahas: "Rasa sama jika perbandingannya senilai dengan $3 : 2$: $6:4$, $9:6$, $12:8$. Sedangkan $4:3$ dan $5:4$ tidak senilai."
+      bahas: "1 jam = 60 menit, jadi 2 jam = 120 menit. 1 menit = 60 detik, jadi 3 menit = 180 detik. 1 tahun = 12 bulan. Sedangkan 2 pekan = 14 hari dan 1 hari = 24 jam."
     },
     {
       tipe: "pg",
-      teks: "Sebuah kapal selam berada pada kedalaman 120 m di bawah permukaan laut ($-120$ m). Kapal itu naik 45 m. Posisi kapal selam sekarang adalah ....",
-      opsi: ["$-165$ m", "$-75$ m", "$75$ m", "$165$ m"],
-      kunci: 1,
-      bahas: "$-120 + 45 = -75$. Kapal berada 75 m di bawah permukaan laut."
+      teks: "Sebuah toko roti membuat 1.250 roti. Sebanyak 875 roti terjual. Sisa roti dikemas dalam kotak yang masing-masing berisi 5 roti. Banyak kotak yang diperlukan adalah ....",
+      opsi: ["75 kotak", "175 kotak", "250 kotak", "70 kotak"],
+      kunci: 0,
+      bahas: "Sisa roti $1.250 - 875 = 375$. Banyak kotak $375 : 5 = 75$ kotak."
     },
     {
       tipe: "pg",
@@ -176,46 +176,45 @@ tambahPaket({
     },
     {
       tipe: "pg",
-      stimulus: GB.lingkaran("28 cm", "d", "Lingkaran"),
-      teks: "Luas lingkaran pada gambar adalah .... $\\left(\\pi = \\frac{22}{7}\\right)$",
-      opsi: ["88 cm²", "154 cm²", "616 cm²", "2.464 cm²"],
-      kunci: 2,
-      bahas: "Diameter 28 cm, jadi jari-jari 14 cm. Luas $= \\frac{22}{7} \\times 14 \\times 14 = 616$ cm²."
+      stimulus: GB.segitiga("16 cm", "10 cm"),
+      teks: "Perhatikan gambar segitiga. Luas segitiga tersebut adalah ....",
+      opsi: ["80 cm²", "160 cm²", "26 cm²", "40 cm²"],
+      kunci: 0,
+      bahas: "Luas segitiga $= \\frac{1}{2} \\times$ alas $\\times$ tinggi $= \\frac{1}{2} \\times 16 \\times 10 = 80$ cm²."
     },
     {
       tipe: "pg",
-      stimulus: GB.setengahLingkaran("14 cm", "Setengah lingkaran"),
-      teks: "Keliling bangun setengah lingkaran pada gambar adalah .... $\\left(\\pi = \\frac{22}{7}\\right)$",
-      opsi: ["22 cm", "36 cm", "44 cm", "58 cm"],
-      kunci: 1,
-      bahas: "Busur setengah lingkaran $= \\frac{1}{2} \\times \\frac{22}{7} \\times 14 = 22$ cm. Ditambah garis diameter 14 cm, kelilingnya $= 36$ cm."
+      teks: "Besar sudut terkecil yang dibentuk jarum panjang dan jarum pendek jam pada pukul 05.00 adalah ....",
+      opsi: ["150°", "120°", "135°", "165°"],
+      kunci: 0,
+      bahas: "Satu putaran jam $360^\\circ$ dibagi 12 angka, jadi jarak antarangka $30^\\circ$. Pukul 05.00, jarum pendek di angka 5 dan jarum panjang di angka 12, berjarak 5 angka: $5 \\times 30^\\circ = 150^\\circ$."
     },
     {
       tipe: "pgk",
-      teks: "Pilihlah <b>semua</b> bangun ruang yang memiliki sisi lengkung. (Jawaban lebih dari satu)",
-      opsi: ["Tabung", "Kerucut", "Bola", "Prisma segitiga", "Limas segi empat"],
-      kunci: [0, 1, 2],
-      bahas: "Tabung, kerucut, dan bola memiliki sisi lengkung. Prisma dan limas hanya memiliki sisi datar."
+      teks: "Segi banyak beraturan adalah bangun datar yang semua sisinya sama panjang dan semua sudutnya sama besar. Pilihlah <b>semua</b> bangun yang termasuk segi banyak beraturan. (Jawaban lebih dari satu)",
+      opsi: ["Persegi", "Segitiga sama sisi", "Persegi panjang", "Segi enam yang semua sisi dan sudutnya sama", "Belah ketupat"],
+      kunci: [0, 1, 3],
+      bahas: "Persegi, segitiga sama sisi, dan segi enam beraturan memiliki sisi sama panjang dan sudut sama besar. Persegi panjang sisinya tidak semua sama, sedangkan belah ketupat sudutnya tidak semua sama."
     },
     {
       tipe: "pg",
-      stimulus: GB.tabung("10 cm", "14 cm", "Tabung"),
-      teks: "Volume tabung pada gambar adalah .... $(\\pi = 3{,}14)$",
-      opsi: ["4.396 cm³", "1.570 cm³", "2.198 cm³", "8.792 cm³"],
+      stimulus: GB.susunKubus([[1, 0, 2], [1, 2, 3]], "Susunan kubus satuan"),
+      teks: "Perhatikan susunan kubus pada gambar. Gambar tampak depan dari susunan kubus tersebut adalah ....",
+      opsi: [GB.tampak([[1, 0, 2], [1, 2, 3]], "depan"), GB.tampak([[1, 0, 2], [1, 2, 3]], "atas"), GB.kolom([3, 2, 1]), GB.kolom([2, 2, 3])],
       kunci: 0,
-      bahas: "Volume $= 3{,}14 \\times 10 \\times 10 \\times 14 = 314 \\times 14 = 4.396$ cm³."
+      bahas: "Dari depan, yang terlihat adalah tumpukan tertinggi pada setiap kolom: kolom kiri 1 kubus, kolom tengah 2 kubus, dan kolom kanan 3 kubus."
     },
     {
       tipe: "bs",
       stimulus: GB.kubus("4 cm", "Kubus"),
       teks: "Perhatikan gambar kubus. Tentukan benar atau salah setiap pernyataan berikut.",
       pernyataan: [
-        { teks: "Luas permukaan kubus tersebut 96 cm².", kunci: true },
+        { teks: "Luas satu sisi kubus tersebut 16 cm².", kunci: true },
         { teks: "Volume kubus tersebut 64 cm³.", kunci: true },
         { teks: "Jika rusuknya dijadikan 8 cm, volumenya menjadi 2 kali lipat.", kunci: false },
         { teks: "Kubus tersebut memiliki 12 rusuk yang sama panjang.", kunci: true }
       ],
-      bahas: "Luas permukaan $= 6 \\times 4 \\times 4 = 96$ cm², volume $= 4^3 = 64$ cm³. Jika rusuk 8 cm, volume $= 512$ cm³, yaitu 8 kali lipat."
+      bahas: "Luas satu sisi $= 4 \\times 4 = 16$ cm², volume $= 4^3 = 64$ cm³. Jika rusuk 8 cm, volume $= 512$ cm³, yaitu 8 kali lipat."
     },
     {
       tipe: "pg",
@@ -250,10 +249,10 @@ tambahPaket({
         "Ukuran sepatu 38 paling sedikit dipakai siswa.",
         "Siswa yang ukuran sepatunya lebih dari 36 ada 8 orang.",
         "Siswa dengan ukuran 35 dua kali lipat siswa dengan ukuran 34.",
-        "Median ukuran sepatu adalah 35."
+        "Siswa yang memakai sepatu ukuran 37 ada 7 orang."
       ],
       kunci: [0, 1, 2],
-      bahas: "Jumlah $4+7+9+5+3 = 28$. Ukuran 38 hanya 3 siswa. Lebih dari 36: $5 + 3 = 8$. Dua kali 4 adalah 8, bukan 7. Median ada di data ke-14 dan ke-15, yaitu ukuran 36."
+      bahas: "Jumlah $4+7+9+5+3 = 28$. Ukuran 38 hanya 3 siswa. Lebih dari 36: $5 + 3 = 8$. Dua kali 4 adalah 8, bukan 7. Siswa ukuran 37 ada 5 orang, bukan 7."
     },
     {
       tipe: "bs",

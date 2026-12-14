@@ -367,18 +367,19 @@ tambahPaket({
       bahas: "Ayah bercerita tentang masa kecilnya di desa, bukan di kota."
     },
 
-    /* --- Soal kebahasaan dan kosakata --- */
+    /* --- Soal pemahaman tambahan dan kosakata --- */
     {
       tipe: "pg",
-      teks: "Kalimat tanya yang tepat untuk menanyakan <b>tempat</b> adalah ....",
+      stimulus: siklus,
+      teks: "Bacalah kembali teks <i>Perjalanan Air yang Tidak Pernah Berhenti</i>. Bagan yang tepat untuk menggambarkan urutan siklus air menurut bacaan adalah ....",
       opsi: [
-        "Kapan kamu berangkat ke sekolah?",
-        "Di mana kamu membeli buku itu?",
-        "Mengapa kamu terlambat?",
-        "Berapa harga buku itu?"
+        "Penguapan → pengembunan menjadi awan → hujan → air mengalir dan meresap → penguapan lagi",
+        "Pengembunan → penguapan → hujan → awan → pengembunan lagi",
+        "Hujan → penguapan → air meresap → awan → hujan lagi",
+        "Awan → penguapan → pengembunan → air mengalir → awan lagi"
       ],
-      kunci: 1,
-      bahas: "Kata tanya 'di mana' digunakan untuk menanyakan tempat."
+      kunci: 0,
+      bahas: "Menurut bacaan, air menguap karena panas matahari, uap air mengembun membentuk awan, titik air jatuh sebagai hujan, lalu air mengalir ke sungai dan laut atau meresap ke tanah, kemudian menguap kembali."
     },
     { tipe: "pg", teks: "Kata <i>fotosintesis</i>, <i>klorofil</i>, dan <i>stomata</i> merupakan kosakata khusus bidang ....",
       opsi: ["Olahraga", "IPA (biologi)", "Ekonomi", "Musik"], kunci: 1,

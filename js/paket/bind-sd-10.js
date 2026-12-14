@@ -137,9 +137,19 @@ tambahPaket({
       bahas: "Api di honai digunakan untuk menghangatkan tubuh dan memasak." },
 
     /* --- Teks 5: Puisi Laut --- */
-    { tipe: "pg", stimulus: puisi, teks: "Larik <i>ombakmu berkejaran tanpa lelah</i> menggunakan majas ....",
-      opsi: ["Perbandingan", "Personifikasi", "Pengulangan", "Sindiran"], kunci: 1,
-      bahas: "Ombak digambarkan dapat berkejaran tanpa lelah seperti manusia. Itu majas personifikasi." },
+    {
+      tipe: "pg",
+      stimulus: puisi,
+      teks: "Makna larik <i>ombakmu berkejaran tanpa lelah</i> dalam puisi tersebut adalah ....",
+      opsi: [
+        "ombak datang ke pantai terus-menerus tanpa henti",
+        "ombak sedang bermain kejar-kejaran dengan nelayan",
+        "ombak merasa sangat lelah setelah berlari",
+        "laut sedang tenang tanpa ombak"
+      ],
+      kunci: 0,
+      bahas: "Ombak tidak benar-benar berlari atau lelah. Ungkapan itu menggambarkan ombak yang datang silih berganti ke pantai tanpa pernah berhenti."
+    },
     { tipe: "pg", stimulus: puisi, teks: "Janji penulis kepada laut terdapat pada bait ketiga, yaitu ....",
       opsi: ["Berlayar setiap hari", "Menjaga kebersihan laut dan tidak membuang sampah ke laut", "Menangkap ikan sebanyak-banyaknya", "Bermain pasir di pantai"], kunci: 1,
       bahas: "Bait ketiga: akan kujaga kebersihanmu, tak akan kubuang sampah padamu." },
@@ -150,7 +160,7 @@ tambahPaket({
       pernyataan: [
         { teks: "Penulis menyebut laut sebagai sahabatnya.", kunci: true },
         { teks: "Puisi tersebut terdiri atas tiga bait.", kunci: true },
-        { teks: "Kata <i>luas</i> dan <i>bebas</i> pada bait pertama berima.", kunci: true },
+        { teks: "Penulis berjanji tidak akan membuang sampah ke laut.", kunci: true },
         { teks: "Puisi tersebut menggambarkan laut yang kotor dan rusak.", kunci: false }
       ],
       bahas: "Puisi menggambarkan laut yang indah dan ajakan menjaganya, bukan laut yang kotor." },
@@ -183,10 +193,20 @@ tambahPaket({
       opsi: ["Alat komunikasi", "Mainan", "Perhiasan", "Kendaraan"], kunci: 0,
       bahas: "Ponsel pintar adalah salah satu jenis alat komunikasi." },
 
-    /* --- Kebahasaan dan kosakata --- */
-    { tipe: "pg", teks: "Kalimat yang menggunakan kata depan <i>di</i> dengan benar adalah ....",
-      opsi: ["Buku itu diletakkan dimeja.", "Kami bermain di halaman.", "Surat itu di kirim kemarin.", "Adik tidur disamping ibu."], kunci: 1,
-      bahas: "Kata depan di yang menunjukkan tempat ditulis terpisah: di halaman, di meja, di samping. Awalan di- pada kata kerja ditulis serangkai: dikirim." },
+    /* --- Pemahaman tambahan dan kosakata --- */
+    {
+      tipe: "pg",
+      stimulus: nenek,
+      teks: "Bacalah kembali cerita <i>Nenek Belajar Video Call</i>. Sikap Tia dapat diterapkan dalam kehidupan sehari-hari, misalnya ....",
+      opsi: [
+        "dengan sabar mengajari adik yang belum lancar membaca",
+        "menertawakan teman yang salah menjawab pertanyaan guru",
+        "mengerjakan tugas teman agar cepat selesai",
+        "meminta hadiah setiap kali membantu kakek"
+      ],
+      kunci: 0,
+      bahas: "Tia mengajari Nenek dengan sabar, tidak marah ketika Nenek lupa, dan membuat catatan untuk membantu. Contoh yang sesuai dalam kehidupan sehari-hari adalah sabar mengajari adik membaca."
+    },
     { tipe: "pg", teks: "Pasangan <b>kata umum – kata khusus</b> yang tepat adalah ....",
       opsi: ["Buah – mangga", "Mawar – bunga", "Ikan – hewan", "Sayur – buah"], kunci: 0,
       bahas: "Buah adalah kata umum dan mangga kata khususnya. Mawar – bunga dan ikan – hewan urutannya terbalik, sedangkan sayur dan buah sama-sama kata umum." }

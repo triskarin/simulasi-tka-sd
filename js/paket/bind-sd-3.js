@@ -381,13 +381,19 @@ tambahPaket({
       bahas: "Arya berasal dari kelas lain. Bima tidak mendapat piala juara, tetapi mendapat penghargaan khusus sebagai pelari paling sportif."
     },
 
-    /* --- Soal kebahasaan dan kosakata --- */
+    /* --- Soal pemahaman tambahan dan kosakata --- */
     {
       tipe: "pg",
-      teks: "Kata <b>gigih</b> pada kalimat <i>Rudi gigih berlatih walaupun sering gagal</i> memiliki arti yang sama dengan ....",
-      opsi: ["Malas", "Pantang menyerah", "Mudah putus asa", "Cepat lelah"],
-      kunci: 1,
-      bahas: "Gigih berarti tetap teguh dan pantang menyerah dalam berusaha."
+      stimulus: lulu,
+      teks: "Bacalah kembali cerita <i>Lulu Si Gajah Kecil</i>. Perasaan yang paling mungkin muncul pada pembaca ketika Lulu berhasil membawa Riri ke tepi dengan selamat adalah ....",
+      opsi: [
+        "lega dan bangga karena Lulu berhasil mengalahkan rasa takutnya",
+        "kesal karena Lulu terlambat menolong Riri",
+        "sedih karena Riri terluka parah",
+        "takut karena Lulu ikut hanyut terbawa arus"
+      ],
+      kunci: 0,
+      bahas: "Lulu yang semula takut air akhirnya berani masuk ke sungai dan menyelamatkan Riri. Pembaca wajar merasa lega dan ikut bangga. Dalam cerita, Riri selamat dan Lulu tidak hanyut."
     },
     { tipe: "pg", teks: "Kata berikut yang merupakan kosakata khusus (istilah) bidang <b>kesehatan</b> adalah ....",
       opsi: ["Diagnosis", "Fotosintesis", "Koperasi", "Proklamasi"], kunci: 0,

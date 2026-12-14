@@ -32,17 +32,17 @@ tambahPaket({
     },
     {
       tipe: "pg",
-      teks: "$1{,}5 \\times \\frac{2}{3} = \\dots$",
-      opsi: ["$\\frac{1}{2}$", "$1$", "$1\\frac{1}{2}$", "$2$"],
-      kunci: 1,
-      bahas: "$1{,}5 = \\frac{3}{2}$, sehingga $\\frac{3}{2} \\times \\frac{2}{3} = \\frac{6}{6} = 1$."
+      teks: "$4 \\times 1\\frac{2}{5} = \\dots$",
+      opsi: ["$5\\frac{3}{5}$", "$4\\frac{2}{5}$", "$5\\frac{2}{5}$", "$4\\frac{8}{5}$"],
+      kunci: 0,
+      bahas: "$1\\frac{2}{5} = \\frac{7}{5}$. Jadi $4 \\times \\frac{7}{5} = \\frac{28}{5} = 5\\frac{3}{5}$."
     },
     {
       tipe: "pg",
-      teks: "$3\\frac{3}{5} : 1\\frac{1}{5} = \\dots$",
-      opsi: ["$2$", "$3$", "$4$", "$4\\frac{1}{3}$"],
-      kunci: 1,
-      bahas: "$\\frac{18}{5} : \\frac{6}{5} = \\frac{18}{5} \\times \\frac{5}{6} = 3$."
+      teks: "Sebuah pita panjangnya $3\\frac{3}{5}$ m dipotong menjadi 6 bagian yang sama panjang. Panjang setiap potongan pita adalah ....",
+      opsi: ["$\\frac{3}{5}$ m", "$\\frac{1}{2}$ m", "$\\frac{2}{3}$ m", "$21\\frac{3}{5}$ m"],
+      kunci: 0,
+      bahas: "$3\\frac{3}{5} = \\frac{18}{5}$. Dibagi 6: $\\frac{18}{5} \\times \\frac{1}{6} = \\frac{18}{30} = \\frac{3}{5}$ m."
     },
     {
       tipe: "pg",
@@ -85,31 +85,31 @@ tambahPaket({
     },
     {
       tipe: "pg",
-      teks: "Perbandingan panjang dan lebar sebuah kebun adalah $5 : 3$. Keliling kebun tersebut 64 m. Luas kebun tersebut adalah ....",
-      opsi: ["180 m²", "200 m²", "240 m²", "260 m²"],
-      kunci: 2,
-      bahas: "Panjang + lebar $= 64 : 2 = 32$ m. Panjang $= \\frac{5}{8} \\times 32 = 20$ m, lebar $= \\frac{3}{8} \\times 32 = 12$ m. Luas $= 20 \\times 12 = 240$ m²."
+      teks: "Ibu membeli 2 kg gula, 5 hg tepung, dan 750 g mentega. Berat seluruh belanjaan Ibu adalah ....",
+      opsi: ["3.250 g", "2.755 g", "7.750 g", "3.025 g"],
+      kunci: 0,
+      bahas: "$2$ kg $= 2.000$ g dan $5$ hg $= 500$ g (1 hg = 100 g). Jumlahnya $2.000 + 500 + 750 = 3.250$ g."
     },
     {
       tipe: "pg",
-      teks: "Denah sebuah rumah dibuat dengan skala $1 : 200$. Panjang kamar pada denah 2,5 cm. Panjang kamar sebenarnya adalah ....",
-      opsi: ["0,5 m", "5 m", "50 m", "500 m"],
+      teks: "Taksiran terbaik untuk hasil $398 \\times 21$ adalah ....",
+      opsi: ["6.000", "8.000", "80.000", "800"],
       kunci: 1,
-      bahas: "$2{,}5 \\times 200 = 500$ cm $= 5$ m."
+      bahas: "Bulatkan ke angka yang mudah: $398 \\approx 400$ dan $21 \\approx 20$. Taksirannya $400 \\times 20 = 8.000$ (hasil sebenarnya 8.358)."
     },
     {
       tipe: "pgk",
-      teks: "Pilihlah <b>semua</b> perbandingan yang senilai dengan $2 : 5$. (Jawaban lebih dari satu)",
-      opsi: ["$4 : 10$", "$6 : 15$", "$5 : 2$", "$8 : 20$", "$10 : 30$"],
+      teks: "Pilihlah <b>semua</b> pecahan yang nilainya lebih kecil dari $\\frac{3}{5}$. (Jawaban lebih dari satu)",
+      opsi: ["$\\frac{1}{2}$", "$\\frac{4}{7}$", "$\\frac{2}{3}$", "$\\frac{5}{8}$", "$\\frac{7}{12}$"],
+      kunci: [0, 1, 4],
+      bahas: "$\\frac{3}{5} = 0{,}6$. Bandingkan: $\\frac{1}{2} = 0{,}5$, $\\frac{4}{7} \\approx 0{,}57$, $\\frac{7}{12} \\approx 0{,}58$ (lebih kecil), sedangkan $\\frac{2}{3} \\approx 0{,}67$ dan $\\frac{5}{8} = 0{,}625$ (lebih besar)."
+    },
+    {
+      tipe: "pgk",
+      teks: "Pilihlah <b>semua</b> operasi hitung yang hasilnya 48. (Jawaban lebih dari satu)",
+      opsi: ["$6 \\times 8$", "$96 : 2$", "$100 - 62$", "$12 \\times 4$", "$30 + 28$"],
       kunci: [0, 1, 3],
-      bahas: "Kalikan kedua bilangan dengan angka yang sama: $4:10$ (×2), $6:15$ (×3), $8:20$ (×4). $5:2$ urutannya terbalik dan $10:30 = 1:3$."
-    },
-    {
-      tipe: "pgk",
-      teks: "Pilihlah <b>semua</b> operasi yang hasilnya bilangan positif. (Jawaban lebih dari satu)",
-      opsi: ["$-8 + 15$", "$-3 - 4$", "$6 - (-2)$", "$-10 + 4$", "$0 - (-5)$"],
-      kunci: [0, 2, 4],
-      bahas: "$-8 + 15 = 7$, $-3 - 4 = -7$, $6 - (-2) = 8$, $-10 + 4 = -6$, $0 - (-5) = 5$."
+      bahas: "$6 \\times 8 = 48$, $96 : 2 = 48$, $12 \\times 4 = 48$. Sedangkan $100 - 62 = 38$ dan $30 + 28 = 58$."
     },
     {
       tipe: "pg",
@@ -162,11 +162,11 @@ tambahPaket({
     },
     {
       tipe: "pg",
-      stimulus: GB.setengahLingkaran("28 cm", "Setengah lingkaran"),
-      teks: "Perhatikan gambar setengah lingkaran dengan diameter 28 cm. Luas bangun tersebut adalah .... $\\left(\\pi = \\frac{22}{7}\\right)$",
-      opsi: ["154 cm²", "308 cm²", "616 cm²", "88 cm²"],
-      kunci: 1,
-      bahas: "Jari-jari $= 14$ cm. Luas lingkaran penuh $= \\frac{22}{7} \\times 14 \\times 14 = 616$ cm². Setengahnya $= 308$ cm²."
+      stimulus: GB.bebas([[40, 30], [140, 30], [140, 110], [260, 110], [260, 190], [40, 190]], [[90, 22, "10 cm"], [48, 115, "16 cm", "start"], [150, 212, "22 cm"], [252, 155, "8 cm", "end"]], "Bangun gabungan dua persegi panjang"),
+      teks: "Perhatikan gambar. Luas bangun tersebut adalah ....",
+      opsi: ["256 cm²", "352 cm²", "176 cm²", "288 cm²"],
+      kunci: 0,
+      bahas: "Bagi menjadi dua persegi panjang. Bagian bawah $22 \\times 8 = 176$ cm². Bagian atas kiri $10 \\times (16 - 8) = 80$ cm². Luas seluruhnya $176 + 80 = 256$ cm²."
     },
     {
       tipe: "pg",
@@ -178,11 +178,11 @@ tambahPaket({
     },
     {
       tipe: "pg",
-      stimulus: GB.tabung("7 cm", "10 cm", "Tabung"),
-      teks: "Sebuah tabung memiliki jari-jari 7 cm dan tinggi 10 cm. Volume tabung tersebut adalah .... $\\left(\\pi = \\frac{22}{7}\\right)$",
-      opsi: ["440 cm³", "1.540 cm³", "3.080 cm³", "154 cm³"],
-      kunci: 1,
-      bahas: "Volume tabung $= \\pi \\times r \\times r \\times t = \\frac{22}{7} \\times 7 \\times 7 \\times 10 = 1.540$ cm³."
+      stimulus: GB.susunKubus([[2, 1, 1], [3, 2, 1]], "Susunan kubus, rusuk setiap kubus 3 cm", true),
+      teks: "Gambar di samping adalah susunan kubus beserta denahnya. Angka pada denah menunjukkan banyak kubus pada setiap tumpukan. Panjang rusuk setiap kubus 3 cm. Volume susunan kubus tersebut adalah ....",
+      opsi: ["270 cm³", "90 cm³", "30 cm³", "300 cm³"],
+      kunci: 0,
+      bahas: "Banyak kubus: baris depan $2 + 1 + 1 = 4$, baris belakang $3 + 2 + 1 = 6$, jumlah 10 kubus. Volume satu kubus $3 \\times 3 \\times 3 = 27$ cm³. Volume susunan $10 \\times 27 = 270$ cm³."
     },
     {
       tipe: "pgk",

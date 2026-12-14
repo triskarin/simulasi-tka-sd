@@ -146,9 +146,14 @@ tambahPaket({
         { teks: "Penulis ingin membalas jasa ibu dengan berbakti.", kunci: true }
       ],
       bahas: "Ibu menyiapkan sarapan diceritakan pada bait pertama. Bait kedua menceritakan ibu yang menghibur saat aku jatuh dan menangis." },
-    { tipe: "pgk", stimulus: puisi, teks: "Pilihlah <b>semua</b> pasangan kata dalam puisi yang memiliki rima (bunyi akhir) sama. (Jawaban lebih dari satu)",
-      opsi: ["fajar – sabar", "mentari – pagi", "menangis – habis", "untukmu – buku", "berbakti – ibu"], kunci: [0, 1, 2, 3],
-      bahas: "fajar–sabar (-ar), mentari–pagi (-i), menangis–habis (-is), untukmu–buku (-u). Berbakti (-i) dan ibu (-u) tidak berima." },
+    {
+      tipe: "pgk",
+      stimulus: puisi,
+      teks: "Pilihlah <b>semua</b> larik yang menunjukkan kasih sayang ibu kepada anaknya. (Jawaban lebih dari satu)",
+      opsi: ["menyiapkan sarapan dengan sabar", "tanganmu lembut mengusap pipi", "doamu mengalir tiada habis", "akan kubalas dengan berbakti", "takkan cukup ditulis dalam buku"],
+      kunci: [0, 1, 2],
+      bahas: "Menyiapkan sarapan, mengusap pipi anak yang menangis, dan terus mendoakan adalah wujud kasih sayang ibu. Larik 'akan kubalas dengan berbakti' dan 'takkan cukup ditulis dalam buku' menunjukkan perasaan anak kepada ibu."
+    },
 
     /* --- Teks 6: Pengumuman --- */
     { tipe: "pg", stimulus: pengumuman, teks: "Tujuan pengumuman tersebut adalah ....",
@@ -178,10 +183,20 @@ tambahPaket({
       opsi: ["Sepatu", "Lomba", "Hadiah", "Lapangan"], kunci: 0,
       bahas: "Sepatu lari adalah salah satu jenis sepatu." },
 
-    /* --- Kebahasaan dan kosakata --- */
-    { tipe: "pg", teks: "Penulisan kalimat yang sesuai dengan ejaan adalah ....",
-      opsi: ["Kami akan berlibur ke pulau bali bulan depan.", "Kami akan berlibur ke Pulau Bali bulan depan.", "kami akan berlibur ke pulau Bali Bulan Depan.", "Kami akan berlibur ke Pulau bali bulan depan."], kunci: 1,
-      bahas: "Huruf kapital dipakai pada awal kalimat dan nama geografi yang diikuti nama diri: Pulau Bali. Nama bulan yang tidak disebut namanya tidak ditulis kapital." },
+    /* --- Pemahaman tambahan dan kosakata --- */
+    {
+      tipe: "pg",
+      stimulus: batik,
+      teks: "Bacalah kembali teks <i>Batik, Warisan Budaya Indonesia</i>. Bagan yang tepat untuk menggambarkan cara membuat batik menurut bacaan adalah ....",
+      opsi: [
+        "Menggambar motif dengan malam → mencelup kain ke dalam pewarna → motif tampak jelas",
+        "Mencelup kain ke dalam pewarna → menggambar motif dengan malam → motif tampak jelas",
+        "Menggambar motif dengan pensil → mencetak dengan canting → kain dijemur",
+        "Mencairkan pewarna → menggambar dengan cap → mencelup kain ke dalam malam"
+      ],
+      kunci: 0,
+      bahas: "Menurut paragraf pertama, motif digambar dengan malam memakai canting, lalu kain dicelup ke pewarna. Bagian yang tertutup malam tidak terkena warna sehingga motif tampak jelas."
+    },
     { tipe: "pg", teks: "Kelompok kata yang semuanya merupakan kata khusus dari <b>alat musik</b> adalah ....",
       opsi: ["Gitar, angklung, seruling", "Buku, pensil, penghapus", "Bola, raket, net", "Lagu, nada, irama"], kunci: 0,
       bahas: "Gitar, angklung, dan seruling adalah jenis-jenis alat musik." }

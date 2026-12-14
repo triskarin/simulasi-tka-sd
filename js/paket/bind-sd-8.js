@@ -139,9 +139,19 @@ tambahPaket({
     { tipe: "pg", stimulus: puisi, teks: "Suasana yang digambarkan dalam puisi tersebut adalah ....",
       opsi: ["Ramai dan bising", "Sejuk, tenang, dan menyenangkan", "Sedih dan sepi", "Menegangkan"], kunci: 1,
       bahas: "Puisi menggambarkan embun pagi, udara sejuk, alam hijau, dan suasana yang menenangkan." },
-    { tipe: "pg", stimulus: puisi, teks: "Larik <i>membangunkan desa dari tidurnya</i> menggunakan majas personifikasi karena ....",
-      opsi: ["Desa digambarkan dapat tidur seperti manusia", "Ayam jantan berkokok", "Desa dibandingkan dengan kota", "Kata-katanya diulang"], kunci: 0,
-      bahas: "Personifikasi memberi sifat manusia pada benda mati. Desa digambarkan bisa tidur dan dibangunkan." },
+    {
+      tipe: "pg",
+      stimulus: puisi,
+      teks: "Makna larik <i>membangunkan desa dari tidurnya</i> dalam puisi tersebut adalah ....",
+      opsi: [
+        "kokok ayam menandai pagi sehingga warga desa mulai bangun dan beraktivitas",
+        "desa sedang tidur siang dengan tenang",
+        "ayam jantan membangunkan petani satu per satu di rumahnya",
+        "desa menjadi sepi karena warganya pergi ke kota"
+      ],
+      kunci: 0,
+      bahas: "Desa tidak benar-benar tidur. Ungkapan itu berarti suasana desa yang sepi di malam hari berubah menjadi ramai karena warga mulai bangun ketika ayam berkokok di pagi hari."
+    },
     { tipe: "pgk", stimulus: puisi, teks: "Pilihlah <b>semua</b> kegiatan pagi yang digambarkan dalam puisi. (Jawaban lebih dari satu)",
       opsi: ["Ayam jantan berkokok", "Petani berjalan ke sawah", "Ibu memasak di dapur", "Anak-anak berangkat sekolah", "Pedagang membuka pasar"], kunci: [0, 1, 3],
       bahas: "Puisi menyebut ayam berkokok, petani ke sawah, dan anak-anak berangkat sekolah." },
@@ -164,9 +174,19 @@ tambahPaket({
     { tipe: "pg", stimulus: surat, teks: "Penulis surat tersebut adalah ....",
       opsi: ["Bagas Pratama", "Wali kelas 5B", "Budi Santoso, orang tua Bagas", "Dokter yang memeriksa Bagas"], kunci: 2,
       bahas: "Surat ditandatangani oleh Budi Santoso sebagai orang tua siswa." },
-    { tipe: "pg", stimulus: surat, teks: "Bagian <i>Demikian surat izin ini saya buat. Atas perhatian Ibu, saya ucapkan terima kasih.</i> disebut ....",
-      opsi: ["Salam pembuka", "Isi surat", "Penutup surat", "Tanggal surat"], kunci: 2,
-      bahas: "Kalimat tersebut berada di akhir surat dan berfungsi sebagai penutup surat." },
+    {
+      tipe: "pg",
+      stimulus: surat,
+      teks: "Informasi dalam surat yang mendukung alasan Bagas tidak masuk sekolah adalah ....",
+      opsi: [
+        "surat keterangan dari dokter yang dilampirkan",
+        "tanggal surat, yaitu 3 Maret 2025",
+        "sebutan Yth. Ibu Wali Kelas 5B",
+        "nama Budi Santoso di bagian akhir surat"
+      ],
+      kunci: 0,
+      bahas: "Alasan izin adalah sakit demam. Informasi yang sesuai dan menguatkan alasan itu adalah surat keterangan dokter. Informasi lain hanya bagian surat yang tidak berkaitan langsung dengan alasan sakit."
+    },
 
     /* --- Teks 7: Kotak Bekal --- */
     { tipe: "pg", stimulus: bekal, teks: "Penyebab kotak bekal Lala dan Sinta tertukar adalah ....",
@@ -182,10 +202,20 @@ tambahPaket({
       opsi: ["Nasi goreng dan roti selai", "Kotak bekal dan stiker", "Meja guru dan bangku", "Jam istirahat"], kunci: 0,
       bahas: "Nasi goreng dan roti selai adalah jenis-jenis makanan." },
 
-    /* --- Kebahasaan dan kosakata --- */
-    { tipe: "pg", teks: "Penggunaan tanda koma yang tepat terdapat pada kalimat ....",
-      opsi: ["Ibu membeli bayam, wortel, dan kentang.", "Ibu membeli, bayam wortel dan kentang.", "Ibu, membeli bayam wortel, dan kentang.", "Ibu membeli bayam wortel, dan, kentang."], kunci: 0,
-      bahas: "Tanda koma dipakai di antara unsur-unsur dalam perincian: bayam, wortel, dan kentang." },
+    /* --- Pemahaman tambahan dan kosakata --- */
+    {
+      tipe: "pg",
+      stimulus: bekal,
+      teks: "Bacalah kembali cerita <i>Kotak Bekal yang Tertukar</i>. Perasaan pembaca yang paling sesuai setelah membaca akhir cerita tersebut adalah ....",
+      opsi: [
+        "senang karena kejadian lucu itu membuat Lala dan Sinta bersahabat",
+        "marah karena Sinta sengaja mengambil bekal Lala",
+        "sedih karena Lala tidak jadi makan siang",
+        "kecewa karena guru memarahi Lala dan Sinta"
+      ],
+      kunci: 0,
+      bahas: "Bekal yang tertukar justru membuat Lala dan Sinta tertawa, berbagi makanan, dan menjadi sahabat dekat. Akhir cerita yang hangat ini membuat pembaca ikut senang. Tidak ada tokoh yang sengaja mengambil bekal atau dimarahi guru."
+    },
     { tipe: "pg", teks: "Istilah <i>gol</i>, <i>penalti</i>, dan <i>kiper</i> merupakan kosakata khusus bidang ....",
       opsi: ["Kesehatan", "Pertanian", "Sepak bola", "Perbankan"], kunci: 2,
       bahas: "Gol, penalti, dan kiper adalah istilah dalam permainan sepak bola." }

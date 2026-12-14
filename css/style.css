@@ -316,3 +316,4 @@ button{cursor:pointer}
 .visit{margin:10px 0 0;text-align:center;font-size:13px;color:#fff;opacity:.9}
 .visit i{margin-right:4px}
 .visit[hidden]{display:none}
+svg.mini{display:inline-block;vertical-align:middle;max-width:120px;height:auto}

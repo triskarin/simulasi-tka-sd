@@ -62,12 +62,12 @@ tambahPaket({
       tipe: "bs",
       teks: "Di sebuah kelas terdapat 12 siswa laki-laki dan 18 siswa perempuan. Tentukan benar atau salah setiap pernyataan berikut.",
       pernyataan: [
-        { teks: "Perbandingan siswa laki-laki dan perempuan adalah $2 : 3$.", kunci: true },
-        { teks: "Perbandingan siswa perempuan dan seluruh siswa adalah $3 : 5$.", kunci: true },
-        { teks: "Perbandingan siswa laki-laki dan seluruh siswa adalah $2 : 3$.", kunci: false },
-        { teks: "Jika 6 siswa laki-laki baru masuk, perbandingan laki-laki dan perempuan menjadi $1 : 1$.", kunci: true }
+        { teks: "Siswa laki-laki $\\frac{2}{5}$ dari seluruh siswa.", kunci: true },
+        { teks: "Siswa perempuan $60\\%$ dari seluruh siswa.", kunci: true },
+        { teks: "Siswa perempuan $\\frac{3}{4}$ dari seluruh siswa.", kunci: false },
+        { teks: "Jika 6 siswa laki-laki baru masuk, banyak siswa laki-laki sama dengan siswa perempuan.", kunci: true }
       ],
-      bahas: "$12 : 18 = 2 : 3$. Seluruh siswa 30, jadi perempuan : seluruh $= 18 : 30 = 3 : 5$ dan laki-laki : seluruh $= 12 : 30 = 2 : 5$. Jika laki-laki menjadi 18, perbandingannya $18 : 18 = 1 : 1$."
+      bahas: "Seluruh siswa ada 30. Laki-laki $\\frac{12}{30} = \\frac{2}{5}$. Perempuan $\\frac{18}{30} = \\frac{3}{5} = 60\\%$, bukan $\\frac{3}{4}$. Jika 6 siswa laki-laki masuk, laki-laki menjadi 18, sama dengan perempuan."
     },
     {
       tipe: "pg",
@@ -113,17 +113,17 @@ tambahPaket({
     },
     {
       tipe: "pg",
-      teks: "Perbandingan banyak siswa laki-laki dan perempuan di kelas 6 adalah $4 : 5$. Banyak siswa perempuan 20 orang. Banyak seluruh siswa kelas 6 adalah ....",
-      opsi: ["25 orang", "36 orang", "40 orang", "45 orang"],
-      kunci: 1,
-      bahas: "Satu bagian $= 20 : 5 = 4$ orang. Laki-laki $= 4 \\times 4 = 16$ orang. Seluruh siswa $= 16 + 20 = 36$ orang."
+      teks: "Setiap hari Rina minum susu sebanyak $\\frac{3}{4}$ liter. Susu yang diminum Rina selama 6 hari adalah ....",
+      opsi: ["$4\\frac{1}{2}$ liter", "$3\\frac{3}{4}$ liter", "$6\\frac{3}{4}$ liter", "$4\\frac{1}{4}$ liter"],
+      kunci: 0,
+      bahas: "$6 \\times \\frac{3}{4} = \\frac{18}{4} = 4\\frac{2}{4} = 4\\frac{1}{2}$ liter."
     },
     {
       tipe: "pg",
-      teks: "Jarak dua kota pada peta adalah 6 cm. Skala peta tersebut $1 : 250.000$. Jarak sebenarnya kedua kota adalah ....",
-      opsi: ["1,5 km", "15 km", "150 km", "1.500 km"],
-      kunci: 1,
-      bahas: "Jarak sebenarnya $= 6 \\times 250.000 = 1.500.000$ cm $= 15$ km."
+      teks: "Jarak rumah Doni ke sekolah 1,2 km. Doni sudah berjalan sejauh 450 m. Jarak yang masih harus ditempuh Doni adalah ....",
+      opsi: ["750 m", "1.155 m", "850 m", "1.650 m"],
+      kunci: 0,
+      bahas: "$1{,}2$ km $= 1.200$ m. Sisa jarak $= 1.200 - 450 = 750$ m."
     },
     {
       tipe: "pg",
@@ -167,11 +167,11 @@ tambahPaket({
     },
     {
       tipe: "pg",
-      stimulus: GB.lingkaran("14 cm", "d"),
-      teks: "Sebuah roda sepeda berdiameter 14 cm. Keliling roda tersebut adalah .... $\\left(\\pi = \\frac{22}{7}\\right)$",
-      opsi: ["22 cm", "44 cm", "88 cm", "154 cm"],
+      stimulus: GB.segiBanyak(5, "12 cm", "Segi lima beraturan"),
+      teks: "Perhatikan gambar segi lima beraturan. Keliling bangun tersebut adalah ....",
+      opsi: ["48 cm", "60 cm", "72 cm", "36 cm"],
       kunci: 1,
-      bahas: "Keliling lingkaran $= \\pi \\times d = \\frac{22}{7} \\times 14 = 44$ cm."
+      bahas: "Segi lima beraturan memiliki 5 sisi yang sama panjang. Keliling $= 5 \\times 12 = 60$ cm."
     },
     {
       tipe: "pg",
@@ -188,10 +188,10 @@ tambahPaket({
       pernyataan: [
         { teks: "Luas satu sisi kubus adalah 25 cm².", kunci: true },
         { teks: "Volume kubus adalah 125 cm³.", kunci: true },
-        { teks: "Luas permukaan kubus adalah 125 cm².", kunci: false },
+        { teks: "Kubus tersebut memiliki 8 rusuk.", kunci: false },
         { teks: "Jumlah panjang seluruh rusuk kubus adalah 60 cm.", kunci: true }
       ],
-      bahas: "Luas satu sisi $= 5 \\times 5 = 25$ cm². Volume $= 5^3 = 125$ cm³. Luas permukaan $= 6 \\times 25 = 150$ cm². Kubus punya 12 rusuk: $12 \\times 5 = 60$ cm."
+      bahas: "Luas satu sisi $= 5 \\times 5 = 25$ cm². Volume $= 5^3 = 125$ cm³. Kubus punya 12 rusuk, bukan 8: $12 \\times 5 = 60$ cm."
     },
     {
       tipe: "pg",
@@ -204,24 +204,25 @@ tambahPaket({
     {
       tipe: "pgk",
       teks: "Pilihlah <b>semua</b> bangun datar yang memiliki lebih dari 2 sumbu simetri. (Jawaban lebih dari satu)",
-      opsi: ["Persegi", "Persegi panjang", "Segitiga sama sisi", "Jajargenjang", "Lingkaran"],
+      opsi: ["Persegi", "Persegi panjang", "Segitiga sama sisi", "Jajargenjang", "Segi enam beraturan"],
       kunci: [0, 2, 4],
-      bahas: "Persegi punya 4 sumbu simetri, segitiga sama sisi 3, lingkaran tak terhingga. Persegi panjang hanya 2 dan jajargenjang tidak punya sumbu simetri."
+      bahas: "Persegi punya 4 sumbu simetri, segitiga sama sisi 3, dan segi enam beraturan 6. Persegi panjang hanya 2 dan jajargenjang tidak punya sumbu simetri."
     },
     {
       tipe: "pgk",
-      teks: "Pilihlah <b>semua</b> bangun ruang yang memiliki tepat 6 sisi. (Jawaban lebih dari satu)",
-      opsi: ["Kubus", "Balok", "Prisma segitiga", "Limas segi empat", "Tabung"],
-      kunci: [0, 1],
-      bahas: "Kubus dan balok masing-masing punya 6 sisi. Prisma segitiga 5 sisi, limas segi empat 5 sisi, dan tabung 3 sisi."
+      stimulus: GB.balok(6, 3, 4, "6 cm", "4 cm", "3 cm"),
+      teks: "Perhatikan gambar balok. Pilihlah <b>semua</b> pernyataan yang benar. (Jawaban lebih dari satu)",
+      opsi: ["Volume balok tersebut 72 cm³.", "Balok memiliki 12 rusuk.", "Balok memiliki 8 titik sudut.", "Volume balok tersebut 13 cm³.", "Balok memiliki 4 sisi."],
+      kunci: [0, 1, 2],
+      bahas: "Volume $= 6 \\times 4 \\times 3 = 72$ cm³ (bukan $6 + 4 + 3 = 13$). Balok memiliki 6 sisi, 12 rusuk, dan 8 titik sudut."
     },
     {
       tipe: "pg",
       stimulus: pengunjung,
-      teks: "Rata-rata banyak pengunjung perpustakaan setiap hari adalah ....",
-      opsi: ["25 orang", "28 orang", "30 orang", "35 orang"],
-      kunci: 2,
-      bahas: "Jumlah pengunjung $= 25 + 30 + 20 + 35 + 40 = 150$ orang. Rata-rata $= 150 : 5 = 30$ orang."
+      teks: "Banyak pengunjung pada hari Kamis dan Jumat lebih banyak berapa orang daripada pengunjung pada hari Senin dan Selasa?",
+      opsi: ["15 orang", "20 orang", "25 orang", "30 orang"],
+      kunci: 1,
+      bahas: "Kamis + Jumat $= 35 + 40 = 75$ orang. Senin + Selasa $= 25 + 30 = 55$ orang. Selisihnya $75 - 55 = 20$ orang."
     },
     {
       tipe: "bs",
@@ -242,18 +243,18 @@ tambahPaket({
       pernyataan: [
         { teks: "Banyak siswa seluruhnya adalah 20 orang.", kunci: true },
         { teks: "Modus data tersebut adalah 7.", kunci: false },
-        { teks: "Rata-rata nilai ulangan adalah 7,65.", kunci: true },
+        { teks: "Siswa yang mendapat nilai 9 ada 4 orang.", kunci: true },
         { teks: "Siswa yang mendapat nilai lebih dari 7 ada 12 orang.", kunci: true }
       ],
-      bahas: "Jumlah siswa $3+5+8+4 = 20$. Modus = nilai yang paling sering muncul = 8. Rata-rata $= \\frac{18+35+64+36}{20} = \\frac{153}{20} = 7{,}65$. Nilai lebih dari 7: $8 + 4 = 12$ siswa."
+      bahas: "Jumlah siswa $3+5+8+4 = 20$. Modus = nilai yang paling sering muncul = 8. Siswa yang mendapat nilai 9 ada 4 orang. Nilai lebih dari 7: $8 + 4 = 12$ siswa."
     },
     {
       tipe: "pg",
       stimulus: nilai,
-      teks: "Berdasarkan tabel, median (nilai tengah) data tersebut adalah ....",
-      opsi: ["$7$", "$7{,}5$", "$8$", "$8{,}5$"],
-      kunci: 2,
-      bahas: "Ada 20 data, nilai tengah ada di data ke-10 dan ke-11. Data ke-9 sampai ke-16 bernilai 8, jadi median $= 8$."
+      teks: "Berdasarkan tabel, persentase siswa yang mendapat nilai 9 adalah ....",
+      opsi: ["4%", "20%", "25%", "40%"],
+      kunci: 1,
+      bahas: "Banyak siswa $3 + 5 + 8 + 4 = 20$ orang. Yang mendapat nilai 9 ada 4 orang: $\\frac{4}{20} = \\frac{20}{100} = 20\\%$."
     }
   ]
 });

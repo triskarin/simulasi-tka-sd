@@ -397,13 +397,19 @@ tambahPaket({
       bahas: "Dimas bermain saat jam istirahat. Di akhir cerita Ibu tersenyum lega, bukan khawatir."
     },
 
-    /* --- Soal kebahasaan dan kosakata --- */
+    /* --- Soal pemahaman tambahan dan kosakata --- */
     {
       tipe: "pg",
-      teks: "Di antara kata berikut, yang merupakan kata <b>baku</b> adalah ....",
-      opsi: ["Apotik", "Nasehat", "Karier", "Resiko"],
-      kunci: 2,
-      bahas: "Bentuk baku: apotek, nasihat, karier, risiko. Jadi yang baku adalah 'karier'."
+      stimulus: sarapan,
+      teks: "Bacalah kembali teks <i>Pentingnya Sarapan Pagi</i>. Pengalaman sehari-hari berikut yang paling sesuai dengan isi bacaan adalah ....",
+      opsi: [
+        "Dito tidak sarapan sehingga ia lemas dan sulit berkonsentrasi pada pelajaran pertama.",
+        "Sinta sarapan permen dan minuman bersoda agar tubuhnya bertenaga.",
+        "Bayu tidur larut malam agar dapat sarapan lebih banyak.",
+        "Ani tidak membawa bekal karena makan siang lebih penting daripada sarapan."
+      ],
+      kunci: 0,
+      bahas: "Bacaan menjelaskan bahwa sarapan membuat anak mudah berkonsentrasi dan tidak lemas. Pengalaman Dito sesuai dengan hal itu. Sarapan tinggi gula justru disarankan untuk dihindari."
     },
     { tipe: "pg", teks: "Kata khusus dari kata umum <b>kendaraan</b> adalah ....",
       opsi: ["Transportasi", "Perjalanan", "Sepeda motor", "Jalan raya"], kunci: 2,

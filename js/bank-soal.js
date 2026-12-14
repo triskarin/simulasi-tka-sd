@@ -62,7 +62,98 @@ const GB = (() => {
     6: [[25, 22], [75, 22], [25, 50], [75, 50], [25, 78], [75, 78]] };
   const titik = (n, m) => `<g transform="matrix(${m.join(",")})">${(TITIK[n] || []).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="${n === 1 ? "#c62828" : "#222"}"/>`).join("")}</g>`;
 
+  /* gambar kecil untuk pilihan jawaban: kotak-kotak satuan (tampak depan/samping/atas) */
+  const mini = (kolom) => {
+    const s = 18, W = kolom.length, Hm = Math.max(...kolom.map((c) => c.length), 1);
+    const isi = kolom.map((c, i) => c.map((on, j) => on ? `<rect x="${2 + i * s}" y="${2 + (Hm - 1 - j) * s}" width="${s}" height="${s}" fill="#fdeeee" stroke="#333" stroke-width="1.5"/>` : "").join("")).join("");
+    return `<svg class="mini" viewBox="0 0 ${W * s + 4} ${Hm * s + 4}" width="${W * s + 4}" height="${Hm * s + 4}" role="img" aria-label="gambar kotak">${isi}</svg>`;
+  };
+
   return {
+    /* pecahan bergambar: persegi panjang dibagi n bagian sama besar, k bagian diarsir */
+    pecahan(n, k, ket) {
+      const w = 260 / n;
+      return svg(300, 90, Array.from({ length: n }, (_, i) => `<rect x="${20 + i * w}" y="15" width="${w}" height="60" stroke="#333" stroke-width="2" fill="${i < k ? "#e57373" : "#fff"}"/>`).join(""), ket);
+    },
+    /* pecahan bergambar: persegi dibagi baris x kolom, k kotak pertama diarsir */
+    pecahanKotak(baris, kolom, k, ket) {
+      const s = Math.min(180 / baris, 240 / kolom);
+      let isi = "", n = 0;
+      for (let r = 0; r < baris; r++) for (let c = 0; c < kolom; c++, n++)
+        isi += `<rect x="${(300 - kolom * s) / 2 + c * s}" y="${10 + r * s}" width="${s}" height="${s}" stroke="#333" stroke-width="2" fill="${n < k ? "#e57373" : "#fff"}"/>`;
+      return svg(300, baris * s + 20, isi, ket);
+    },
+    /* segi banyak beraturan dengan n sisi */
+    segiBanyak(n, label, ket) {
+      const cx = 150, cy = 110, r = 85;
+      const pts = Array.from({ length: n }, (_, i) => { const t = -Math.PI / 2 + (i * 2 * Math.PI) / n; return [+(cx + r * Math.cos(t)).toFixed(1), +(cy + r * Math.sin(t)).toFixed(1)]; });
+      const [a, b] = [pts[Math.floor(n / 2)], pts[Math.floor(n / 2) + (n % 2 ? 0 : -1)]];
+      const m = [(pts[0][0] + pts[1][0]) / 2 + 22, (pts[0][1] + pts[1][1]) / 2];
+      return svg(300, 215, `<polygon points="${P(pts)}" ${F}/>${T(m[0], m[1], label, "start")}`, ket);
+    },
+    /* susunan kubus satuan. grid[r][c] = tinggi tumpukan; r = 0 baris paling depan */
+    susunKubus(grid, ket, denah) {
+      const R = grid.length, C = grid[0].length, Z = Math.max(...grid.flat());
+      const s = Math.min(200 / (C + R * 0.5), 150 / (Z + R * 0.5)), o = s * 0.5;
+      const ox = 50, oy = 20 + R * o + Z * s;
+      let isi = "";
+      for (let r = R - 1; r >= 0; r--) for (let c = 0; c < C; c++) for (let z = 0; z < grid[r][c]; z++) {
+        const x = ox + c * s + r * o, y = oy - z * s - r * o;
+        isi += `<polygon points="${P([[x, y - s], [x + s, y - s], [x + s + o, y - s - o], [x + o, y - s - o]])}" fill="#f8cfcf" stroke="#333" stroke-width="1.5"/>
+          <polygon points="${P([[x + s, y], [x + s, y - s], [x + s + o, y - s - o], [x + s + o, y - o]])}" fill="#eaa9a9" stroke="#333" stroke-width="1.5"/>
+          <rect x="${x}" y="${y - s}" width="${s}" height="${s}" fill="#fdeeee" stroke="#333" stroke-width="1.5"/>`;
+      }
+      if (!denah) return svg(320, oy + 16, isi + T(ox + (C * s) / 2, oy + 14, "depan"), ket);
+      /* denah (tampak atas) dengan angka = banyak kubus pada setiap tumpukan; baris depan di bawah */
+      const d = 30, dx = 340, dy = Math.max(20, oy - R * d - 6);
+      let dn = `<text x="${dx + (C * d) / 2}" y="${dy - 8}" text-anchor="middle" font-size="12" font-family="Poppins,sans-serif" fill="#222">denah</text>`;
+      for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+        const x = dx + c * d, y = dy + (R - 1 - r) * d;
+        dn += `<rect x="${x}" y="${y}" width="${d}" height="${d}" fill="${grid[r][c] ? "#fdeeee" : "#fff"}" stroke="#333" stroke-width="1.2"/>` +
+          (grid[r][c] ? `<text x="${x + d / 2}" y="${y + d / 2 + 5}" text-anchor="middle" font-size="14" font-family="Poppins,sans-serif" fill="#222">${grid[r][c]}</text>` : "");
+      }
+      dn += `<text x="${dx + (C * d) / 2}" y="${dy + R * d + 16}" text-anchor="middle" font-size="12" font-family="Poppins,sans-serif" fill="#222">depan</text>`;
+      return svg(dx + C * d + 20, oy + 16, isi + T(ox + (C * s) / 2, oy + 14, "depan") + dn, ket);
+    },
+    /* gambar tampak dari sebuah susunan kubus, untuk pilihan jawaban */
+    tampak(grid, arah) {
+      const R = grid.length, C = grid[0].length;
+      if (arah === "depan") return mini(Array.from({ length: C }, (_, c) => { const h = Math.max(...grid.map((row) => row[c])); return Array.from({ length: h }, () => 1); }));
+      if (arah === "samping") return mini(Array.from({ length: R }, (_, r) => { const h = Math.max(...grid[r]); return Array.from({ length: h }, () => 1); }));
+      return mini(Array.from({ length: C }, (_, c) => Array.from({ length: R }, (_, r) => grid[r][c] > 0 ? 1 : 0)));
+    },
+    /* pola kotak bebas untuk pilihan jawaban: kolom = array tinggi */
+    kolom(tinggi) { return mini(tinggi.map((h) => Array.from({ length: h }, () => 1))); },
+    /* bangun datar bebas (mis. gabungan/segi banyak tak beraturan): titik = [[x,y],...] dalam kotak 300x220, label = [[x,y,teks,anchor]] */
+    bebas(titik, label, ket) {
+      return svg(300, 220, `<polygon points="${P(titik)}" ${F}/>` + (label || []).map(([x, y, t, a]) => T(x, y, t, a)).join(""), ket);
+    },
+    /* sudut dengan busur penanda; label ditulis di dalam busur */
+    sudut(derajat, label, ket) {
+      const cx = derajat > 90 ? 160 : 60, cy = 170, r = derajat > 90 ? 130 : 200, rad = (derajat * Math.PI) / 180;
+      const x2 = cx + 150 * Math.cos(rad), y2 = cy - 150 * Math.sin(rad);
+      const ra = 40, ax = cx + ra * Math.cos(rad), ay = cy - ra * Math.sin(rad);
+      const lx = cx + 62 * Math.cos(rad / 2), ly = cy - 62 * Math.sin(rad / 2) + 6;
+      const besar = derajat > 180 ? 1 : 0;
+      return svg(300, 200, `<line x1="${cx}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="#333" stroke-width="2.5"/>
+        <line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#333" stroke-width="2.5"/>
+        ${derajat === 90 ? siku(cx, cy, 16, -16) : `<path d="M${cx + ra},${cy} A${ra},${ra} 0 ${besar} 0 ${ax.toFixed(1)},${ay.toFixed(1)}" fill="none" stroke="#c62828" stroke-width="2"/>`}
+        <circle cx="${cx}" cy="${cy}" r="3.5" fill="#333"/>${T(lx, ly, label, "start")}`, ket);
+    },
+    /* benda (batang berwarna) di atas penggaris cm; mulai & panjang dalam cm (boleh desimal) */
+    penggaris(mulai, panjang, nama, ket) {
+      const u = 18, x0 = 15, y = 110;
+      let garis = "";
+      for (let i = 0; i <= 150; i++) {
+        const x = x0 + (i * u) / 10, t = i % 10 === 0 ? 16 : i % 5 === 0 ? 11 : 6;
+        garis += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + t}" stroke="#333" stroke-width="${i % 10 === 0 ? 1.5 : 1}"/>`;
+        if (i % 10 === 0) garis += `<text x="${x}" y="${y + 30}" text-anchor="middle" font-size="10" font-family="Poppins,sans-serif" fill="#222">${i / 10}</text>`;
+      }
+      return svg(300, 165, `<rect x="${x0 - 8}" y="${y}" width="${15 * u + 16}" height="42" rx="4" fill="#fff8e1" stroke="#333" stroke-width="1.5"/>${garis}
+        <rect x="${x0 + mulai * u}" y="${y - 34}" width="${panjang * u}" height="22" rx="6" fill="#e57373" stroke="#333" stroke-width="1.5"/>
+        ${T(x0 + (mulai + panjang / 2) * u, y - 44, nama)}<line x1="${x0 + mulai * u}" y1="${y - 12}" x2="${x0 + mulai * u}" y2="${y}" stroke="#333" stroke-dasharray="3 3"/>
+        <line x1="${x0 + (mulai + panjang) * u}" y1="${y - 12}" x2="${x0 + (mulai + panjang) * u}" y2="${y}" stroke="#333" stroke-dasharray="3 3"/>`, ket);
+    },
     segitiga(alas, tinggi, ket) {
       const A = [30, 180], B = [270, 180], C = [190, 30];
       return svg(300, 215, `<polygon points="${P([A, B, C])}" ${F}/>

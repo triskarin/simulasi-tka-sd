@@ -11,21 +11,37 @@ tambahPaket({
     { tipe: "pg", teks: "Hasil dari $36 \\times 25 : 9 + 150 = \\dots$",
       opsi: ["$100$", "$200$", "$250$", "$300$"], kunci: 2,
       bahas: "$36 \\times 25 = 900$, $900 : 9 = 100$, lalu $100 + 150 = 250$." },
-    { tipe: "pg", teks: "Hasil dari $-6 + (-9) \\times 2 = \\dots$",
-      opsi: ["$-30$", "$-24$", "$12$", "$-12$"], kunci: 1,
-      bahas: "Perkalian dulu: $-9 \\times 2 = -18$. Lalu $-6 + (-18) = -24$." },
-    { tipe: "pg", teks: "Bilangan bulat yang terletak di antara $-4$ dan $2$ adalah ....",
-      opsi: ["$-4, -3, -2, -1, 0, 1, 2$", "$-3, -2, -1, 0, 1$", "$-3, -2, -1, 1$", "$-5, -4, 2, 3$"], kunci: 1,
-      bahas: "Di antara berarti tidak termasuk $-4$ dan $2$: $-3, -2, -1, 0, 1$." },
+    {
+      tipe: "pg",
+      teks: "Hasil dari $(245 + 155) \\times 12 : 8 = \\dots$",
+      opsi: ["$600$", "$4.800$", "$500$", "$650$"],
+      kunci: 0,
+      bahas: "Kerjakan yang di dalam kurung dahulu: $245 + 155 = 400$. Lalu $400 \\times 12 = 4.800$ dan $4.800 : 8 = 600$."
+    },
+    {
+      tipe: "pg",
+      teks: "Bilangan yang paling besar di antara $\\frac{5}{8}$; $0{,}6$; $65\\%$; dan $\\frac{3}{5}$ adalah ....",
+      opsi: ["$65\\%$", "$\\frac{5}{8}$", "$0{,}6$", "$\\frac{3}{5}$"],
+      kunci: 0,
+      bahas: "Ubah ke desimal: $\\frac{5}{8} = 0{,}625$, $0{,}6$, $65\\% = 0{,}65$, $\\frac{3}{5} = 0{,}6$. Yang terbesar $0{,}65 = 65\\%$."
+    },
     { tipe: "pg", teks: "$4\\frac{2}{3} + 2\\frac{5}{6} = \\dots$",
       opsi: ["$6\\frac{1}{2}$", "$6\\frac{7}{9}$", "$7\\frac{1}{2}$", "$7\\frac{1}{3}$"], kunci: 2,
       bahas: "$4 + 2 = 6$ dan $\\frac{4}{6} + \\frac{5}{6} = \\frac{9}{6} = 1\\frac{1}{2}$. Jumlahnya $7\\frac{1}{2}$." },
-    { tipe: "pg", teks: "$12{,}6 : 0{,}3 - 4{,}5 = \\dots$",
-      opsi: ["$3{,}7$", "$37{,}5$", "$38{,}5$", "$41{,}5$"], kunci: 1,
-      bahas: "$12{,}6 : 0{,}3 = 42$, lalu $42 - 4{,}5 = 37{,}5$." },
-    { tipe: "pg", teks: "Sebuah botol berisi $1\\frac{1}{2}$ liter jus. Jus dituang ke gelas yang masing-masing berisi $\\frac{1}{4}$ liter. Banyak gelas yang terisi penuh adalah ....",
-      opsi: ["4 gelas", "5 gelas", "6 gelas", "8 gelas"], kunci: 2,
-      bahas: "$1\\frac{1}{2} : \\frac{1}{4} = \\frac{3}{2} \\times 4 = 6$ gelas." },
+    {
+      tipe: "pg",
+      teks: "Bentuk desimal dari $\\frac{7}{8}$ adalah ....",
+      opsi: ["$0{,}875$", "$0{,}78$", "$0{,}87$", "$1{,}14$"],
+      kunci: 0,
+      bahas: "$\\frac{7}{8} = \\frac{7 \\times 125}{8 \\times 125} = \\frac{875}{1.000} = 0{,}875$."
+    },
+    {
+      tipe: "pg",
+      teks: "Sebuah botol berisi $1\\frac{1}{2}$ liter jus. Jus itu dibagi sama rata untuk 6 anak. Setiap anak mendapat jus sebanyak ....",
+      opsi: ["$\\frac{1}{4}$ liter", "$9$ liter", "$\\frac{1}{3}$ liter", "$\\frac{1}{6}$ liter"],
+      kunci: 0,
+      bahas: "$1\\frac{1}{2} = \\frac{3}{2}$. Dibagi 6: $\\frac{3}{2} \\times \\frac{1}{6} = \\frac{3}{12} = \\frac{1}{4}$ liter."
+    },
     { tipe: "pgk", teks: "Pilihlah <b>semua</b> bilangan yang merupakan kelipatan 6 sekaligus kelipatan 8. (Jawaban lebih dari satu)",
       opsi: ["$24$", "$32$", "$48$", "$64$", "$72$"], kunci: [0, 2, 4],
       bahas: "Kelipatan persekutuan 6 dan 8 adalah kelipatan KPK-nya, yaitu 24: 24, 48, 72, .... 32 dan 64 bukan kelipatan 6." },
@@ -46,15 +62,27 @@ tambahPaket({
         { teks: "Dalam 2 menit pertama setelah detik ke-0, keduanya berkedip bersamaan 3 kali.", kunci: true }
       ],
       bahas: "KPK 8 dan 10 = 40. Bersamaan pada detik 40, 80, 120. 60 bukan kelipatan 40. Dalam 120 detik: detik 40, 80, 120 (3 kali)." },
-    { tipe: "pg", teks: "Perbandingan banyak buku cerita dan buku pelajaran di perpustakaan $2 : 5$. Banyak buku pelajaran 350 buah. Banyak buku cerita adalah ....",
-      opsi: ["70 buah", "140 buah", "175 buah", "490 buah"], kunci: 1,
-      bahas: "1 bagian $= 350 : 5 = 70$. Buku cerita $= 2 \\times 70 = 140$ buah." },
-    { tipe: "pg", teks: "Jarak sebenarnya dua desa 15 km. Pada peta jaraknya 5 cm. Jika jarak dua desa lain pada peta yang sama 8 cm, jarak sebenarnya adalah ....",
-      opsi: ["18 km", "24 km", "30 km", "40 km"], kunci: 1,
-      bahas: "1 cm pada peta $= 15 : 5 = 3$ km. 8 cm $= 24$ km." },
-    { tipe: "pgk", teks: "Perbandingan umur Ayah dan Nita $9 : 2$. Selisih umur mereka 28 tahun. Pilihlah <b>semua</b> pernyataan yang benar. (Jawaban lebih dari satu)",
-      opsi: ["Umur Nita 8 tahun.", "Umur Ayah 36 tahun.", "Jumlah umur mereka 44 tahun.", "Umur Ayah empat kali umur Nita.", "Lima tahun lagi umur Nita 13 tahun."], kunci: [0, 1, 2, 4],
-      bahas: "Selisih 7 bagian $= 28$, jadi 1 bagian $= 4$. Nita $= 8$, Ayah $= 36$, jumlah $= 44$. $36 = 4{,}5 \\times 8$, bukan 4 kali. 5 tahun lagi Nita 13 tahun." },
+    {
+      tipe: "pg",
+      teks: "Sebuah ember berisi 8 liter air. Air itu dipakai 15 dL untuk menyiram bunga dan 750 mL untuk mencuci kuas. Sisa air dalam ember adalah ....",
+      opsi: ["5.750 mL", "6.500 mL", "7.235 mL", "6.250 mL"],
+      kunci: 0,
+      bahas: "8 liter $= 8.000$ mL dan 15 dL $= 1.500$ mL. Sisa air $8.000 - 1.500 - 750 = 5.750$ mL."
+    },
+    {
+      tipe: "pg",
+      teks: "Dengan membulatkan setiap bilangan ke puluhan terdekat, taksiran hasil $59 \\times 41$ adalah ....",
+      opsi: ["2.400", "2.000", "3.000", "2.500"],
+      kunci: 0,
+      bahas: "$59 \\approx 60$ dan $41 \\approx 40$. Taksirannya $60 \\times 40 = 2.400$ (hasil sebenarnya 2.419)."
+    },
+    {
+      tipe: "pgk",
+      teks: "Pilihlah <b>semua</b> pernyataan yang benar tentang satuan waktu. (Jawaban lebih dari satu)",
+      opsi: ["3 jam = 180 menit", "2 tahun = 24 bulan", "4 pekan = 28 hari", "90 detik = 1 menit 50 detik", "1 hari 6 jam = 26 jam"],
+      kunci: [0, 1, 2],
+      bahas: "3 jam $= 3 \\times 60 = 180$ menit. 2 tahun $= 2 \\times 12 = 24$ bulan. 4 pekan $= 4 \\times 7 = 28$ hari. 90 detik = 1 menit 30 detik, dan 1 hari 6 jam = 24 + 6 = 30 jam."
+    },
     { tipe: "bs", teks: "Sebuah mobil berjalan dengan kecepatan tetap 50 km/jam selama 2 jam 24 menit. Tentukan benar atau salah setiap pernyataan berikut.",
       pernyataan: [
         { teks: "24 menit sama dengan 0,4 jam.", kunci: true },
@@ -63,41 +91,60 @@ tambahPaket({
         { teks: "Untuk menempuh 200 km diperlukan waktu 3 jam.", kunci: false }
       ],
       bahas: "$24 : 60 = 0{,}4$ jam. $50 \\times 2{,}4 = 120$ km. $50 \\times 1{,}5 = 75$ km. $200 : 50 = 4$ jam, bukan 3 jam." },
-    { tipe: "pg", teks: "Air dalam ember 18 liter habis dipakai dalam waktu 6 menit. Debit air yang keluar dalam mL/detik adalah ....",
-      opsi: ["3 mL/detik", "30 mL/detik", "50 mL/detik", "300 mL/detik"], kunci: 2,
-      bahas: "$18 : 6 = 3$ liter/menit $= 3.000$ mL per 60 detik $= 50$ mL/detik." },
+    {
+      tipe: "pg",
+      teks: "Sebuah sepeda motor menempuh jarak 90 km dalam waktu 1 jam 30 menit. Kecepatan rata-rata sepeda motor tersebut adalah ....",
+      opsi: ["60 km/jam", "45 km/jam", "90 km/jam", "135 km/jam"],
+      kunci: 0,
+      bahas: "1 jam 30 menit $= 1{,}5$ jam. Kecepatan $= 90 : 1{,}5 = 60$ km/jam."
+    },
     { tipe: "pg", teks: "Kakak mulai belajar pukul 19.15 selama 1 jam 50 menit. Kakak selesai belajar pukul ....",
       opsi: ["20.55", "21.05", "21.15", "20.65"], kunci: 1,
       bahas: "$19.15 + 1$ jam $= 20.15$, lalu $+ 50$ menit $= 21.05$." },
     { tipe: "bs", teks: "Tentukan benar atau salah setiap pernyataan tentang satuan berikut.",
       pernyataan: [
         { teks: "$750$ cm $= 7{,}5$ m", kunci: true },
-        { teks: "$2$ ton $= 200$ kg", kunci: false },
+        { teks: "$2$ kg $= 20$ dag", kunci: false },
         { teks: "$5.000$ cm³ $= 5$ liter", kunci: true },
-        { teks: "$2$ windu $= 16$ tahun", kunci: true }
+        { teks: "$2$ tahun $= 24$ bulan", kunci: true }
       ],
-      bahas: "1 ton = 1.000 kg, jadi 2 ton = 2.000 kg. 1 windu = 8 tahun. Pernyataan lain benar." },
+      bahas: "1 kg = 100 dag, jadi 2 kg = 200 dag. 1 tahun = 12 bulan. Pernyataan lain benar." },
     { tipe: "pg", stimulus: GB.trapesium("15 cm", "25 cm", "12 cm", "Trapesium"), teks: "Luas trapesium pada gambar adalah ....",
       opsi: ["180 cm²", "240 cm²", "300 cm²", "480 cm²"], kunci: 1,
       bahas: "Luas $= \\frac{15 + 25}{2} \\times 12 = 20 \\times 12 = 240$ cm²." },
     { tipe: "pg", stimulus: GB.persegi("s", "Keliling persegi = 52 cm"), teks: "Keliling persegi pada gambar 52 cm. Luas persegi tersebut adalah ....",
       opsi: ["104 cm²", "144 cm²", "169 cm²", "196 cm²"], kunci: 2,
       bahas: "Sisi $= 52 : 4 = 13$ cm. Luas $= 13 \\times 13 = 169$ cm²." },
-    { tipe: "pg", stimulus: GB.setengahLingkaran("28 cm", "Setengah lingkaran"), teks: "Keliling bangun setengah lingkaran pada gambar (termasuk garis diameternya) adalah .... (gunakan $\\pi = \\frac{22}{7}$)",
-      opsi: ["44 cm", "72 cm", "88 cm", "116 cm"], kunci: 1,
-      bahas: "Busur setengah lingkaran $= \\frac{1}{2} \\times \\frac{22}{7} \\times 28 = 44$ cm. Ditambah diameter 28 cm, keliling $= 72$ cm." },
+    {
+      tipe: "pg",
+      stimulus: GB.layangLayang("24 cm", "16 cm", "Layang-layang"),
+      teks: "Perhatikan gambar layang-layang. Luas layang-layang tersebut adalah ....",
+      opsi: ["192 cm²", "384 cm²", "40 cm²", "96 cm²"],
+      kunci: 0,
+      bahas: "Luas layang-layang $= \\frac{1}{2} \\times d_1 \\times d_2 = \\frac{1}{2} \\times 24 \\times 16 = 192$ cm²."
+    },
     { tipe: "pg", stimulus: GB.jajargenjang("16 cm", "t", "Luas jajargenjang = 144 cm²"), teks: "Luas jajargenjang pada gambar 144 cm² dan alasnya 16 cm. Tinggi jajargenjang adalah ....",
       opsi: ["8 cm", "9 cm", "12 cm", "18 cm"], kunci: 1,
       bahas: "$16 \\times t = 144$, jadi $t = 9$ cm." },
     { tipe: "pgk", teks: "Pilihlah <b>semua</b> pernyataan yang benar tentang sifat bangun datar. (Jawaban lebih dari satu)",
       opsi: ["Semua sisi belah ketupat sama panjang.", "Diagonal persegi panjang sama panjang.", "Trapesium memiliki sepasang sisi sejajar.", "Semua sudut jajargenjang siku-siku.", "Layang-layang memiliki dua pasang sisi yang sama panjang."], kunci: [0, 1, 2, 4],
       bahas: "Sudut jajargenjang tidak harus siku-siku; hanya sudut yang berhadapan yang sama besar. Pernyataan lain benar." },
-    { tipe: "pg", stimulus: GB.tabung("14 cm", "10 cm", "Drum"), teks: "Sebuah drum berbentuk tabung dengan jari-jari 14 cm dan tinggi 10 cm seperti gambar. Volume drum adalah .... (gunakan $\\pi = \\frac{22}{7}$)",
-      opsi: ["4.400 cm³", "6.160 cm³", "8.800 cm³", "12.320 cm³"], kunci: 1,
-      bahas: "Volume $= \\frac{22}{7} \\times 14 \\times 14 \\times 10 = 6.160$ cm³." },
-    { tipe: "pg", stimulus: GB.kubus("12 cm", "Kubus"), teks: "Luas permukaan kubus pada gambar adalah ....",
-      opsi: ["144 cm²", "576 cm²", "864 cm²", "1.728 cm²"], kunci: 2,
-      bahas: "Luas permukaan $= 6 \\times 12 \\times 12 = 864$ cm²." },
+    {
+      tipe: "pg",
+      stimulus: GB.balok(20, 15, 10, "20 cm", "10 cm", "15 cm", "Kotak berbentuk balok"),
+      teks: "Sebuah kotak berbentuk balok seperti gambar diisi penuh dengan pasir. Volume pasir dalam kotak tersebut adalah ....",
+      opsi: ["3 liter", "30 liter", "0,3 liter", "300 liter"],
+      kunci: 0,
+      bahas: "Volume $= 20 \\times 10 \\times 15 = 3.000$ cm³. Karena 1 liter = 1.000 cm³, volumenya 3 liter."
+    },
+    {
+      tipe: "pg",
+      stimulus: GB.susunKubus([[1, 1, 2], [2, 3, 2]], "Susunan kubus satuan"),
+      teks: "Perhatikan susunan kubus pada gambar. Gambar tampak samping kanan dari susunan kubus tersebut adalah ....",
+      opsi: [GB.tampak([[1, 1, 2], [2, 3, 2]], "samping"), GB.kolom([3, 2]), GB.tampak([[1, 1, 2], [2, 3, 2]], "depan"), GB.kolom([1, 3])],
+      kunci: 0,
+      bahas: "Dilihat dari kanan, baris depan tampak di sebelah kiri dan baris belakang di sebelah kanan. Tumpukan tertinggi baris depan 2 kubus dan baris belakang 3 kubus."
+    },
     { tipe: "bs", stimulus: GB.jaringKubus(["2", "6", "5", "1", "4", "3"], "Jaring-jaring dadu"), teks: "Jaring-jaring di samping dilipat menjadi dadu. Tentukan benar atau salah setiap pernyataan berikut.",
       pernyataan: [
         { teks: "Sisi 2 berhadapan dengan sisi 5.", kunci: true },
@@ -106,23 +153,37 @@ tambahPaket({
         { teks: "Dadu ini termasuk dadu standar (jumlah sisi berhadapan selalu 7).", kunci: true }
       ],
       bahas: "Sisi yang berselang satu dalam satu baris saling berhadapan: 2–5 dan 6–1. Sisi atas dan bawah berhadapan: 4–3. Setiap pasangan berjumlah 7, jadi dadu ini standar." },
-    { tipe: "pg", stimulus: pengunjung, teks: "Rata-rata pengunjung perpustakaan per hari adalah ....",
-      opsi: ["30 orang", "32 orang", "34 orang", "36 orang"], kunci: 1,
-      bahas: "Jumlah $= 32 + 28 + 40 + 24 + 36 = 160$. Rata-rata $= 160 : 5 = 32$ orang." },
-    { tipe: "pgk", stimulus: pengunjung, teks: "Berdasarkan diagram, pilihlah <b>semua</b> pernyataan yang benar. (Jawaban lebih dari satu)",
-      opsi: ["Pengunjung paling banyak pada hari Rabu.", "Pengunjung hari Kamis paling sedikit.", "Hari yang pengunjungnya di atas rata-rata ada 2 hari.", "Jumlah pengunjung Senin dan Selasa 60 orang.", "Pengunjung hari Jumat 12 orang lebih banyak dari hari Kamis."], kunci: [0, 1, 2, 3, 4],
-      bahas: "Rabu 40 terbanyak, Kamis 24 tersedikit. Di atas 32: Rabu dan Jumat (2 hari). $32 + 28 = 60$. $36 - 24 = 12$. Semua pernyataan benar." },
+    {
+      tipe: "pg",
+      stimulus: pengunjung,
+      teks: "Berdasarkan diagram, selisih pengunjung terbanyak dan tersedikit adalah ....",
+      opsi: ["16 orang", "12 orang", "8 orang", "4 orang"],
+      kunci: 0,
+      bahas: "Terbanyak hari Rabu (40 orang), tersedikit hari Kamis (24 orang). Selisihnya $40 - 24 = 16$ orang."
+    },
+    {
+      tipe: "pgk",
+      stimulus: pengunjung,
+      teks: "Berdasarkan diagram, pilihlah <b>semua</b> pernyataan yang benar. (Jawaban lebih dari satu)",
+      opsi: ["Pengunjung paling banyak pada hari Rabu.", "Pengunjung hari Kamis paling sedikit.", "Hari yang pengunjungnya lebih dari 30 orang ada 3 hari.", "Jumlah pengunjung Senin dan Selasa 60 orang.", "Pengunjung hari Jumat 10 orang lebih banyak dari hari Kamis."],
+      kunci: [0, 1, 2, 3],
+      bahas: "Rabu 40 (terbanyak), Kamis 24 (tersedikit). Lebih dari 30: Senin, Rabu, Jumat. Senin + Selasa $= 32 + 28 = 60$. Jumat − Kamis $= 36 - 24 = 12$, bukan 10."
+    },
     { tipe: "pg", stimulus: lompat, teks: "Modus hasil lompat jauh kesepuluh siswa adalah ....",
       opsi: ["2,8 m", "3,0 m", "3,2 m", "4 m"], kunci: 1,
       bahas: "Hasil 3,0 m diraih 4 siswa, paling banyak." },
-    { tipe: "bs", stimulus: lompat, teks: "Berdasarkan tabel lompat jauh, tentukan benar atau salah setiap pernyataan berikut.",
+    {
+      tipe: "bs",
+      stimulus: lompat,
+      teks: "Berdasarkan tabel lompat jauh, tentukan benar atau salah setiap pernyataan berikut.",
       pernyataan: [
-        { teks: "Rata-rata hasil lompat jauh adalah 3,0 m.", kunci: true },
-        { teks: "Median hasil lompat jauh adalah 3,0 m.", kunci: true },
+        { teks: "Banyak siswa yang mengikuti lompat jauh 10 orang.", kunci: true },
         { teks: "Siswa yang melompat lebih dari 3,0 m ada 2 orang.", kunci: false },
-        { teks: "Selisih lompatan terjauh dan terdekat 1 m.", kunci: true }
+        { teks: "Selisih lompatan terjauh dan terdekat 1 m.", kunci: true },
+        { teks: "Siswa yang melompat kurang dari 3,0 m ada 3 orang.", kunci: true }
       ],
-      bahas: "Jumlah $= 2{,}5 + 5{,}6 + 12 + 6{,}4 + 3{,}5 = 30$, rata-rata $= 30 : 10 = 3{,}0$ m. Data ke-5 dan ke-6 sama-sama 3,0 m. Lebih dari 3,0 m: $2 + 1 = 3$ orang. $3{,}5 - 2{,}5 = 1$ m." }
+      bahas: "$1 + 2 + 4 + 2 + 1 = 10$ siswa. Lebih dari 3,0 m: $2 + 1 = 3$ orang, bukan 2. Terjauh 3,5 m dan terdekat 2,5 m, selisih 1 m. Kurang dari 3,0 m: $1 + 2 = 3$ orang."
+    }
   ]
 });
 }

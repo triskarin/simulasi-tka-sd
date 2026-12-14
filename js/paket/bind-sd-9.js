@@ -143,9 +143,14 @@ tambahPaket({
     { tipe: "pg", stimulus: puisi, teks: "Amanat yang terdapat dalam puisi tersebut adalah ....",
       opsi: ["Kita harus mengibarkan bendera setiap hari", "Kita harus menghargai jasa pahlawan dengan rajin belajar dan membangun negeri", "Kita harus menjadi tentara", "Kita harus membeli bendera baru"], kunci: 1,
       bahas: "Bait ketiga: penulis ingin menjaga nama bendera dengan rajin belajar dan membangun negeri." },
-    { tipe: "pgk", stimulus: puisi, teks: "Pilihlah <b>semua</b> pasangan kata dalam puisi yang berima sama. (Jawaban lebih dari satu)",
-      opsi: ["tinggi – suci", "berkorban – berikan", "berkibar – lebar", "namamu – waktu", "negeri – pahlawan"], kunci: [0, 1, 2, 3],
-      bahas: "tinggi–suci (-i), berkorban–berikan (-an), berkibar–lebar (-ar), namamu–waktu (-u). Negeri dan pahlawan tidak berima." },
+    {
+      tipe: "pgk",
+      stimulus: puisi,
+      teks: "Pilihlah <b>semua</b> larik yang menunjukkan tekad penulis untuk berbakti kepada negeri. (Jawaban lebih dari satu)",
+      opsi: ["Benderaku, akan kujaga namamu", "dengan rajin belajar setiap waktu", "kelak aku membangun negeri", "darah dan nyawa mereka berikan", "merah lambang berani"],
+      kunci: [0, 1, 2],
+      bahas: "Tekad penulis terdapat pada bait ketiga: menjaga nama bendera, rajin belajar, dan kelak membangun negeri. Larik 'darah dan nyawa mereka berikan' menceritakan pengorbanan pahlawan, sedangkan 'merah lambang berani' menjelaskan makna warna bendera."
+    },
     { tipe: "bs", stimulus: puisi, teks: "Tentukan benar atau salah setiap pernyataan tentang puisi tersebut.",
       pernyataan: [
         { teks: "Bait kedua menceritakan pengorbanan para pahlawan.", kunci: true },
@@ -183,10 +188,20 @@ tambahPaket({
       opsi: ["Mata pelajaran", "Nilai", "Jadwal", "Sekolah"], kunci: 0,
       bahas: "IPAS adalah salah satu mata pelajaran." },
 
-    /* --- Kebahasaan dan kosakata --- */
-    { tipe: "pg", teks: "Kalimat berikut yang merupakan kalimat perintah adalah ....",
-      opsi: ["Adik sedang menggambar di kamar.", "Tolong tutup pintu itu!", "Apakah kamu sudah makan?", "Wah, indah sekali pemandangannya!"], kunci: 1,
-      bahas: "Kalimat perintah berisi suruhan atau permintaan, biasanya diakhiri tanda seru, seperti Tolong tutup pintu itu!" },
+    /* --- Pemahaman tambahan dan kosakata --- */
+    {
+      tipe: "pg",
+      stimulus: contekan,
+      teks: "Bacalah kembali cerita <i>Kertas Kecil di Laci</i>. Perubahan sikap Dimas dari awal hingga akhir cerita adalah ....",
+      opsi: [
+        "dari malas belajar dan berniat mencontek menjadi jujur dan rajin belajar",
+        "dari rajin belajar menjadi malas karena nilainya jelek",
+        "dari jujur menjadi suka mencontek saat ulangan",
+        "dari suka menonton televisi menjadi suka bermain di luar rumah"
+      ],
+      kunci: 0,
+      bahas: "Di awal cerita Dimas malas belajar dan membuat contekan. Ia lalu memilih jujur, kemudian membuat jadwal belajar dan menepatinya sehingga nilainya naik menjadi 85."
+    },
     { tipe: "pg", teks: "Kalimat <i>Ayah memelihara hewan di rumah</i> akan lebih rinci jika kata <b>hewan</b> diganti dengan kata ....",
       opsi: ["Binatang", "Makhluk hidup", "Kucing", "Peliharaan"], kunci: 2,
       bahas: "Kucing adalah kata khusus dari hewan, sehingga kalimat menjadi lebih rinci. Binatang dan makhluk hidup masih bermakna umum." }
