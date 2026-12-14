@@ -301,7 +301,8 @@ button{cursor:pointer}
 /* ---------- Riwayat nilai ---------- */
 .kirim{margin:10px 0 0;font-size:14px;color:#2e7d32}
 .kirim .fa-spinner{color:#8a94a1}
-.cari-riwayat{display:flex;gap:10px;margin:14px 0}
+.cari-riwayat{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.cari-riwayat .inp{min-width:200px}
 .cari-riwayat .inp{flex:1;border:1px solid #d5d9df;border-radius:10px;padding:11px 14px;font:inherit}
 .cari-riwayat .btn{width:auto;margin:0;padding:0 22px}
 .tbl-wrap{overflow-x:auto;border:1px solid #e3e6ea;border-radius:12px;background:#fff}

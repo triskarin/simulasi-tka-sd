@@ -25,20 +25,21 @@ const REKAM = (() => {
     } finally { clearTimeout(t); }
   }
 
-  /* Waktu selesai terakhir untuk username + paket (ms), dari perangkat dan dari server. */
-  async function terakhir(username, paketId) {
-    const u = norm(username);
-    let t = Math.max(0, ...lokal().filter((r) => norm(r.username) === u && r.paketId === paketId).map((r) => r.selesai || 0));
+  /* Waktu selesai terakhir untuk nama + sekolah + paket (ms), dari perangkat dan dari server. */
+  const sama = (r, nama, sekolah) => norm(r.nama) === norm(nama) && norm(r.sekolah) === norm(sekolah);
+
+  async function terakhir(nama, sekolah, paketId) {
+    let t = Math.max(0, ...lokal().filter((r) => sama(r, nama, sekolah) && r.paketId === paketId).map((r) => r.selesai || 0));
     if (api()) {
-      try { const j = await ambil({ aksi: "cek", username: u, paket: paketId }); t = Math.max(t, Number(j.selesai) || 0); }
+      try { const j = await ambil({ aksi: "cek", nama: norm(nama), sekolah: norm(sekolah), paket: paketId }); t = Math.max(t, Number(j.selesai) || 0); }
       catch (e) { /* server tidak terjangkau: pakai data perangkat saja */ }
     }
     return t;
   }
 
   /* { boleh, bukaPada } — boleh=false jika paket ini selesai kurang dari JEDA menit yang lalu. */
-  async function cek(username, paketId) {
-    const t = await terakhir(username, paketId);
+  async function cek(nama, sekolah, paketId) {
+    const t = await terakhir(nama, sekolah, paketId);
     const buka = t ? t + jeda() : 0;
     return { boleh: Date.now() >= buka, bukaPada: buka };
   }
@@ -54,14 +55,13 @@ const REKAM = (() => {
     } catch (e) { return "lokal"; }
   }
 
-  /* Riwayat milik satu username, terbaru di atas. */
-  async function riwayat(username) {
-    const u = norm(username);
-    let a = lokal().filter((r) => norm(r.username) === u);
+  /* Riwayat milik satu murid (nama + sekolah), terbaru di atas. */
+  async function riwayat(nama, sekolah) {
+    let a = lokal().filter((r) => sama(r, nama, sekolah));
     let sumber = "lokal";
     if (api()) {
       try {
-        const j = await ambil({ aksi: "riwayat", username: u });
+        const j = await ambil({ aksi: "riwayat", nama: norm(nama), sekolah: norm(sekolah) });
         const ada = new Set(j.data.map((r) => r.id));
         a = j.data.concat(a.filter((r) => !ada.has(r.id)));
         sumber = "server";

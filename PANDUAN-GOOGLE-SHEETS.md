@@ -14,10 +14,10 @@ dan batas mengulang paket 1 jam berlaku di perangkat mana pun.
    Jika muncul "Google hasn't verified this app", klik **Advanced → Go to ... (unsafe)**. Ini aman karena skripnya milik Ibu sendiri.
 6. Salin **Web app URL** (berakhiran `/exec`) dan kirim ke Claude. URL itu akan dipasang di `js/config.js`.
 
-Sheet **Riwayat** akan dibuat otomatis saat nilai pertama masuk. Kolomnya: waktu selesai, username, nama,
+Sheet **Riwayat** akan dibuat otomatis saat nilai pertama masuk. Kolomnya: waktu selesai, nama, asal sekolah,
 jenis kelamin, mapel, paket, nilai, benar, salah, kosong, durasi, waktu habis.
 
 Catatan:
 - Kalau nanti `Code.gs` diubah, pilih **Deploy → Manage deployments → Edit → Version: New version** supaya URL-nya tetap sama.
-- Siapa pun yang tahu sebuah username bisa melihat riwayat nilai username itu di halaman Riwayat Nilai.
+- Siapa pun yang tahu nama dan asal sekolah seorang murid bisa melihat riwayat nilainya di halaman Riwayat Nilai.
   Nilai lengkap semua murid hanya ada di spreadsheet Ibu.

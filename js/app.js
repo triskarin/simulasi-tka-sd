@@ -41,7 +41,7 @@ function header() {
   const u = S.user || {};
   const nama = u.nama ? u.nama : "PESERTA TKA";
   return `<header class="top"><div class="top-in">${BRAND("Latihan Tes Kemampuan Akademik")}
-  ${u.username ? `<div class="who"><span>${esc(u.username)} - ${esc(nama)}</span><span class="ic"><i class="fa-solid fa-graduation-cap"></i></span></div>` : ""}
+  ${u.nama ? `<div class="who"><span>${esc(nama)} - ${esc(u.sekolah || "")}</span><span class="ic"><i class="fa-solid fa-graduation-cap"></i></span></div>` : ""}
   </div></header>`;
 }
 const examShell = (inner) => `<div class="exam">${header()}<main class="exam-main">${inner}</main>${NOTE}</div>`;
@@ -112,34 +112,29 @@ function vHome() {
   };
 }
 
-/* ---------- 2. Login ---------- */
+/* ---------- 2. Login: nama + asal sekolah ---------- */
 function vLogin() {
   app.innerHTML = examShell(`<form class="pane" id="f-login" novalidate>
     <h3>Selamat Datang</h3>
-    <p class="lead">Silakan login dengan menggunakan username dan password yang anda miliki</p>
-    <div class="row-ic"><i class="fa-solid fa-circle-user"></i><div class="inp-wrap"><input class="inp" id="u" placeholder="Username" autocomplete="username" required></div></div>
-    <div class="row-ic"><i class="fa-solid fa-lock"></i><div class="inp-wrap"><input class="inp" id="pw" type="password" placeholder="Password" autocomplete="current-password" required>
-      <button type="button" class="eye" id="eye" aria-label="Tampilkan password"><i class="fa-solid fa-eye"></i></button></div></div>
-    <p class="err" id="err" hidden>Username dan password wajib diisi.</p>
-    <button class="btn" type="submit">Login</button>
-    <p class="hint">Mode latihan: isi username dan password apa saja.</p>
+    <p class="lead">Silakan isi nama lengkap dan asal sekolah kamu</p>
+    <div class="row-ic"><i class="fa-solid fa-circle-user"></i><div class="inp-wrap"><input class="inp" id="u" placeholder="Nama lengkap" autocomplete="name" required></div></div>
+    <div class="row-ic"><i class="fa-solid fa-school"></i><div class="inp-wrap"><input class="inp" id="sk" placeholder="Asal sekolah (contoh: SDN 1 Sukamaju)" autocomplete="organization" required></div></div>
+    <p class="err" id="err" hidden></p>
+    <button class="btn" type="submit">Masuk</button>
+    <p class="hint">Tulis nama dan sekolah dengan cara yang sama setiap kali, supaya riwayat nilaimu terkumpul.</p>
     <p class="hint"><a href="#" id="back">← Ganti mata pelajaran</a></p>
   </form>`);
-  const pw = document.getElementById("pw");
-  document.getElementById("eye").onclick = (e) => {
-    const show = pw.type === "password"; pw.type = show ? "text" : "password";
-    e.currentTarget.innerHTML = `<i class="fa-solid ${show ? "fa-eye-slash" : "fa-eye"}"></i>`;
-  };
   document.getElementById("back").onclick = (e) => { e.preventDefault(); go("home"); };
   document.getElementById("f-login").onsubmit = async (e) => {
     e.preventDefault();
-    const u = document.getElementById("u").value.trim(), err = document.getElementById("err"), b = e.currentTarget.querySelector("button[type=submit]");
-    if (!u || !pw.value) { err.textContent = "Username dan password wajib diisi."; err.hidden = false; return; }
+    const v = (id) => document.getElementById(id).value.trim().replace(/\s+/g, " ");
+    const nama = v("u"), sekolah = v("sk"), err = document.getElementById("err"), b = e.currentTarget.querySelector("button[type=submit]");
+    if (!nama || !sekolah) { err.textContent = "Nama dan asal sekolah wajib diisi."; err.hidden = false; return; }
     b.disabled = true; b.textContent = "Memeriksa...";
-    const c = await REKAM.cek(u, S.paketId);
-    b.disabled = false; b.textContent = "Login";
+    const c = await REKAM.cek(nama, sekolah, S.paketId);
+    b.disabled = false; b.textContent = "Masuk";
     if (!c.boleh) { err.textContent = pesanKunci(c.bukaPada); err.hidden = false; return; }
-    S.user = { username: u }; go("data");
+    S.user = { nama, sekolah }; go("data");
   };
   document.getElementById("u").focus();
 }
@@ -155,11 +150,10 @@ function vData() {
       <span class="note">Pada ujian sungguhan token diberikan pengawas. Di simulasi ini, salin token di atas ke kolom Token.</span></div>
     <form class="data-card" id="f-data" novalidate>
       <h2>Konfirmasi data Peserta</h2>
-      <div class="dl"><small>Username</small><div class="v">${esc(u.username)}</div></div>
-      <div class="dl"><small>Nama Peserta</small><div class="v">${esc(u.username)} - PESERTA TKA</div></div>
+      <div class="dl"><small>Nama Peserta</small><div class="v">${esc(u.nama)}</div></div>
+      <div class="dl"><small>Asal Sekolah</small><div class="v">${esc(u.sekolah)}</div></div>
       <div class="dl"><small>Jenis Kelamin</small><select id="jk"><option value="">Pilih</option><option>Laki-laki</option><option>Perempuan</option></select></div>
       <div class="dl"><small>Mata Ujian</small><div class="v">${esc(namaPaket(p))}</div></div>
-      <div class="dl"><small>Nama Peserta</small><input id="nm" placeholder="Ketikkan Nama Peserta" autocomplete="off"></div>
       <div class="dl"><small>Tanggal Lahir</small><div class="tgl">
         <select id="hr" aria-label="Hari"><option value="">Hari</option>${opt(0, 1, 31)}</select>
         <select id="bl" aria-label="Bulan"><option value="">Bulan</option>${bulan.map((b) => `<option>${b}</option>`).join("")}</select>
@@ -174,9 +168,8 @@ function vData() {
     const v = (id) => document.getElementById(id).value.trim();
     const err = document.getElementById("err");
     const fail = (m) => { err.textContent = m; err.hidden = false; };
-    if (!v("nm")) return fail("Nama peserta wajib diisi.");
     if (v("tk").toUpperCase() !== S.token) return fail("Token tidak sesuai. Periksa kembali token di sebelah kiri.");
-    S.user = { ...u, nama: v("nm"), jk: v("jk"), lahir: [v("hr"), v("bl"), v("th")].filter(Boolean).join(" ") };
+    S.user = { ...u, jk: v("jk"), lahir: [v("hr"), v("bl"), v("th")].filter(Boolean).join(" ") };
     go("konfirmasi");
   };
 }
@@ -361,7 +354,7 @@ function finish(habis) {
   const ok = res.filter((r) => r === true).length, bad = res.filter((r) => r === false).length;
   const rec = {
     id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
-    username: S.user?.username || "", nama: S.user?.nama || "", jk: S.user?.jk || "",
+    nama: S.user?.nama || "", sekolah: S.user?.sekolah || "", jk: S.user?.jk || "",
     paketId: p.id, mapel: p.mapel, paket: p.paket, nilai: Math.round((ok / p.soal.length) * 100),
     benar: ok, salah: bad, kosong: p.soal.length - ok - bad,
     durasi: Math.max(0, Math.round((S.selesai - (S.start || S.selesai)) / 60000)), habis: !!habis,
@@ -416,11 +409,11 @@ function vHasil() {
   math(app);
   document.getElementById("ulang").onclick = async (e) => {
     const b = e.currentTarget; b.disabled = true;
-    const c = await REKAM.cek(S.user?.username, S.paketId); b.disabled = false;
+    const c = await REKAM.cek(S.user?.nama, S.user?.sekolah, S.paketId); b.disabled = false;
     if (!c.boleh) { const er = document.getElementById("err-ulang"); er.textContent = pesanKunci(c.bukaPada); er.hidden = false; return; }
     S.answers = {}; S.ragu = {}; S.cur = 0; S.end = null; S.token = newToken(); go("konfirmasi");
   };
-  document.getElementById("ke-riwayat").onclick = () => { S.end = null; S.riwayatUser = S.user?.username || ""; go("riwayat"); };
+  document.getElementById("ke-riwayat").onclick = () => { S.end = null; S.riwayatUser = { nama: S.user?.nama || "", sekolah: S.user?.sekolah || "" }; go("riwayat"); };
   document.getElementById("lain").onclick = () => { S.end = null; go("home"); };
   document.getElementById("ke-belajar").onclick = () => { S.end = null; go("belajar"); };
 }
@@ -485,12 +478,14 @@ function vMateri() {
 
 /* ---------- 8. Riwayat nilai ---------- */
 function vRiwayat() {
+  const rw = S.riwayatUser && typeof S.riwayatUser === "object" ? S.riwayatUser : {};
   app.innerHTML = `<div class="home"><header class="home-head">${BRAND("Latihan Tes Kemampuan Akademik")}</header>
   <main><section class="learn">
     <div class="learn-head rw-head"><h1><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Nilai</h1>
-      <p class="lead2">Ketik username yang kamu pakai saat login untuk melihat nilai-nilai sebelumnya.</p></div>
+      <p class="lead2">Ketik nama dan asal sekolah yang kamu pakai saat masuk tes untuk melihat nilai-nilai sebelumnya.</p></div>
     <form class="cari-riwayat" id="f-rw" novalidate>
-      <input class="inp" id="rw-u" placeholder="Username" autocomplete="off" value="${esc(S.riwayatUser || "")}">
+      <input class="inp" id="rw-u" placeholder="Nama lengkap" autocomplete="name" value="${esc(rw.nama || "")}">
+      <input class="inp" id="rw-s" placeholder="Asal sekolah" autocomplete="organization" value="${esc(rw.sekolah || "")}">
       <button class="btn" type="submit">Lihat</button>
     </form>
     <div id="rw-isi"></div>
@@ -499,10 +494,10 @@ function vRiwayat() {
   <div class="foot-pill">© ${new Date().getFullYear()} Simulasi TKA SD | Triska Rindiana</div></main>${NOTE}</div>`;
   const isi = document.getElementById("rw-isi");
   const tampil = async (u) => {
-    if (!u) { isi.innerHTML = ""; return; }
+    if (!u.nama || !u.sekolah) { isi.innerHTML = ""; return; }
     isi.innerHTML = `<p class="muted"><i class="fa-solid fa-spinner fa-spin"></i> Memuat riwayat...</p>`;
-    const { data, sumber } = await REKAM.riwayat(u);
-    if (!data.length) { isi.innerHTML = `<p class="muted">Belum ada riwayat untuk username "${esc(u)}".</p>`; return; }
+    const { data, sumber } = await REKAM.riwayat(u.nama, u.sekolah);
+    if (!data.length) { isi.innerHTML = `<p class="muted">Belum ada riwayat untuk ${esc(u.nama)} dari ${esc(u.sekolah)}.</p>`; return; }
     const rata = Math.round(data.reduce((t, r) => t + Number(r.nilai || 0), 0) / data.length);
     isi.innerHTML = `<p class="muted">${data.length} kali tes · rata-rata nilai <b>${rata}</b>${sumber === "lokal" ? " · data dari perangkat ini" : ""}</p>
     <div class="tbl-wrap"><table class="tbl-rw"><thead><tr><th>Waktu</th><th>Paket</th><th>Nama</th><th>Nilai</th><th>B/S/K</th><th>Durasi</th></tr></thead><tbody>
@@ -510,9 +505,13 @@ function vRiwayat() {
       <td>${esc(r.benar)}/${esc(r.salah)}/${esc(r.kosong)}</td><td>${esc(r.durasi)} mnt</td></tr>`).join("")}
     </tbody></table></div><p class="muted">B/S/K = benar / salah / kosong.</p>`;
   };
-  document.getElementById("f-rw").onsubmit = (e) => { e.preventDefault(); S.riwayatUser = document.getElementById("rw-u").value.trim(); save(); tampil(S.riwayatUser); };
+  document.getElementById("f-rw").onsubmit = (e) => { e.preventDefault(); 
+    const v = (id) => document.getElementById(id).value.trim().replace(/\s+/g, " ");
+    S.riwayatUser = { nama: v("rw-u"), sekolah: v("rw-s") }; save();
+    if (!S.riwayatUser.nama || !S.riwayatUser.sekolah) { isi.innerHTML = `<p class="muted">Isi nama dan asal sekolah dulu ya.</p>`; return; }
+    tampil(S.riwayatUser); };
   document.getElementById("ke-home").onclick = () => go("home");
-  tampil(S.riwayatUser);
+  tampil(rw);
 }
 
 function render() {

@@ -4,7 +4,7 @@
  * lalu Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
  */
 const NAMA_SHEET = "Riwayat";
-const KOLOM = ["Waktu selesai", "Username", "Nama", "Jenis kelamin", "Mata pelajaran", "Paket", "Nilai",
+const KOLOM = ["Waktu selesai", "Nama", "Asal sekolah", "Jenis kelamin", "Mata pelajaran", "Paket", "Nilai",
   "Benar", "Salah", "Kosong", "Durasi (menit)", "Waktu habis", "ID paket", "Selesai (ms)", "ID"];
 
 function sheet_() {
@@ -37,10 +37,10 @@ function doPost(e) {
   try {
     kunci.waitLock(10000);
     const d = JSON.parse(e.postData.contents);
-    if (!d.username || !d.paketId) return json_({ ok: false, pesan: "data tidak lengkap" });
+    if (!d.nama || !d.sekolah || !d.paketId) return json_({ ok: false, pesan: "data tidak lengkap" });
     const sekarang = Date.now(); // pakai jam server, bukan jam perangkat murid
     sheet_().appendRow([
-      new Date(sekarang), teks_(d.username), teks_(d.nama), teks_(d.jk, 20), teks_(d.mapel), angka_(d.paket),
+      new Date(sekarang), teks_(d.nama), teks_(d.sekolah), teks_(d.jk, 20), teks_(d.mapel), angka_(d.paket),
       angka_(d.nilai), angka_(d.benar), angka_(d.salah), angka_(d.kosong), angka_(d.durasi), d.habis ? "Ya" : "Tidak",
       teks_(d.paketId, 30), sekarang, teks_(d.id, 30),
     ]);
@@ -54,9 +54,10 @@ function doPost(e) {
 
 function doGet(e) {
   const p = e.parameter || {};
-  const u = norm_(p.username);
-  if (!u) return json_({ ok: false, pesan: "username kosong" });
-  const baris = sheet_().getDataRange().getValues().slice(1).filter((r) => norm_(r[1]) === u);
+  const nama = norm_(p.nama), sekolah = norm_(p.sekolah);
+  if (!nama || !sekolah) return json_({ ok: false, pesan: "nama/sekolah kosong" });
+  const baris = sheet_().getDataRange().getValues().slice(1)
+    .filter((r) => norm_(r[1]) === nama && norm_(r[2]) === sekolah);
 
   if (p.aksi === "cek") {
     const t = baris.filter((r) => r[12] === p.paket).reduce((m, r) => Math.max(m, Number(r[13]) || 0), 0);
@@ -64,7 +65,7 @@ function doGet(e) {
   }
   if (p.aksi === "riwayat") {
     const data = baris.map((r) => ({
-      username: r[1], nama: r[2], jk: r[3], mapel: r[4], paket: r[5], nilai: r[6], benar: r[7], salah: r[8],
+      nama: r[1], sekolah: r[2], jk: r[3], mapel: r[4], paket: r[5], nilai: r[6], benar: r[7], salah: r[8],
       kosong: r[9], durasi: r[10], habis: r[11] === "Ya", paketId: r[12], selesai: Number(r[13]) || 0, id: r[14],
     }));
     return json_({ ok: true, data: data });
