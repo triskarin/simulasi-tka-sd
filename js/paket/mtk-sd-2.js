@@ -1,12 +1,28 @@
-/* Matematika - SD Sederajat (Paket 2) — 30 soal: 20 PG, 5 PG kompleks, 5 benar/salah */
+/* Matematika - SD Sederajat (Paket 2) — 30 soal: 20 PG, 5 PG kompleks, 5 benar/salah
+   Gaya soal cerita kontekstual (beberapa langkah), stimulus bersama untuk beberapa soal. */
 {
-const pengunjung = grafikBatang("Pengunjung Perpustakaan Sekolah dalam Satu Minggu",
-  [["Senin", 25], ["Selasa", 30], ["Rabu", 20], ["Kamis", 35], ["Jumat", 40]], "Banyak pengunjung (orang)");
+const bazar = `<h4>Bazar Kelas 6</h4>
+<p>Untuk mengumpulkan dana perpisahan, kelas 6 mengadakan bazar makanan di halaman sekolah. Berikut daftar harga makanan dan minuman yang dijual.</p>
+<table><tr><th>Menu</th><th>Harga</th></tr>
+<tr><td>Es teh</td><td>Rp3.000 per gelas</td></tr>
+<tr><td>Donat</td><td>Rp2.500 per buah</td></tr>
+<tr><td>Nasi kuning</td><td>Rp8.000 per bungkus</td></tr>
+<tr><td>Pisang goreng</td><td>Rp1.500 per buah</td></tr></table>`;
 
-const nilai = `<h4>Nilai Ulangan Matematika Kelas 6</h4>
-<table><tr><th>Nilai</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
-<tr><th>Banyak siswa</th><td>3</td><td>5</td><td>8</td><td>4</td></tr></table>
-<p>Tabel di atas menunjukkan hasil ulangan Matematika siswa kelas 6.</p>`;
+const kebun = `<h4>Kebun Sekolah</h4>
+<p>Kebun SD Melati berbentuk persegi panjang dengan panjang 18 m dan lebar 12 m. Kebun itu dibagi menjadi 6 petak yang sama besar. Petak yang diarsir pada gambar ditanami cabai, sedangkan petak lainnya ditanami sayuran.</p>
+${GB.pecahanKotak(2, 3, 2, "Denah kebun (petak diarsir = cabai)")}`;
+
+const lompat = `<h4>Tes Lompat Tali</h4>
+<p>Pak Hadi mencatat banyak lompatan tali yang dapat dilakukan 30 siswa kelas 6 dalam 1 menit. Hasilnya disajikan dalam tabel berikut.</p>
+<table><tr><th>Banyak lompatan</th><th>60</th><th>70</th><th>80</th><th>90</th><th>100</th></tr>
+<tr><th>Banyak siswa</th><td>4</td><td>8</td><td>9</td><td>6</td><td>3</td></tr></table>`;
+
+const sampah = `<h4>Bank Sampah Sekolah</h4>
+<p>Selama satu bulan, siswa mengumpulkan sampah yang dapat didaur ulang ke bank sampah sekolah. Hasilnya disajikan dalam diagram batang berikut.</p>
+${grafikBatang("Sampah Daur Ulang yang Terkumpul", [["Kertas", 45], ["Plastik", 30], ["Kaleng", 15], ["Kaca", 10]], "Berat (kg)")}`;
+
+const gudang = [[2, 0, 1], [3, 1, 2]];
 
 tambahPaket({
   id: "mtk-sd-2",
@@ -15,246 +31,251 @@ tambahPaket({
   paket: 2,
   durasi: 75,
   soal: [
+    /* ---------- Bilangan ---------- */
     {
       tipe: "pg",
-      teks: "Di antara pecahan berikut, yang nilainya paling besar adalah ....",
-      opsi: ["$\\frac{5}{8}$", "$\\frac{2}{3}$", "$\\frac{3}{5}$", "$\\frac{7}{12}$"],
-      kunci: 1,
-      bahas: "Ubah ke desimal: $\\frac{5}{8} = 0{,}625$; $\\frac{2}{3} \\approx 0{,}667$; $\\frac{3}{5} = 0{,}6$; $\\frac{7}{12} \\approx 0{,}583$. Terbesar $\\frac{2}{3}$."
-    },
-    {
-      tipe: "pg",
-      stimulus: GB.jaringKubus(["1", "2", "6", "?", "3", "4"], "Jaring-jaring dadu"),
-      teks: "Gambar di samping adalah jaring-jaring sebuah dadu. Jumlah mata dadu pada dua sisi yang berhadapan selalu 7. Angka yang tepat untuk sisi bertanda <b>?</b> adalah ....",
-      opsi: ["3", "4", "5", "6"],
-      kunci: 2,
-      bahas: "Pada jaring-jaring berbentuk salib, sisi bertanda ? berhadapan dengan sisi 2 (berselang satu kotak pada baris yang sama). Jadi $7 - 2 = 5$. Angka 5 juga satu-satunya angka 1–6 yang belum dipakai."
-    },
-    {
-      tipe: "pgk",
-      teks: "Pilihlah <b>semua</b> pecahan yang nilainya lebih dari $\\frac{1}{2}$. (Jawaban lebih dari satu)",
-      opsi: ["$\\frac{3}{8}$", "$\\frac{5}{9}$", "$\\frac{4}{7}$", "$\\frac{6}{13}$", "$\\frac{7}{10}$"],
-      kunci: [1, 2, 4],
-      bahas: "Pecahan lebih dari $\\frac{1}{2}$ jika pembilang × 2 lebih besar dari penyebut. $5 \\times 2 = 10 > 9$, $4 \\times 2 = 8 > 7$, $7 \\times 2 = 14 > 10$. Sedangkan $3 \\times 2 = 6 < 8$ dan $6 \\times 2 = 12 < 13$."
-    },
-    {
-      tipe: "pg",
-      teks: "Di sebuah sekolah terdapat 240 siswa. Sebanyak 75% siswa mengikuti kegiatan pramuka. Banyak siswa yang mengikuti pramuka adalah ....",
-      opsi: ["60 siswa", "160 siswa", "180 siswa", "200 siswa"],
-      kunci: 2,
-      bahas: "$75\\% \\times 240 = \\frac{75}{100} \\times 240 = 180$ siswa."
-    },
-    {
-      tipe: "pg",
-      teks: "$4\\frac{1}{3} - 1\\frac{5}{6} = \\dots$",
-      opsi: ["$2\\frac{1}{2}$", "$2\\frac{2}{3}$", "$3\\frac{1}{2}$", "$3\\frac{1}{6}$"],
+      teks: "$2\\frac{1}{4} + 40\\% \\times 5 - 1{,}5 = \\dots$",
+      opsi: ["$2\\frac{3}{4}$", "$11\\frac{3}{4}$", "$3\\frac{1}{4}$", "$2\\frac{1}{4}$"],
       kunci: 0,
-      bahas: "$4\\frac{1}{3} = \\frac{26}{6}$ dan $1\\frac{5}{6} = \\frac{11}{6}$. Hasilnya $\\frac{15}{6} = 2\\frac{3}{6} = 2\\frac{1}{2}$."
+      bahas: "Ubah ke desimal: $2\\frac{1}{4} = 2{,}25$ dan $40\\% = 0{,}4$. Perkalian dulu: $0{,}4 \\times 5 = 2$. Jadi $2{,}25 + 2 - 1{,}5 = 2{,}75 = 2\\frac{3}{4}$."
     },
     {
       tipe: "pg",
-      teks: "Ani memiliki pita sepanjang $3\\frac{3}{4}$ m. Pita itu dipakai $1\\frac{1}{2}$ m untuk menghias kado dan $0{,}75$ m untuk membuat bunga. Sisa pita Ani adalah ....",
-      opsi: ["$1\\frac{1}{4}$ m", "$1\\frac{1}{2}$ m", "$2$ m", "$2\\frac{1}{4}$ m"],
-      kunci: 1,
-      bahas: "Dalam desimal: $3{,}75 - 1{,}5 - 0{,}75 = 1{,}5$ m $= 1\\frac{1}{2}$ m."
+      stimulus: bazar,
+      teks: "Rina membeli 3 gelas es teh, 4 donat, dan 2 bungkus nasi kuning. Rina membayar dengan selembar uang Rp50.000.<br><br>Uang kembalian yang diterima Rina adalah ....",
+      opsi: ["Rp15.000", "Rp35.000", "Rp25.000", "Rp12.500"],
+      kunci: 0,
+      bahas: "Es teh $3 \\times 3.000 = 9.000$, donat $4 \\times 2.500 = 10.000$, nasi kuning $2 \\times 8.000 = 16.000$. Jumlah Rp35.000. Kembalian $50.000 - 35.000 =$ Rp15.000."
     },
     {
       tipe: "bs",
-      teks: "Di sebuah kelas terdapat 12 siswa laki-laki dan 18 siswa perempuan. Tentukan benar atau salah setiap pernyataan berikut.",
+      stimulus: bazar,
+      teks: "Pada akhir bazar, terjual 40 gelas es teh, 60 donat, dan 25 bungkus nasi kuning.<br><br>Tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan berikut!",
       pernyataan: [
-        { teks: "Siswa laki-laki $\\frac{2}{5}$ dari seluruh siswa.", kunci: true },
-        { teks: "Siswa perempuan $60\\%$ dari seluruh siswa.", kunci: true },
-        { teks: "Siswa perempuan $\\frac{3}{4}$ dari seluruh siswa.", kunci: false },
-        { teks: "Jika 6 siswa laki-laki baru masuk, banyak siswa laki-laki sama dengan siswa perempuan.", kunci: true }
+        { teks: "Pendapatan dari penjualan donat adalah Rp150.000.", kunci: true },
+        { teks: "Pendapatan dari nasi kuning lebih besar daripada pendapatan dari es teh dan donat digabung.", kunci: false },
+        { teks: "Jika modal seluruhnya Rp350.000, keuntungan kelas 6 adalah Rp120.000.", kunci: true }
       ],
-      bahas: "Seluruh siswa ada 30. Laki-laki $\\frac{12}{30} = \\frac{2}{5}$. Perempuan $\\frac{18}{30} = \\frac{3}{5} = 60\\%$, bukan $\\frac{3}{4}$. Jika 6 siswa laki-laki masuk, laki-laki menjadi 18, sama dengan perempuan."
+      bahas: "Es teh $40 \\times 3.000 = 120.000$, donat $60 \\times 2.500 = 150.000$, nasi kuning $25 \\times 8.000 = 200.000$. Es teh + donat $= 270.000$, lebih besar daripada nasi kuning. Pendapatan total $470.000$, untung $470.000 - 350.000 = 120.000$."
     },
     {
       tipe: "pg",
-      teks: "Harga sebuah baju Rp150.000. Toko memberikan diskon 20%. Harga baju setelah diskon adalah ....",
-      opsi: ["Rp30.000", "Rp120.000", "Rp130.000", "Rp170.000"],
-      kunci: 1,
-      bahas: "Diskon $= 20\\% \\times 150.000 = 30.000$. Harga setelah diskon $= 150.000 - 30.000 =$ Rp120.000."
+      stimulus: GB.pecahan(10, 6, "Petak yang diarsir ditanami sayur"),
+      teks: "Pak Amir membagi kebunnya menjadi 10 petak yang sama besar. Petak yang ditanami sayur ditunjukkan oleh bagian yang diarsir pada gambar.<br><br>Bagian kebun yang ditanami sayur senilai dengan ....",
+      opsi: ["$\\frac{3}{5}$", "$\\frac{2}{3}$", "$\\frac{3}{4}$", "$\\frac{1}{2}$"],
+      kunci: 0,
+      bahas: "Ada 6 dari 10 petak yang diarsir: $\\frac{6}{10}$. Pembilang dan penyebut dibagi 2: $\\frac{6}{10} = \\frac{3}{5}$."
     },
     {
       tipe: "pg",
-      teks: "Bu Sari memiliki 24 apel dan 36 jeruk. Buah-buah itu akan dimasukkan ke dalam kantong dengan isi yang sama banyak untuk setiap jenisnya. Banyak kantong paling banyak yang dapat dibuat adalah ....",
-      opsi: ["6 kantong", "8 kantong", "12 kantong", "18 kantong"],
-      kunci: 2,
-      bahas: "Cari FPB dari 24 dan 36, yaitu 12. Setiap kantong berisi 2 apel dan 3 jeruk."
-    },
-    {
-      tipe: "pg",
-      teks: "Andi berenang setiap 4 hari sekali, sedangkan Beni berenang setiap 6 hari sekali. Mereka berenang bersama pada tanggal 1 Maret. Mereka akan berenang bersama lagi pada tanggal ....",
-      opsi: ["10 Maret", "12 Maret", "13 Maret", "24 Maret"],
-      kunci: 2,
-      bahas: "KPK dari 4 dan 6 adalah 12. Jadi 12 hari setelah 1 Maret, yaitu 13 Maret."
+      teks: "Ibu membeli $4\\frac{1}{2}$ kg daging. Sebanyak $\\frac{1}{2}$ kg dimasak hari ini. Sisanya dibagi sama banyak ke dalam 8 kantong untuk disimpan di lemari pendingin.<br><br>Berat daging dalam setiap kantong adalah ....",
+      opsi: ["$\\frac{1}{2}$ kg", "$\\frac{9}{16}$ kg", "$\\frac{3}{4}$ kg", "$2$ kg"],
+      kunci: 0,
+      bahas: "Sisa daging $4\\frac{1}{2} - \\frac{1}{2} = 4$ kg. Dibagi 8 kantong: $4 : 8 = \\frac{4}{8} = \\frac{1}{2}$ kg."
     },
     {
       tipe: "pgk",
-      teks: "Pilihlah <b>semua</b> bilangan yang merupakan faktor prima dari 60. (Jawaban lebih dari satu)",
-      opsi: ["2", "3", "4", "5", "6"],
-      kunci: [0, 1, 3],
-      bahas: "$60 = 2^2 \\times 3 \\times 5$. Faktor primanya 2, 3, dan 5. Angka 4 dan 6 memang faktor 60, tetapi bukan bilangan prima."
-    },
-    {
-      tipe: "pg",
-      teks: "$125 - 25 \\times 3 + 48 : 6 = \\dots$",
-      opsi: ["$58$", "$308$", "$42$", "$66$"],
-      kunci: 0,
-      bahas: "Perkalian dan pembagian dikerjakan lebih dulu: $25 \\times 3 = 75$ dan $48 : 6 = 8$. Lalu $125 - 75 + 8 = 58$."
-    },
-    {
-      tipe: "pgk",
-      teks: "Pilihlah <b>semua</b> bentuk yang hasilnya sama dengan 24. (Jawaban lebih dari satu)",
-      opsi: ["$4 \\times 6$", "$48 : 4$", "$3 \\times (10 - 2)$", "$30 - 3 \\times 2$", "$(6 + 6) \\times 3$"],
-      kunci: [0, 2, 3],
-      bahas: "$4 \\times 6 = 24$; $48 : 4 = 12$; $3 \\times 8 = 24$; $30 - 6 = 24$; $12 \\times 3 = 36$."
-    },
-    {
-      tipe: "pg",
-      teks: "Setiap hari Rina minum susu sebanyak $\\frac{3}{4}$ liter. Susu yang diminum Rina selama 6 hari adalah ....",
-      opsi: ["$4\\frac{1}{2}$ liter", "$3\\frac{3}{4}$ liter", "$6\\frac{3}{4}$ liter", "$4\\frac{1}{4}$ liter"],
-      kunci: 0,
-      bahas: "$6 \\times \\frac{3}{4} = \\frac{18}{4} = 4\\frac{2}{4} = 4\\frac{1}{2}$ liter."
-    },
-    {
-      tipe: "pg",
-      teks: "Jarak rumah Doni ke sekolah 1,2 km. Doni sudah berjalan sejauh 450 m. Jarak yang masih harus ditempuh Doni adalah ....",
-      opsi: ["750 m", "1.155 m", "850 m", "1.650 m"],
-      kunci: 0,
-      bahas: "$1{,}2$ km $= 1.200$ m. Sisa jarak $= 1.200 - 450 = 750$ m."
-    },
-    {
-      tipe: "pg",
-      teks: "Sebuah bus menempuh jarak 120 km dalam waktu 1 jam 30 menit. Kecepatan rata-rata bus tersebut adalah ....",
-      opsi: ["60 km/jam", "75 km/jam", "80 km/jam", "90 km/jam"],
-      kunci: 2,
-      bahas: "1 jam 30 menit = 1,5 jam. Kecepatan = jarak : waktu = $120 : 1{,}5 = 80$ km/jam."
-    },
-    {
-      tipe: "bs",
-      teks: "Sebuah mobil melaju dengan kecepatan tetap 60 km/jam. Tentukan benar atau salah setiap pernyataan berikut.",
-      pernyataan: [
-        { teks: "Dalam 2 jam, mobil menempuh jarak 120 km.", kunci: true },
-        { teks: "Dalam 30 menit, mobil menempuh jarak 30 km.", kunci: true },
-        { teks: "Untuk menempuh 90 km, mobil memerlukan waktu 1 jam 15 menit.", kunci: false },
-        { teks: "Dalam 15 menit, mobil menempuh jarak 15 km.", kunci: true }
-      ],
-      bahas: "60 km/jam berarti 1 km setiap menit. 2 jam = 120 km, 30 menit = 30 km, 15 menit = 15 km. Untuk 90 km diperlukan 90 menit = 1 jam 30 menit."
-    },
-    {
-      tipe: "pg",
-      teks: "Kereta api berangkat dari Stasiun A pukul 09.50 dan tiba di Stasiun B pukul 13.15. Lama perjalanan kereta api tersebut adalah ....",
-      opsi: ["3 jam 25 menit", "3 jam 35 menit", "4 jam 25 menit", "4 jam 35 menit"],
-      kunci: 0,
-      bahas: "09.50 sampai 12.50 = 3 jam. 12.50 sampai 13.15 = 25 menit. Jadi 3 jam 25 menit."
-    },
-    {
-      tipe: "pg",
-      teks: "$2$ kg $+ 3$ ons $+ 250$ g $= \\dots$ g",
-      opsi: ["2.280", "2.550", "2.580", "5.250"],
-      kunci: 1,
-      bahas: "2 kg = 2.000 g dan 3 ons = 300 g. Jumlahnya $2.000 + 300 + 250 = 2.550$ g."
-    },
-    {
-      tipe: "pg",
-      stimulus: GB.rumah("10 cm", "6 cm", "4 cm"),
-      teks: "Sebuah bangun berbentuk rumah terdiri atas persegi panjang berukuran 10 cm × 6 cm dan sebuah segitiga di atasnya. Alas segitiga 10 cm (berimpit dengan panjang persegi panjang) dan tingginya 4 cm. Luas bangun tersebut adalah ....",
-      opsi: ["80 cm²", "60 cm²", "100 cm²", "120 cm²"],
-      kunci: 0,
-      bahas: "Luas persegi panjang $= 10 \\times 6 = 60$ cm². Luas segitiga $= \\frac{1}{2} \\times 10 \\times 4 = 20$ cm². Total $60 + 20 = 80$ cm²."
-    },
-    {
-      tipe: "pg",
-      stimulus: GB.segiBanyak(5, "12 cm", "Segi lima beraturan"),
-      teks: "Perhatikan gambar segi lima beraturan. Keliling bangun tersebut adalah ....",
-      opsi: ["48 cm", "60 cm", "72 cm", "36 cm"],
-      kunci: 1,
-      bahas: "Segi lima beraturan memiliki 5 sisi yang sama panjang. Keliling $= 5 \\times 12 = 60$ cm."
-    },
-    {
-      tipe: "pg",
-      stimulus: GB.kubus("80 cm"),
-      teks: "Sebuah bak mandi berbentuk kubus dengan panjang rusuk 80 cm. Bak tersebut berisi air $\\frac{3}{4}$ bagian. Volume air dalam bak mandi adalah ....",
-      opsi: ["128 liter", "384 liter", "480 liter", "512 liter"],
-      kunci: 1,
-      bahas: "Volume bak $= 80 \\times 80 \\times 80 = 512.000$ cm³ = 512 liter. Air $= \\frac{3}{4} \\times 512 = 384$ liter."
-    },
-    {
-      tipe: "bs",
-      stimulus: GB.kubus("5 cm"),
-      teks: "Sebuah kubus memiliki panjang rusuk 5 cm. Tentukan benar atau salah setiap pernyataan berikut.",
-      pernyataan: [
-        { teks: "Luas satu sisi kubus adalah 25 cm².", kunci: true },
-        { teks: "Volume kubus adalah 125 cm³.", kunci: true },
-        { teks: "Kubus tersebut memiliki 8 rusuk.", kunci: false },
-        { teks: "Jumlah panjang seluruh rusuk kubus adalah 60 cm.", kunci: true }
-      ],
-      bahas: "Luas satu sisi $= 5 \\times 5 = 25$ cm². Volume $= 5^3 = 125$ cm³. Kubus punya 12 rusuk, bukan 8: $12 \\times 5 = 60$ cm."
-    },
-    {
-      tipe: "pg",
-      stimulus: GB.segitigaSudut("50°", "65°"),
-      teks: "Sebuah segitiga memiliki dua sudut berukuran $50^\\circ$ dan $65^\\circ$. Besar sudut ketiga segitiga tersebut adalah ....",
-      opsi: ["$55^\\circ$", "$60^\\circ$", "$65^\\circ$", "$115^\\circ$"],
-      kunci: 2,
-      bahas: "Jumlah sudut segitiga $180^\\circ$. Sudut ketiga $= 180^\\circ - 50^\\circ - 65^\\circ = 65^\\circ$."
-    },
-    {
-      tipe: "pgk",
-      teks: "Pilihlah <b>semua</b> bangun datar yang memiliki lebih dari 2 sumbu simetri. (Jawaban lebih dari satu)",
-      opsi: ["Persegi", "Persegi panjang", "Segitiga sama sisi", "Jajargenjang", "Segi enam beraturan"],
-      kunci: [0, 2, 4],
-      bahas: "Persegi punya 4 sumbu simetri, segitiga sama sisi 3, dan segi enam beraturan 6. Persegi panjang hanya 2 dan jajargenjang tidak punya sumbu simetri."
-    },
-    {
-      tipe: "pgk",
-      stimulus: GB.balok(6, 3, 4, "6 cm", "4 cm", "3 cm"),
-      teks: "Perhatikan gambar balok. Pilihlah <b>semua</b> pernyataan yang benar. (Jawaban lebih dari satu)",
-      opsi: ["Volume balok tersebut 72 cm³.", "Balok memiliki 12 rusuk.", "Balok memiliki 8 titik sudut.", "Volume balok tersebut 13 cm³.", "Balok memiliki 4 sisi."],
+      teks: "Bu Guru melakukan survei tentang menu sarapan 40 siswa. Hasilnya: $\\frac{3}{8}$ bagian siswa sarapan nasi, 0,25 bagian sarapan roti, 30% sarapan bubur, dan sisanya tidak sarapan.<br><br>Pilihlah jawaban yang benar! Jawaban benar lebih dari satu.",
+      opsi: ["Siswa yang sarapan nasi ada 15 orang.", "Siswa yang sarapan bubur lebih banyak daripada siswa yang sarapan roti.", "Siswa yang tidak sarapan ada 3 orang.", "Siswa yang sarapan roti ada 25 orang."],
       kunci: [0, 1, 2],
-      bahas: "Volume $= 6 \\times 4 \\times 3 = 72$ cm³ (bukan $6 + 4 + 3 = 13$). Balok memiliki 6 sisi, 12 rusuk, dan 8 titik sudut."
+      bahas: "Nasi $\\frac{3}{8} \\times 40 = 15$, roti $0{,}25 \\times 40 = 10$, bubur $30\\% \\times 40 = 12$. Tidak sarapan $40 - 15 - 10 - 12 = 3$ orang. Bubur (12) lebih banyak daripada roti (10)."
     },
     {
       tipe: "pg",
-      stimulus: pengunjung,
-      teks: "Banyak pengunjung pada hari Kamis dan Jumat lebih banyak berapa orang daripada pengunjung pada hari Senin dan Selasa?",
-      opsi: ["15 orang", "20 orang", "25 orang", "30 orang"],
-      kunci: 1,
-      bahas: "Kamis + Jumat $= 35 + 40 = 75$ orang. Senin + Selasa $= 25 + 30 = 55$ orang. Selisihnya $75 - 55 = 20$ orang."
-    },
-    {
-      tipe: "bs",
-      stimulus: pengunjung,
-      teks: "Berdasarkan diagram batang, tentukan benar atau salah setiap pernyataan berikut.",
-      pernyataan: [
-        { teks: "Pengunjung paling banyak datang pada hari Jumat.", kunci: true },
-        { teks: "Pengunjung paling sedikit datang pada hari Rabu.", kunci: true },
-        { teks: "Jumlah pengunjung selama lima hari adalah 150 orang.", kunci: true },
-        { teks: "Pengunjung hari Kamis dua kali lipat pengunjung hari Rabu.", kunci: false }
-      ],
-      bahas: "Jumat 40 (terbanyak), Rabu 20 (paling sedikit), jumlah 150. Dua kali pengunjung Rabu adalah 40, sedangkan Kamis 35."
-    },
-    {
-      tipe: "bs",
-      stimulus: nilai,
-      teks: "Perhatikan tabel nilai ulangan. Tentukan benar atau salah setiap pernyataan berikut.",
-      pernyataan: [
-        { teks: "Banyak siswa seluruhnya adalah 20 orang.", kunci: true },
-        { teks: "Modus data tersebut adalah 7.", kunci: false },
-        { teks: "Siswa yang mendapat nilai 9 ada 4 orang.", kunci: true },
-        { teks: "Siswa yang mendapat nilai lebih dari 7 ada 12 orang.", kunci: true }
-      ],
-      bahas: "Jumlah siswa $3+5+8+4 = 20$. Modus = nilai yang paling sering muncul = 8. Siswa yang mendapat nilai 9 ada 4 orang. Nilai lebih dari 7: $8 + 4 = 12$ siswa."
+      teks: "Di meja terdapat empat botol minuman dengan isi sebagai berikut.<ul><li>Botol A: $\\frac{3}{4}$ liter</li><li>Botol B: 0,8 liter</li><li>Botol C: 700 mL</li><li>Botol D: 6,5 dL</li></ul>Urutan botol dari yang isinya paling sedikit adalah ....",
+      opsi: ["D, C, A, B", "C, D, A, B", "A, C, D, B", "D, A, C, B"],
+      kunci: 0,
+      bahas: "Ubah ke liter: A $= 0{,}75$, B $= 0{,}8$, C $= 0{,}7$, D $= 0{,}65$. Dari yang paling sedikit: D, C, A, B."
     },
     {
       tipe: "pg",
-      stimulus: nilai,
-      teks: "Berdasarkan tabel, persentase siswa yang mendapat nilai 9 adalah ....",
-      opsi: ["4%", "20%", "25%", "40%"],
-      kunci: 1,
-      bahas: "Banyak siswa $3 + 5 + 8 + 4 = 20$ orang. Yang mendapat nilai 9 ada 4 orang: $\\frac{4}{20} = \\frac{20}{100} = 20\\%$."
+      teks: "Petugas pemeriksaan gigi datang ke sekolah setiap 6 pekan sekali, sedangkan petugas imunisasi datang setiap 8 pekan sekali. Keduanya datang bersamaan pada pekan ke-1 bulan Januari.<br><br>Dalam satu tahun (52 pekan), keduanya datang bersamaan sebanyak ....",
+      opsi: ["3 kali", "2 kali", "4 kali", "6 kali"],
+      kunci: 0,
+      bahas: "KPK dari 6 dan 8 adalah 24. Keduanya datang bersamaan pada pekan ke-1, ke-25, dan ke-49. Pekan berikutnya (ke-73) sudah lewat 52 pekan. Jadi 3 kali."
+    },
+    {
+      tipe: "pg",
+      teks: "Pak Joko memiliki tiga batang kayu dengan panjang 120 cm, 180 cm, dan 210 cm. Ketiga kayu akan dipotong menjadi potongan-potongan yang sama panjang, sepanjang mungkin, dan tanpa sisa.<br><br>Banyak potongan kayu yang diperoleh Pak Joko adalah ....",
+      opsi: ["17 potong", "30 potong", "15 potong", "10 potong"],
+      kunci: 0,
+      bahas: "Panjang potongan = FPB dari 120, 180, dan 210, yaitu 30 cm. Banyak potongan $120 : 30 + 180 : 30 + 210 : 30 = 4 + 6 + 7 = 17$ potong."
+    },
+    {
+      tipe: "pg",
+      teks: "Sekolah membeli 18 kardus air mineral. Setiap kardus berisi 24 botol. Semua botol dibagikan sama banyak kepada 6 kelas. Setiap kelas menyimpan 10 botol untuk guru, dan sisanya dibagikan kepada siswa.<br><br>Banyak botol yang dibagikan kepada siswa di setiap kelas adalah ....",
+      opsi: ["62 botol", "72 botol", "82 botol", "52 botol"],
+      kunci: 0,
+      bahas: "Banyak botol $18 \\times 24 = 432$. Setiap kelas $432 : 6 = 72$ botol. Untuk siswa $72 - 10 = 62$ botol."
+    },
+
+    /* ---------- Pengukuran dan geometri ---------- */
+    {
+      tipe: "bs",
+      teks: "Kakak berangkat berkemah pada hari Jumat pukul 14.30 dan tiba kembali di rumah pada hari Minggu pukul 11.15.<br><br>Tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan berikut!",
+      pernyataan: [
+        { teks: "Kakak pergi berkemah selama 44 jam 45 menit.", kunci: true },
+        { teks: "Kakak pergi berkemah lebih dari 2 hari.", kunci: false },
+        { teks: "Kakak pergi berkemah selama 2.685 menit.", kunci: true }
+      ],
+      bahas: "Jumat 14.30 sampai Minggu 14.30 adalah 48 jam. Kakak tiba 3 jam 15 menit lebih awal, jadi $48$ jam $- 3$ jam 15 menit $= 44$ jam 45 menit, kurang dari 2 hari (48 jam). $44 \\times 60 + 45 = 2.685$ menit."
+    },
+    {
+      tipe: "pg",
+      teks: "Jarak rumah Dina ke sekolah 6 km. Dina bersepeda dengan kecepatan rata-rata 12 km/jam. Bel sekolah berbunyi pukul 07.00 dan Dina ingin tiba 10 menit sebelum bel berbunyi.<br><br>Dina harus berangkat dari rumah paling lambat pukul ....",
+      opsi: ["06.20", "06.30", "06.40", "06.10"],
+      kunci: 0,
+      bahas: "Waktu tempuh $6 : 12 = \\frac{1}{2}$ jam $= 30$ menit. Dina ingin tiba pukul 06.50, jadi berangkat paling lambat $06.50 - 30$ menit $= 06.20$."
+    },
+    {
+      tipe: "pgk",
+      teks: "Sebuah mobil bak terbuka mengangkut 15 karung beras yang masing-masing beratnya 25 kg dan 40 kardus mi instan yang masing-masing beratnya 5.000 g. Batas muatan mobil tersebut 600 kg.<br><br>Pilihlah jawaban yang benar! Jawaban benar lebih dari satu.",
+      opsi: ["Berat seluruh beras adalah 375 kg.", "Berat seluruh mi instan adalah 200 kg.", "Mobil masih dapat mengangkut 25 kg barang lagi.", "Muatan mobil melebihi batas muatan."],
+      kunci: [0, 1, 2],
+      bahas: "Beras $15 \\times 25 = 375$ kg. Mi: 5.000 g $= 5$ kg, $40 \\times 5 = 200$ kg. Total $575$ kg, belum melebihi 600 kg, sehingga masih bisa ditambah $600 - 575 = 25$ kg."
+    },
+    {
+      tipe: "pg",
+      stimulus: GB.balok(200, 50, 100, "200 cm", "100 cm", "50 cm", "Kolam ikan berbentuk balok"),
+      teks: "Kolam ikan di rumah Pak Rahmat berbentuk balok seperti gambar dan terisi penuh air. Untuk membersihkan kolam, $\\frac{1}{4}$ bagian air dibuang.<br><br>Volume air yang tersisa di kolam adalah ....",
+      opsi: ["750 liter", "250 liter", "1.000 liter", "500 liter"],
+      kunci: 0,
+      bahas: "Volume kolam $200 \\times 100 \\times 50 = 1.000.000$ cm³ $= 1.000$ liter. Air dibuang $\\frac{1}{4} \\times 1.000 = 250$ liter. Sisa $1.000 - 250 = 750$ liter."
+    },
+    {
+      tipe: "bs",
+      teks: "Dalam lomba lari estafet, setiap regu terdiri atas 4 pelari. Setiap pelari menempuh jarak 1,5 hm.<br><br>Tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan berikut!",
+      pernyataan: [
+        { teks: "Setiap pelari menempuh jarak 150 m.", kunci: true },
+        { teks: "Jarak total yang ditempuh satu regu adalah 0,6 km.", kunci: true },
+        { teks: "Jarak total yang ditempuh satu regu adalah 6.000 cm.", kunci: false }
+      ],
+      bahas: "1,5 hm $= 150$ m. Satu regu $4 \\times 150 = 600$ m $= 0{,}6$ km $= 60.000$ cm, bukan 6.000 cm."
+    },
+    {
+      tipe: "pg",
+      stimulus: GB.rumah("8 m", "5 m", "3 m", "Dinding depan gudang"),
+      teks: "Pak Dedi akan mengecat dinding depan gudang yang berbentuk seperti gambar (persegi panjang dan segitiga). Pada dinding itu terdapat pintu berukuran 2 m × 1 m yang tidak dicat. Satu kaleng cat dapat digunakan untuk 10 m².<br><br>Banyak kaleng cat yang diperlukan Pak Dedi adalah ....",
+      opsi: ["5 kaleng", "6 kaleng", "4 kaleng", "7 kaleng"],
+      kunci: 0,
+      bahas: "Luas persegi panjang $8 \\times 5 = 40$ m². Luas segitiga $\\frac{1}{2} \\times 8 \\times 3 = 12$ m². Dikurangi pintu $2 \\times 1 = 2$ m². Luas yang dicat $40 + 12 - 2 = 50$ m², perlu $50 : 10 = 5$ kaleng."
+    },
+    {
+      tipe: "pg",
+      stimulus: GB.segiBanyak(5, "?", "Kebun bunga berbentuk segi lima beraturan"),
+      teks: "Sebuah kebun bunga berbentuk segi lima beraturan memiliki keliling 45 m. Di setiap sudut kebun dan setiap jarak 3 m di sepanjang tepi kebun dipasang lampu taman.<br><br>Banyak lampu taman yang dipasang adalah ....",
+      opsi: ["15 lampu", "5 lampu", "16 lampu", "20 lampu"],
+      kunci: 0,
+      bahas: "Panjang sisi $45 : 5 = 9$ m, habis dibagi 3, sehingga lampu di sudut termasuk dalam hitungan setiap 3 m. Karena tepi kebun melingkar, banyak lampu $45 : 3 = 15$."
+    },
+    {
+      tipe: "pg",
+      stimulus: GB.susunKubus(gudang, "Tumpukan kardus di gudang"),
+      teks: "Kardus-kardus berbentuk kubus yang sama besar ditumpuk di gudang seperti gambar. Sebuah kamera di langit-langit memotret tumpukan itu dari atas.<br><br>Gambar hasil potretan kamera (tampak atas) adalah ....",
+      opsi: [GB.tampak(gudang, "atas"), GB.tampak(gudang, "depan"), GB.tampak([[2, 1, 0], [3, 1, 2]], "atas"), GB.kolom([2, 2, 2])],
+      kunci: 0,
+      bahas: "Dari atas terlihat petak-petak yang berisi kardus. Baris belakang (bagian atas gambar) terisi di ketiga kolom, sedangkan baris depan (bagian bawah gambar) terisi di kolom kiri dan kanan saja."
+    },
+    {
+      tipe: "pgk",
+      stimulus: GB.kubus("80 cm", "Bak mandi berbentuk kubus"),
+      teks: "Bak mandi di rumah Nina berbentuk kubus dengan panjang rusuk 80 cm seperti gambar.<br><br>Pilihlah jawaban yang benar! Jawaban benar lebih dari satu.",
+      opsi: ["Volume bak mandi tersebut 512 liter.", "Jika bak diisi setengahnya, air di dalam bak 256 liter.", "Bak dapat diisi penuh dengan 50 ember yang masing-masing berisi 10 liter.", "Volume bak mandi lebih dari 0,5 kL."],
+      kunci: [0, 1, 3],
+      bahas: "Volume $80 \\times 80 \\times 80 = 512.000$ cm³ $= 512$ liter. Setengahnya 256 liter. 50 ember $\\times 10 = 500$ liter, belum penuh. 0,5 kL $= 500$ liter, jadi 512 liter lebih dari 0,5 kL."
+    },
+    {
+      tipe: "pg",
+      stimulus: GB.segitigaSudut("65°", "45°", "Bagian depan atap rumah"),
+      teks: "Bagian depan atap rumah Pak Lurah berbentuk segitiga seperti gambar. Dua sudut di bagian bawah atap berukuran $65^\\circ$ dan $45^\\circ$.<br><br>Besar sudut di puncak atap adalah ....",
+      opsi: ["70°", "110°", "80°", "60°"],
+      kunci: 0,
+      bahas: "Jumlah sudut segitiga $180^\\circ$. Sudut puncak $= 180^\\circ - 65^\\circ - 45^\\circ = 70^\\circ$."
+    },
+    {
+      tipe: "pg",
+      stimulus: kebun,
+      teks: "Luas kebun yang ditanami cabai adalah ....",
+      opsi: ["72 m²", "36 m²", "144 m²", "108 m²"],
+      kunci: 0,
+      bahas: "Luas kebun $18 \\times 12 = 216$ m². Luas satu petak $216 : 6 = 36$ m². Cabai ditanam di 2 petak: $2 \\times 36 = 72$ m²."
+    },
+    {
+      tipe: "bs",
+      stimulus: kebun,
+      teks: "Berdasarkan teks dan gambar tersebut, tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan berikut!",
+      pernyataan: [
+        { teks: "Bagian kebun yang ditanami cabai adalah $\\frac{1}{3}$ dari seluruh kebun.", kunci: true },
+        { teks: "Keliling kebun adalah 60 m.", kunci: true },
+        { teks: "Jika setiap 1 m² tanaman cabai menghasilkan 2 kg cabai, hasil panen cabai seluruhnya 72 kg.", kunci: false }
+      ],
+      bahas: "Cabai 2 dari 6 petak $= \\frac{2}{6} = \\frac{1}{3}$. Keliling $2 \\times (18 + 12) = 60$ m. Panen cabai $72 \\times 2 = 144$ kg, bukan 72 kg."
+    },
+    {
+      tipe: "pg",
+      teks: "Seorang peternak mengemas telur ke dalam 19 kotak. Setiap kotak berisi 48 butir telur.<br><br>Dengan membulatkan setiap bilangan ke puluhan terdekat, taksiran banyak telur seluruhnya adalah ....",
+      opsi: ["1.000 butir", "900 butir", "800 butir", "1.200 butir"],
+      kunci: 0,
+      bahas: "$19 \\approx 20$ dan $48 \\approx 50$. Taksiran $20 \\times 50 = 1.000$ butir (banyak sebenarnya 912 butir)."
+    },
+    {
+      tipe: "pg",
+      teks: "Ani akan mengirim sebuah paket melalui kantor pos. Petugas meminta Ani menaksir berat isi paketnya terlebih dahulu.<br><br>Isi paket yang beratnya paling mendekati 1 kg adalah ....",
+      opsi: ["satu kantong gula pasir", "sebutir telur ayam", "sebatang pensil", "seekor kambing"],
+      kunci: 0,
+      bahas: "Satu kantong gula pasir beratnya sekitar 1 kg. Telur sekitar 60 g, pensil sekitar 10 g, dan kambing puluhan kilogram."
+    },
+    {
+      tipe: "pgk",
+      teks: "Pada acara Hari Anak, setiap anak di kelas 6 yang berjumlah 32 orang mendapat $\\frac{3}{4}$ gelas susu. Satu gelas penuh berisi 200 mL susu.<br><br>Pilihlah jawaban yang benar! Jawaban benar lebih dari satu.",
+      opsi: ["Susu yang dibagikan seluruhnya sebanyak 24 gelas penuh.", "Susu yang dibagikan seluruhnya sebanyak 4,8 liter.", "Jika satu kotak susu berisi 1 liter, panitia perlu menyiapkan paling sedikit 5 kotak.", "Setiap anak mendapat 175 mL susu."],
+      kunci: [0, 1, 2],
+      bahas: "$32 \\times \\frac{3}{4} = 24$ gelas penuh. $24 \\times 200 = 4.800$ mL $= 4{,}8$ liter, sehingga perlu 5 kotak 1 liter. Setiap anak $\\frac{3}{4} \\times 200 = 150$ mL, bukan 175 mL."
+    },
+
+    /* ---------- Data ---------- */
+    {
+      tipe: "pg",
+      stimulus: lompat,
+      teks: "Modus data banyak lompatan tersebut adalah ....",
+      opsi: ["80 lompatan", "9 lompatan", "100 lompatan", "70 lompatan"],
+      kunci: 0,
+      bahas: "Modus adalah data yang paling sering muncul. Banyak lompatan 80 dilakukan oleh 9 siswa, paling banyak dibandingkan yang lain."
+    },
+    {
+      tipe: "bs",
+      stimulus: lompat,
+      teks: "Berdasarkan tabel tersebut, tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan berikut!",
+      pernyataan: [
+        { teks: "Siswa yang melompat lebih dari 80 kali ada 9 orang.", kunci: true },
+        { teks: "Siswa yang melompat 70 kali atau kurang ada 12 orang.", kunci: true },
+        { teks: "Siswa yang melompat 100 kali ada 20% dari seluruh siswa.", kunci: false }
+      ],
+      bahas: "Lebih dari 80: $6 + 3 = 9$ orang. 70 kali atau kurang: $4 + 8 = 12$ orang. 100 kali: $\\frac{3}{30} = 10\\%$, bukan 20%."
+    },
+    {
+      tipe: "pg",
+      stimulus: lompat,
+      teks: "Siswa dinyatakan lulus tes jika melompat paling sedikit 80 kali dalam 1 menit.<br><br>Persentase siswa yang lulus tes adalah ....",
+      opsi: ["60%", "30%", "18%", "40%"],
+      kunci: 0,
+      bahas: "Paling sedikit 80 kali berarti 80, 90, dan 100: $9 + 6 + 3 = 18$ siswa. Persentase $\\frac{18}{30} \\times 100\\% = 60\\%$."
+    },
+    {
+      tipe: "pg",
+      stimulus: sampah,
+      teks: "Sampah kertas dijual dengan harga Rp2.000 per kg dan sampah plastik Rp3.000 per kg.<br><br>Uang yang diperoleh dari penjualan sampah kertas dan plastik adalah ....",
+      opsi: ["Rp180.000", "Rp150.000", "Rp225.000", "Rp75.000"],
+      kunci: 0,
+      bahas: "Kertas $45 \\times 2.000 = 90.000$. Plastik $30 \\times 3.000 = 90.000$. Jumlah Rp180.000."
+    },
+    {
+      tipe: "pgk",
+      stimulus: sampah,
+      teks: "Berdasarkan diagram tersebut, pilihlah jawaban yang benar! Jawaban benar lebih dari satu.",
+      opsi: ["Sampah kertas adalah 45% dari seluruh sampah.", "Sampah plastik tiga kali sampah kaca.", "Jumlah sampah kaleng dan kaca setengah dari sampah plastik.", "Jumlah seluruh sampah yang terkumpul 100 kg."],
+      kunci: [0, 1, 3],
+      bahas: "Jumlah sampah $45 + 30 + 15 + 10 = 100$ kg, sehingga kertas $\\frac{45}{100} = 45\\%$. Plastik $30 = 3 \\times 10$ (kaca). Kaleng + kaca $= 25$ kg, bukan setengah dari 30 kg (15 kg)."
     }
   ]
 });
