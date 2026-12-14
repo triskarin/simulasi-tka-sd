@@ -402,7 +402,7 @@ tambahPaket({
       bahas: "Rani akhirnya membelikan tas baru untuk adiknya, bukan sepatu untuk dirinya."
     },
 
-    /* --- Soal kebahasaan --- */
+    /* --- Soal kebahasaan dan kosakata --- */
     {
       tipe: "pg",
       teks: "Penulisan kalimat yang menggunakan huruf kapital dengan <b>benar</b> adalah ....",
@@ -415,18 +415,9 @@ tambahPaket({
       kunci: 1,
       bahas: "Huruf kapital dipakai di awal kalimat, nama geografi (Danau Toba), dan nama bulan (Juli). Kata 'bulan' tidak diawali kapital."
     },
-    {
-      tipe: "pg",
-      teks: "Kalimat ajakan yang tepat untuk poster kebersihan sungai adalah ....",
-      opsi: [
-        "Sungai di kampung kami berwarna cokelat.",
-        "Apakah kamu pernah ke sungai?",
-        "Ayo, jaga sungai kita dengan tidak membuang sampah sembarangan!",
-        "Kemarin warga membersihkan sungai."
-      ],
-      kunci: 2,
-      bahas: "Kalimat ajakan biasanya diawali kata ayo, mari, atau marilah dan berisi ajakan melakukan sesuatu."
-    }
+    { tipe: "pg", teks: "Kata berikut yang termasuk kosakata <b>umum</b> adalah ....",
+      opsi: ["Mawar", "Melati", "Bunga", "Anggrek"], kunci: 2,
+      bahas: "Bunga adalah kata umum karena maknanya luas dan mencakup mawar, melati, dan anggrek. Ketiga kata lainnya adalah kata khusus." }
   ]
 });
 }

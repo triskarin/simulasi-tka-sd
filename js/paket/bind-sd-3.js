@@ -401,7 +401,7 @@ tambahPaket({
       bahas: "Arya berasal dari kelas lain. Bima tidak mendapat piala juara, tetapi mendapat penghargaan khusus sebagai pelari paling sportif."
     },
 
-    /* --- Soal kebahasaan --- */
+    /* --- Soal kebahasaan dan kosakata --- */
     {
       tipe: "pg",
       teks: "Kata <b>gigih</b> pada kalimat <i>Rudi gigih berlatih walaupun sering gagal</i> memiliki arti yang sama dengan ....",
@@ -409,13 +409,9 @@ tambahPaket({
       kunci: 1,
       bahas: "Gigih berarti tetap teguh dan pantang menyerah dalam berusaha."
     },
-    {
-      tipe: "pg",
-      teks: "Kata berimbuhan yang tepat untuk melengkapi kalimat <i>Ibu ... kue dan teh hangat untuk para tamu.</i> adalah ....",
-      opsi: ["menyajikan", "disajikan", "penyajian", "sajian"],
-      kunci: 0,
-      bahas: "Subjek 'Ibu' melakukan pekerjaan, jadi diperlukan kata kerja aktif berimbuhan me-kan: menyajikan."
-    }
+    { tipe: "pg", teks: "Kata berikut yang merupakan kosakata khusus (istilah) bidang <b>kesehatan</b> adalah ....",
+      opsi: ["Diagnosis", "Fotosintesis", "Koperasi", "Proklamasi"], kunci: 0,
+      bahas: "Diagnosis adalah istilah kesehatan, yaitu penentuan penyakit oleh dokter. Fotosintesis istilah IPA, koperasi istilah ekonomi, proklamasi istilah sejarah." }
   ]
 });
 }

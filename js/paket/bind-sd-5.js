@@ -387,7 +387,7 @@ tambahPaket({
       bahas: "Ayah bercerita tentang masa kecilnya di desa, bukan di kota."
     },
 
-    /* --- Soal kebahasaan --- */
+    /* --- Soal kebahasaan dan kosakata --- */
     {
       tipe: "pg",
       teks: "Kalimat tanya yang tepat untuk menanyakan <b>tempat</b> adalah ....",
@@ -400,18 +400,9 @@ tambahPaket({
       kunci: 1,
       bahas: "Kata tanya 'di mana' digunakan untuk menanyakan tempat."
     },
-    {
-      tipe: "pg",
-      teks: "Kata ulang yang menyatakan makna <b>banyak</b> terdapat pada kalimat ....",
-      opsi: [
-        "Adik berlari-lari di halaman.",
-        "Buku-buku di rak itu tersusun rapi.",
-        "Ayah tertawa-tawa mendengar cerita itu.",
-        "Ibu bolak-balik ke dapur."
-      ],
-      kunci: 1,
-      bahas: "'Buku-buku' berarti banyak buku. Kata ulang lainnya menyatakan kegiatan yang dilakukan berulang-ulang."
-    }
+    { tipe: "pg", teks: "Kata <i>fotosintesis</i>, <i>klorofil</i>, dan <i>stomata</i> merupakan kosakata khusus bidang ....",
+      opsi: ["Olahraga", "IPA (biologi)", "Ekonomi", "Musik"], kunci: 1,
+      bahas: "Ketiga kata itu adalah istilah dalam IPA tentang tumbuhan." }
   ]
 });
 }

@@ -183,13 +183,13 @@ tambahPaket({
       opsi: ["Dimas berhenti sekolah", "Dimas membuat jadwal belajar dan menepatinya", "Dimas lebih sering menonton televisi", "Dimas menyontek pada ulangan berikutnya"], kunci: 1,
       bahas: "Paragraf keempat: Dimas membuat jadwal belajar dan menepatinya, lalu nilainya naik menjadi 85." },
 
-    /* --- Kebahasaan --- */
+    /* --- Kebahasaan dan kosakata --- */
     { tipe: "pg", teks: "Kalimat berikut yang merupakan kalimat perintah adalah ....",
       opsi: ["Adik sedang menggambar di kamar.", "Tolong tutup pintu itu!", "Apakah kamu sudah makan?", "Wah, indah sekali pemandangannya!"], kunci: 1,
       bahas: "Kalimat perintah berisi suruhan atau permintaan, biasanya diakhiri tanda seru, seperti Tolong tutup pintu itu!" },
-    { tipe: "pg", teks: "Kata ulang <i>sayur-mayur</i> termasuk jenis kata ulang ....",
-      opsi: ["Utuh", "Berubah bunyi", "Sebagian", "Berimbuhan"], kunci: 1,
-      bahas: "Sayur-mayur adalah kata ulang berubah bunyi karena bentuk ulangnya mengalami perubahan bunyi." }
+    { tipe: "pg", teks: "Kalimat <i>Ayah memelihara hewan di rumah</i> akan lebih rinci jika kata <b>hewan</b> diganti dengan kata ....",
+      opsi: ["Binatang", "Makhluk hidup", "Kucing", "Peliharaan"], kunci: 2,
+      bahas: "Kucing adalah kata khusus dari hewan, sehingga kalimat menjadi lebih rinci. Binatang dan makhluk hidup masih bermakna umum." }
   ]
 });
 }

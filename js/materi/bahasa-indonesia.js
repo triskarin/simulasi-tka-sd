@@ -233,3 +233,58 @@ tambahMateri({
     { teks: "Kalimat ajakan yang tepat adalah ....", opsi: ["Kemarin kami ke taman.", "Mari kita jaga kebersihan kelas!", "Siapa yang menyapu kelas?", "Kelas kami bersih."], kunci: 1, bahas: "Kalimat ajakan memakai 'mari' dan diakhiri tanda seru." }
   ]
 });
+
+tambahMateri({
+  id: "bind-kosakata",
+  mapel: "Bahasa Indonesia",
+  judul: "Kosakata Umum dan Kosakata Khusus",
+  ringkas: "Membedakan kata bermakna luas (umum) dan kata bermakna sempit atau istilah bidang tertentu (khusus).",
+  isi: `
+<h4>1. Kosakata umum</h4>
+<p><b>Kosakata umum</b> adalah kata yang maknanya luas dan dapat mencakup banyak hal. Kata umum biasa dipakai sehari-hari oleh siapa saja.</p>
+<p>Contoh: <i>bunga, hewan, kendaraan, buah, pakaian, alat musik, olahraga</i>.</p>
+
+<h4>2. Kosakata khusus</h4>
+<p><b>Kosakata khusus</b> adalah kata yang maknanya sempit atau lebih rinci. Kata khusus merupakan bagian dari kata umum.</p>
+<table>
+<tr><th>Kata umum</th><th>Kata khusus</th></tr>
+<tr><td>bunga</td><td>mawar, melati, anggrek</td></tr>
+<tr><td>hewan</td><td>kucing, kerbau, burung jalak</td></tr>
+<tr><td>kendaraan</td><td>sepeda, bus, kapal</td></tr>
+<tr><td>buah</td><td>mangga, pisang, jeruk</td></tr>
+<tr><td>alat musik</td><td>angklung, gitar, seruling</td></tr>
+</table>
+<p>Kata khusus juga dapat berupa <b>istilah</b> yang hanya dipakai dalam bidang tertentu:</p>
+<table>
+<tr><th>Bidang</th><th>Contoh istilah</th></tr>
+<tr><td>IPA</td><td>fotosintesis, klorofil, evaporasi</td></tr>
+<tr><td>Kesehatan</td><td>diagnosis, resep, imunisasi</td></tr>
+<tr><td>Sepak bola</td><td>gol, penalti, kiper</td></tr>
+<tr><td>Ekonomi</td><td>koperasi, laba, modal</td></tr>
+</table>
+
+<h4>3. Mengapa penting?</h4>
+<p>Kata khusus membuat kalimat lebih <b>jelas dan rinci</b>. Bandingkan:</p>
+<ul>
+<li><i>Ibu membeli <b>sayur</b> di pasar.</i> (umum)</li>
+<li><i>Ibu membeli <b>bayam dan kangkung</b> di pasar.</i> (khusus, lebih jelas)</li>
+</ul>
+<p class="tips">Tips: tanyakan "jenis apa?". Jika sebuah kata masih bisa dirinci lagi, kata itu termasuk kata umum. Bunga → jenis apa? → mawar.</p>`,
+  contoh: [
+    {
+      soal: "Tentukan kata umum untuk kelompok kata: <i>kemeja, celana, rok, jaket</i>.",
+      bahas: "Semua kata tersebut adalah jenis-jenis pakaian. Jadi, kata umumnya adalah <b>pakaian</b>."
+    },
+    {
+      soal: "Ubah kalimat <i>Adik memelihara hewan.</i> menjadi lebih rinci.",
+      bahas: "Ganti kata umum <i>hewan</i> dengan kata khusus, misalnya: <b>Adik memelihara kucing.</b>"
+    }
+  ],
+  latihan: [
+    { teks: "Kata berikut yang termasuk kosakata umum adalah ....", opsi: ["Melati", "Bunga", "Anggrek", "Mawar"], kunci: 1, bahas: "Bunga bermakna luas dan mencakup melati, anggrek, serta mawar." },
+    { teks: "Kata khusus dari kata <b>buah</b> adalah ....", opsi: ["Makanan", "Rambutan", "Tanaman", "Kebun"], kunci: 1, bahas: "Rambutan adalah salah satu jenis buah." },
+    { teks: "Istilah <i>gol, penalti, kiper</i> termasuk kosakata khusus bidang ....", opsi: ["Kesehatan", "Sepak bola", "Pertanian", "Musik"], kunci: 1, bahas: "Ketiga istilah itu dipakai dalam permainan sepak bola." },
+    { teks: "Kalimat yang menggunakan kosakata khusus adalah ....", opsi: ["Kakak membeli kendaraan.", "Kakak membeli sepeda.", "Kakak membeli barang.", "Kakak membeli alat."], kunci: 1, bahas: "Sepeda adalah kata khusus dari kendaraan sehingga kalimatnya lebih rinci." },
+    { teks: "Kata umum yang tepat untuk <i>gitar, angklung, seruling</i> adalah ....", opsi: ["Alat musik", "Lagu", "Bambu", "Kesenian daerah"], kunci: 0, bahas: "Gitar, angklung, dan seruling adalah jenis alat musik." }
+  ]
+});

@@ -187,13 +187,13 @@ tambahPaket({
       opsi: ["Sawah di desa", "Atap dak rumah di tengah kota", "Kebun sekolah", "Pasar sayur"], kunci: 1,
       bahas: "Nadia berkebun di atap dak rumahnya yang berada di tengah kota." },
 
-    /* --- Kebahasaan --- */
+    /* --- Kebahasaan dan kosakata --- */
     { tipe: "pg", teks: "Kata baku terdapat pada kalimat ....",
       opsi: ["Adik membeli obat di apotik.", "Kakak sedang membaca koran.", "Ayah memeriksa rapot adik.", "Ibu menyiapkan jadual piket."], kunci: 1,
       bahas: "Bentuk baku: apotek, rapor, jadwal. Kata koran sudah baku." },
-    { tipe: "pg", teks: "Kata <i>berlari</i> pada kalimat <i>Doni berlari mengejar bola</i> mendapat imbuhan ber- yang bermakna ....",
-      opsi: ["memiliki", "melakukan pekerjaan", "memakai", "dalam keadaan"], kunci: 1,
-      bahas: "Berlari berarti melakukan kegiatan lari." }
+    { tipe: "pg", teks: "Kata umum yang tepat untuk kelompok kata <i>kemeja, celana, rok, jaket</i> adalah ....",
+      opsi: ["Kain", "Pakaian", "Perhiasan", "Sepatu"], kunci: 1,
+      bahas: "Kemeja, celana, rok, dan jaket adalah jenis-jenis pakaian. Jadi, kata umumnya pakaian." }
   ]
 });
 }

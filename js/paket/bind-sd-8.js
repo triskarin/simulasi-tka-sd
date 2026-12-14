@@ -182,13 +182,13 @@ tambahPaket({
       opsi: ["Masalah kecil dapat diselesaikan dengan baik dan bahkan menumbuhkan persahabatan", "Kita tidak boleh membawa bekal ke sekolah", "Nasi goreng lebih enak daripada roti", "Kita harus selalu makan sendiri"], kunci: 0,
       bahas: "Lala dan Sinta menyelesaikan masalah dengan ceria, lalu menjadi sahabat dekat." },
 
-    /* --- Kebahasaan --- */
+    /* --- Kebahasaan dan kosakata --- */
     { tipe: "pg", teks: "Penggunaan tanda koma yang tepat terdapat pada kalimat ....",
       opsi: ["Ibu membeli bayam, wortel, dan kentang.", "Ibu membeli, bayam wortel dan kentang.", "Ibu, membeli bayam wortel, dan kentang.", "Ibu membeli bayam wortel, dan, kentang."], kunci: 0,
       bahas: "Tanda koma dipakai di antara unsur-unsur dalam perincian: bayam, wortel, dan kentang." },
-    { tipe: "pg", teks: "Lawan kata (antonim) dari kata <i>rajin</i> adalah ....",
-      opsi: ["tekun", "giat", "malas", "pandai"], kunci: 2,
-      bahas: "Lawan kata rajin adalah malas. Tekun dan giat bersinonim dengan rajin." }
+    { tipe: "pg", teks: "Istilah <i>gol</i>, <i>penalti</i>, dan <i>kiper</i> merupakan kosakata khusus bidang ....",
+      opsi: ["Kesehatan", "Pertanian", "Sepak bola", "Perbankan"], kunci: 2,
+      bahas: "Gol, penalti, dan kiper adalah istilah dalam permainan sepak bola." }
   ]
 });
 }

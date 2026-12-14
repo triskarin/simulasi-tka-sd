@@ -183,13 +183,13 @@ tambahPaket({
       opsi: ["Kesepian", "Bingung", "Bahagia dan tidak kesepian lagi", "Kecewa"], kunci: 2,
       bahas: "Paragraf keempat: Nenek tidak merasa kesepian lagi setelah bisa melakukan panggilan video." },
 
-    /* --- Kebahasaan --- */
+    /* --- Kebahasaan dan kosakata --- */
     { tipe: "pg", teks: "Kalimat yang menggunakan kata depan <i>di</i> dengan benar adalah ....",
       opsi: ["Buku itu diletakkan dimeja.", "Kami bermain di halaman.", "Surat itu di kirim kemarin.", "Adik tidur disamping ibu."], kunci: 1,
       bahas: "Kata depan di yang menunjukkan tempat ditulis terpisah: di halaman, di meja, di samping. Awalan di- pada kata kerja ditulis serangkai: dikirim." },
-    { tipe: "pg", teks: "Makna kata <i>berlayar</i> pada kalimat <i>Nelayan berlayar ke tengah laut</i> adalah ....",
-      opsi: ["memakai layar", "pergi ke laut dengan perahu atau kapal", "membuat layar", "memiliki layar"], kunci: 1,
-      bahas: "Berlayar pada kalimat tersebut berarti pergi atau mengarungi laut dengan perahu atau kapal." }
+    { tipe: "pg", teks: "Pasangan <b>kata umum – kata khusus</b> yang tepat adalah ....",
+      opsi: ["Buah – mangga", "Mawar – bunga", "Ikan – hewan", "Sayur – buah"], kunci: 0,
+      bahas: "Buah adalah kata umum dan mangga kata khususnya. Mawar – bunga dan ikan – hewan urutannya terbalik, sedangkan sayur dan buah sama-sama kata umum." }
   ]
 });
 }

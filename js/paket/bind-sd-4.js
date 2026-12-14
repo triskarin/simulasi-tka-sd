@@ -400,7 +400,7 @@ tambahPaket({
       bahas: "Uang itu tabungan Kak Nadia untuk membeli seragam SMP. Kak Nadia adalah kakak kelas 6, bukan teman sekelas Sari."
     },
 
-    /* --- Soal kebahasaan --- */
+    /* --- Soal kebahasaan dan kosakata --- */
     {
       tipe: "pg",
       teks: "Kata hubung yang tepat untuk melengkapi kalimat <i>Adik rajin belajar setiap malam ... ia mendapat nilai yang bagus.</i> adalah ....",
@@ -408,13 +408,9 @@ tambahPaket({
       kunci: 1,
       bahas: "Kalimat menunjukkan sebab-akibat: rajin belajar menyebabkan nilai bagus. Kata hubung yang tepat adalah 'sehingga'."
     },
-    {
-      tipe: "pg",
-      teks: "Lawan kata (antonim) dari kata <b>ramai</b> pada kalimat <i>Pasar itu selalu ramai pada pagi hari</i> adalah ....",
-      opsi: ["Padat", "Riuh", "Sepi", "Penuh"],
-      kunci: 2,
-      bahas: "Lawan kata ramai adalah sepi. Padat, riuh, dan penuh justru bermakna mirip dengan ramai."
-    }
+    { tipe: "pg", teks: "Kalimat yang menggunakan kosakata <b>khusus</b> sehingga maknanya lebih rinci adalah ....",
+      opsi: ["Ibu membeli sayur di pasar.", "Ibu membeli bayam dan kangkung di pasar.", "Ibu membeli makanan di pasar.", "Ibu membeli barang di pasar."], kunci: 1,
+      bahas: "Bayam dan kangkung adalah kata khusus dari sayur, sehingga kalimatnya lebih rinci." }
   ]
 });
 }

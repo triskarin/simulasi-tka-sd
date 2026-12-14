@@ -178,13 +178,13 @@ tambahPaket({
       opsi: ["Raka terpilih mewakili sekolah", "Raka berlatih dengan sepatu robek", "Raka meraih juara kedua dan mempersembahkan pialanya untuk teman-temannya", "Pak Hasan memanggil Raka ke ruang guru"], kunci: 2,
       bahas: "Cerita berakhir ketika Raka meraih juara kedua dan mempersembahkan pialanya untuk teman sekelas." },
 
-    /* --- Kebahasaan --- */
+    /* --- Kebahasaan dan kosakata --- */
     { tipe: "pg", teks: "Penulisan kalimat yang sesuai dengan ejaan adalah ....",
       opsi: ["Kami akan berlibur ke pulau bali bulan depan.", "Kami akan berlibur ke Pulau Bali bulan depan.", "kami akan berlibur ke pulau Bali Bulan Depan.", "Kami akan berlibur ke Pulau bali bulan depan."], kunci: 1,
       bahas: "Huruf kapital dipakai pada awal kalimat dan nama geografi yang diikuti nama diri: Pulau Bali. Nama bulan yang tidak disebut namanya tidak ditulis kapital." },
-    { tipe: "pg", teks: "Kata yang bermakna sama (sinonim) dengan kata <i>tekun</i> adalah ....",
-      opsi: ["malas", "rajin", "cepat", "pintar"], kunci: 1,
-      bahas: "Tekun berarti rajin dan bersungguh-sungguh." }
+    { tipe: "pg", teks: "Kelompok kata yang semuanya merupakan kata khusus dari <b>alat musik</b> adalah ....",
+      opsi: ["Gitar, angklung, seruling", "Buku, pensil, penghapus", "Bola, raket, net", "Lagu, nada, irama"], kunci: 0,
+      bahas: "Gitar, angklung, dan seruling adalah jenis-jenis alat musik." }
   ]
 });
 }

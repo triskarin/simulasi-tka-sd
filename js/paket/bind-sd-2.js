@@ -417,7 +417,7 @@ tambahPaket({
       bahas: "Dimas bermain saat jam istirahat. Di akhir cerita Ibu tersenyum lega, bukan khawatir."
     },
 
-    /* --- Soal kebahasaan --- */
+    /* --- Soal kebahasaan dan kosakata --- */
     {
       tipe: "pg",
       teks: "Di antara kata berikut, yang merupakan kata <b>baku</b> adalah ....",
@@ -425,18 +425,9 @@ tambahPaket({
       kunci: 2,
       bahas: "Bentuk baku: apotek, nasihat, karier, risiko. Jadi yang baku adalah 'karier'."
     },
-    {
-      tipe: "pg",
-      teks: "Penggunaan tanda baca yang <b>tepat</b> terdapat pada kalimat ....",
-      opsi: [
-        "Ibu membeli sayur, buah, dan ikan di pasar.",
-        "Ibu membeli sayur buah, dan ikan, di pasar.",
-        "Ibu membeli, sayur, buah dan ikan di pasar?",
-        "Ibu membeli sayur. buah. dan ikan di pasar."
-      ],
-      kunci: 0,
-      bahas: "Tanda koma dipakai di antara unsur-unsur dalam perincian, dan kalimat berita diakhiri tanda titik."
-    }
+    { tipe: "pg", teks: "Kata khusus dari kata umum <b>kendaraan</b> adalah ....",
+      opsi: ["Transportasi", "Perjalanan", "Sepeda motor", "Jalan raya"], kunci: 2,
+      bahas: "Sepeda motor adalah salah satu jenis kendaraan, jadi termasuk kata khusus dari kendaraan." }
   ]
 });
 }
