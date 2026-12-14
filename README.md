@@ -1,6 +1,6 @@
 # Simulasi TKA SD
 
-Situs latihan tidak resmi Tes Kemampuan Akademik (TKA) SD: 5 paket Matematika dan 5 paket Bahasa Indonesia
+Situs latihan tidak resmi Tes Kemampuan Akademik (TKA) SD: 10 paket Matematika dan 10 paket Bahasa Indonesia
 (30 soal per paket), fitur Belajar Materi, riwayat nilai, dan batas mengulang paket 1 jam per murid (nama + asal sekolah).
 
 - Situs statis (HTML/CSS/JS), bisa dibuka lewat GitHub Pages.
