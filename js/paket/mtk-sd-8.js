@@ -150,7 +150,7 @@ tambahPaket({
     },
     {
       tipe: "pg",
-      stimulus: GB.bebas([[40, 50], [200, 50], [260, 120], [200, 190], [40, 190]], [[120, 42, "80 cm"], [48, 124, "60 cm", "start"], [235, 72, "30 cm"]], "Papan petunjuk arah"),
+      stimulus: GB.bebas([[40, 50], [200, 50], [260, 120], [200, 190], [40, 190]], [[120, 42, "80 cm"], [48, 124, "60 cm", "start"], [226, 126, "30 cm"]], "Papan petunjuk arah"),
       teks: "Pramuka membuat papan petunjuk arah berbentuk gabungan persegi panjang dan segitiga seperti gambar. Bagian persegi panjang berukuran 80 cm × 60 cm, dan ujung runcing segitiga berjarak 30 cm dari sisi tegak persegi panjang.<br><br>Luas papan petunjuk arah tersebut adalah ....",
       opsi: ["5.700 cm²", "6.600 cm²", "4.800 cm²", "5.400 cm²"],
       kunci: 0,
