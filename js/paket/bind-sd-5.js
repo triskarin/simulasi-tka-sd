@@ -69,19 +69,9 @@ tambahPaket({
       kunci: 1,
       bahas: "Paragraf kedua: uap air mendingin menjadi titik-titik air yang membentuk awan. Peristiwa ini disebut pengembunan atau kondensasi."
     },
-    {
-      tipe: "pg",
-      stimulus: siklus,
-      teks: "Urutan siklus air yang benar sesuai bacaan adalah ....",
-      opsi: [
-        "Hujan – penguapan – pengembunan",
-        "Penguapan – pengembunan – hujan",
-        "Pengembunan – penguapan – hujan",
-        "Penguapan – hujan – pengembunan"
-      ],
-      kunci: 1,
-      bahas: "Air menguap (penguapan), lalu mendingin membentuk awan (pengembunan), kemudian jatuh sebagai hujan."
-    },
+    { tipe: "pg", stimulus: siklus, teks: "Kata <i>evaporasi</i> dan <i>kondensasi</i> dalam bacaan termasuk ....",
+      opsi: ["Kosakata khusus bidang IPA", "Kosakata umum sehari-hari", "Kata sapaan", "Kata hubung"], kunci: 0,
+      bahas: "Evaporasi (penguapan) dan kondensasi (pengembunan) adalah istilah khusus dalam IPA." },
     {
       tipe: "pgk",
       stimulus: siklus,
@@ -361,19 +351,9 @@ tambahPaket({
       kunci: 1,
       bahas: "Tio tidak langsung mengambil tablet dan meminta bermain tebak-tebakan lagi walaupun listrik tidak padam."
     },
-    {
-      tipe: "pg",
-      stimulus: padam,
-      teks: "Pesan yang ingin disampaikan penulis melalui cerita tersebut adalah ....",
-      opsi: [
-        "Kita harus selalu menyimpan lilin.",
-        "Kebersamaan dengan keluarga lebih menyenangkan daripada bermain gawai.",
-        "Bermain gim membuat kita pintar.",
-        "Listrik sering padam pada malam hari."
-      ],
-      kunci: 1,
-      bahas: "Tio menemukan bahwa bermain dan bercerita bersama keluarga sangat menyenangkan, bahkan lebih dari bermain tablet."
-    },
+    { tipe: "pg", stimulus: padam, teks: "Kata <i>singkong rebus</i> dalam cerita merupakan kata khusus dari kata umum ....",
+      opsi: ["Makanan", "Minuman", "Mainan", "Peralatan"], kunci: 0,
+      bahas: "Singkong rebus adalah salah satu jenis makanan." },
     {
       tipe: "bs",
       stimulus: padam,

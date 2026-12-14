@@ -79,19 +79,9 @@ tambahPaket({
       kunci: 1,
       bahas: "Kalimat utama paragraf kedua ada di awal: penyebab utama sungai kotor adalah kebiasaan membuang sampah ke sungai."
     },
-    {
-      tipe: "pg",
-      stimulus: sungai,
-      teks: "Mengapa beberapa rumah di dekat sungai terendam banjir?",
-      opsi: [
-        "Karena sungai terlalu dalam",
-        "Karena sampah menyumbat aliran air saat hujan deras",
-        "Karena warga menanam pohon di tepi sungai",
-        "Karena air sungai berwarna cokelat"
-      ],
-      kunci: 1,
-      bahas: "Paragraf kedua: ketika hujan deras turun, sampah menyumbat aliran air sehingga beberapa rumah terendam banjir."
-    },
+    { tipe: "pg", stimulus: sungai, teks: "Kata <i>sampah</i> pada bacaan bermakna umum. Kata khusus dari <i>sampah</i> yang terdapat dalam bacaan adalah ....",
+      opsi: ["sampah plastik", "aliran air", "banjir", "pohon"], kunci: 0,
+      bahas: "Sampah plastik adalah salah satu jenis sampah sehingga maknanya lebih khusus." },
     {
       tipe: "pgk",
       stimulus: sungai,
@@ -381,14 +371,9 @@ tambahPaket({
       kunci: 2,
       bahas: "Rani harus memilih antara membeli sepatu untuk dirinya atau tas untuk adiknya. Itulah masalah utama cerita."
     },
-    {
-      tipe: "pg",
-      stimulus: celengan,
-      teks: "Kalimat <i>Ayah dan Ibu memeluk Rani dengan mata berkaca-kaca</i> menunjukkan perasaan orang tua Rani yang ....",
-      opsi: ["Kecewa", "Marah", "Terharu dan bangga", "Takut"],
-      kunci: 2,
-      bahas: "Mata berkaca-kaca dan ucapan 'Kami bangga padamu' menunjukkan orang tua Rani terharu dan bangga."
-    },
+    { tipe: "pg", stimulus: celengan, teks: "Kata <i>tas</i> dalam kalimat <i>Rani pulang membawa sebuah tas baru untuk adiknya</i> merupakan kata khusus dari kata umum ....",
+      opsi: ["Barang", "Sepatu", "Celengan", "Uang"], kunci: 0,
+      bahas: "Tas adalah salah satu jenis barang. Kata barang bermakna lebih luas." },
     {
       tipe: "bs",
       stimulus: celengan,

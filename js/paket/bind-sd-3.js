@@ -78,19 +78,9 @@ tambahPaket({
       kunci: 2,
       bahas: "Paragraf ketiga diawali kalimat utama 'Hutan mangrove memiliki banyak manfaat', lalu diikuti contoh-contoh manfaatnya."
     },
-    {
-      tipe: "pg",
-      stimulus: mangrove,
-      teks: "Berdasarkan bacaan, yang dimaksud dengan <b>abrasi</b> adalah ....",
-      opsi: [
-        "Pasang surut air laut",
-        "Pengikisan pantai oleh air laut",
-        "Campuran air tawar dan air laut",
-        "Penebangan hutan untuk tambak"
-      ],
-      kunci: 1,
-      bahas: "Paragraf ketiga menjelaskan: pengikisan pantai oleh air laut disebut abrasi."
-    },
+    { tipe: "pg", stimulus: mangrove, teks: "Kata <i>abrasi</i> dalam bacaan termasuk kosakata khusus (istilah). Makna kata tersebut adalah ....",
+      opsi: ["Pengikisan pantai oleh air laut", "Campuran air tawar dan air laut", "Naik turunnya air laut", "Tempat ikan berkembang biak"], kunci: 0,
+      bahas: "Paragraf ketiga: pengikisan pantai oleh air laut disebut abrasi." },
     {
       tipe: "pgk",
       stimulus: mangrove,
@@ -375,19 +365,9 @@ tambahPaket({
       kunci: 1,
       bahas: "Berdiri dan bertepuk tangan adalah tanda penghargaan atas tindakan Bima yang menolong Arya."
     },
-    {
-      tipe: "pg",
-      stimulus: bima,
-      teks: "Amanat yang terkandung dalam ucapan Kepala Sekolah adalah ....",
-      opsi: [
-        "Berlarilah secepat mungkin agar menang.",
-        "Kemenangan sejati juga ditentukan oleh kepedulian kepada orang lain.",
-        "Jangan mengikuti lomba lari.",
-        "Piala adalah hal yang paling penting."
-      ],
-      kunci: 1,
-      bahas: "'Juara sejati bukan hanya yang paling cepat, tetapi juga yang paling peduli.' Kepedulian sama pentingnya dengan kemenangan."
-    },
+    { tipe: "pg", stimulus: bima, teks: "Kata <i>pelari</i>, <i>peluit</i>, dan <i>garis akhir</i> dalam cerita merupakan kosakata khusus bidang ....",
+      opsi: ["Olahraga", "Kesehatan", "Musik", "Pertanian"], kunci: 0,
+      bahas: "Ketiga kata itu berkaitan dengan lomba lari, yaitu bidang olahraga." },
     {
       tipe: "bs",
       stimulus: bima,

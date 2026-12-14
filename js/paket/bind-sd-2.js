@@ -83,19 +83,9 @@ tambahPaket({
       kunci: 1,
       bahas: "Teks berisi bahan, alat, dan langkah-langkah. Itu ciri teks prosedur yang bertujuan menjelaskan cara melakukan sesuatu."
     },
-    {
-      tipe: "pg",
-      stimulus: kacang,
-      teks: "Langkah yang dilakukan setelah meletakkan kapas basah di dasar gelas adalah ....",
-      opsi: [
-        "Merendam biji kacang hijau",
-        "Menyiram kapas setiap pagi",
-        "Meletakkan 5–7 biji kacang hijau di atas kapas",
-        "Mengamati pertumbuhan kecambah"
-      ],
-      kunci: 2,
-      bahas: "Langkah 2 meletakkan kapas basah, langkah 3 meletakkan biji kacang hijau di atas kapas."
-    },
+    { tipe: "pg", stimulus: kacang, teks: "Kata <i>kecambah</i> dan <i>berkecambah</i> dalam teks merupakan kosakata khusus bidang ....",
+      opsi: ["IPA (tumbuhan)", "Olahraga", "Kesehatan", "Ekonomi"], kunci: 0,
+      bahas: "Kecambah adalah istilah IPA untuk tumbuhan kecil yang baru tumbuh dari biji." },
     {
       tipe: "pg",
       stimulus: kacang,
@@ -377,19 +367,9 @@ tambahPaket({
       kunci: 1,
       bahas: "Bayu menghampiri murid baru dan mengajaknya bermain sambil tersenyum. Ia ramah dan peduli."
     },
-    {
-      tipe: "pg",
-      stimulus: dimas,
-      teks: "Perubahan yang dialami Dimas dari awal hingga akhir cerita adalah ....",
-      opsi: [
-        "Dari gembira menjadi sedih",
-        "Dari cemas menjadi senang dan bersemangat",
-        "Dari pandai bermain bola menjadi tidak bisa",
-        "Dari punya banyak teman menjadi sendirian"
-      ],
-      kunci: 1,
-      bahas: "Awalnya Dimas takut tidak punya teman. Di akhir cerita ia gembira dan ingin berangkat lebih pagi untuk bermain dengan teman."
-    },
+    { tipe: "pg", stimulus: dimas, teks: "Kata <i>olahraga</i> bermakna umum. Kata khusus dari olahraga yang terdapat dalam cerita adalah ....",
+      opsi: ["Sepak bola", "Jam istirahat", "Lapangan", "Sekolah"], kunci: 0,
+      bahas: "Dimas dan teman-temannya bermain sepak bola, salah satu jenis olahraga." },
     {
       tipe: "pgk",
       stimulus: dimas,

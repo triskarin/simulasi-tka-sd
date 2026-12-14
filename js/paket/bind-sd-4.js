@@ -76,19 +76,9 @@ tambahPaket({
       kunci: 1,
       bahas: "Paragraf kedua berisi cara menghemat listrik: mematikan lampu, mencabut pengisi daya, membuka jendela, dan memakai lampu LED."
     },
-    {
-      tipe: "pg",
-      stimulus: listrik,
-      teks: "Mengapa kita perlu menghemat listrik menurut paragraf pertama?",
-      opsi: [
-        "Karena listrik sering padam",
-        "Karena bahan bakar pembangkit listrik terbatas dan menimbulkan polusi",
-        "Karena lampu LED mahal",
-        "Karena ponsel cepat rusak"
-      ],
-      kunci: 1,
-      bahas: "Paragraf pertama menyebut batu bara jumlahnya terbatas dan pembakarannya menimbulkan polusi udara."
-    },
+    { tipe: "pg", stimulus: listrik, teks: "Kata <i>bahan bakar</i> pada bacaan bermakna umum. Kata khusus dari <i>bahan bakar</i> yang disebutkan dalam bacaan adalah ....",
+      opsi: ["Batu bara", "Polusi udara", "Lampu LED", "Baterai ponsel"], kunci: 0,
+      bahas: "Batu bara adalah salah satu jenis bahan bakar pembangkit listrik." },
     {
       tipe: "pgk",
       stimulus: listrik,
@@ -379,14 +369,9 @@ tambahPaket({
       kunci: 0,
       bahas: "Sari mengembalikan dompet beserta isinya walaupun tidak ada yang melihat. Ia jujur."
     },
-    {
-      tipe: "pg",
-      stimulus: dompet,
-      teks: "Perasaan Sari ketika kejujurannya diceritakan di depan seluruh siswa adalah ....",
-      opsi: ["Marah dan kesal", "Malu sekaligus bahagia", "Sedih dan kecewa", "Takut dan cemas"],
-      kunci: 1,
-      bahas: "Paragraf terakhir: Sari merasa malu sekaligus bahagia."
-    },
+    { tipe: "pg", stimulus: dompet, teks: "Kata <i>buku cerita</i> dalam cerita merupakan kata khusus dari kata umum ....",
+      opsi: ["Buku", "Cerita", "Toko", "Uang"], kunci: 0,
+      bahas: "Buku cerita adalah salah satu jenis buku." },
     {
       tipe: "bs",
       stimulus: dompet,
